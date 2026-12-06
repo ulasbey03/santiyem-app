@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Şantiyem — İş Makinesi & Toprak Kazımı</title>
+  <title>DirtRush</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -413,12 +413,12 @@
   <div class="app">
     <div class="top-bar">
       <div class="brand">
-        Şantiyem
-        <span id="user-greeting">Saha Filosu</span>
+        DirtRush
+        <span id="user-greeting">Field Fleet</span>
       </div>
       <div class="balances">
-        <div class="pill gold" title="Altın">🪙 <span id="gold-balance">0</span></div>
-        <div class="pill silver" title="Gümüş">🥈 <span id="silver-balance">0</span></div>
+        <div class="pill gold" title="Gold">🪙 <span id="gold-balance">0</span></div>
+        <div class="pill silver" title="Silver">🥈 <span id="silver-balance">0</span></div>
       </div>
     </div>
 
@@ -430,245 +430,336 @@
   <nav class="bottom-nav">
     <button class="nav-btn" data-tab="shop" type="button">
       <span class="nav-icon">🛒</span>
-      <span>Mağaza</span>
+      <span id="nav-shop">Shop</span>
     </button>
     <button class="nav-btn" data-tab="tasks" type="button">
       <span class="nav-icon">📋</span>
-      <span>Görevler</span>
+      <span id="nav-tasks">Tasks</span>
     </button>
     <button class="nav-btn active" data-tab="machines" type="button">
       <span class="nav-icon">🚜</span>
-      <span>Makineler</span>
+      <span id="nav-machines">Machines</span>
     </button>
     <button class="nav-btn" data-tab="depot" type="button">
       <span class="nav-icon">📦</span>
-      <span>Depo</span>
+      <span id="nav-depot">Depot</span>
     </button>
     <button class="nav-btn" data-tab="menu" type="button">
       <span class="nav-icon">⚙️</span>
-      <span>Menü</span>
+      <span id="nav-menu">Menu</span>
     </button>
   </nav>
 
   <script>
-    const STORAGE_KEY = "santiye_mini_app_v1";
-    const APP_URL = "https://t.me/diggers_bot/app";
-    const INVITE_TEXT = "Şantiyem'e gel, iş makineleriyle toprak kazıp birlikte büyütelim!";
-    const ADMIN_CONTACT_URL = "https://t.me/kullanici_adin"; // Kendi Telegram kullanıcı adını yaz
-    const USD_TO_SILVER_RATE = 10000; // 1 USD = 10.000 oyun içi para (Gümüş)
+    // Kendi Supabase proje adresini gir: https://<PROJE_REF>.supabase.co/functions/v1/dirtrush-api
+    const API_URL = "https://nrcsyscdaflqzhbyvehv.supabase.co/functions/v1/dirtrush-api";
+    const APP_URL = "https://t.me/dirtrush_bot/DirtRush";
+    const ADMIN_CONTACT_URL = "https://t.me/kullanici_adin";
+    const USD_TO_SILVER_RATE = 10000;
 
-    // Kendi kripto cüzdan adreslerini buraya gir
     const CRYPTO_WALLETS = [
-      {
-        id: "usdt_trc20",
-        network: "USDT — TRC20 (Tron)",
-        address: "TYourTronWalletAddressHere123456789"
-      },
-      {
-        id: "usdt_bep20",
-        network: "USDT / BNB — BEP20 (BNB Smart Chain)",
-        address: "0xYourEvmWalletAddressHere1234567890abcdef"
-      },
-      {
-        id: "ton",
-        network: "TON — The Open Network",
-        address: "UQYourTonWalletAddressHere1234567890"
-      }
+      { id: "usdt_trc20", network: "USDT — TRC20 (Tron)", address: "TYourTronWalletAddressHere123456789" },
+      { id: "usdt_bep20", network: "USDT / BNB — BEP20 (BNB Smart Chain)", address: "0xYourEvmWalletAddressHere1234567890abcdef" },
+      { id: "ton", network: "TON — The Open Network", address: "UQYourTonWalletAddressHere1234567890" }
     ];
 
     const MACHINES = [
-      { id: "mini_excavator", name: "Mini Ekskavatör", icon: "🚜", hourlySoil: 42, cost: 1000 },
-      { id: "loader", name: "Loder (Yükleyici)", icon: "🛞", hourlySoil: 221, cost: 5000 },
-      { id: "crawler", name: "Paletli Kazıcı", icon: "🏗️", hourlySoil: 1150, cost: 25000 },
-      { id: "dump_truck", name: "Kaya Kamionu", icon: "🚚", hourlySoil: 5900, cost: 100000 },
-      { id: "mega_digger", name: "Dev Maden Ekskavatörü", icon: "⚙️", hourlySoil: 30000, cost: 500000 }
+      { id: "mini_excavator", name: { tr: "Mini Ekskavatör", en: "Mini Excavator" }, icon: "🚜", hourlySoil: 42, cost: 1000 },
+      { id: "loader", name: { tr: "Loder (Yükleyici)", en: "Wheel Loader" }, icon: "🛞", hourlySoil: 221, cost: 5000 },
+      { id: "crawler", name: { tr: "Paletli Kazıcı", en: "Crawler Excavator" }, icon: "🏗️", hourlySoil: 1150, cost: 25000 },
+      { id: "dump_truck", name: { tr: "Kaya Kamionu", en: "Haul Dump Truck" }, icon: "🚚", hourlySoil: 5900, cost: 100000 },
+      { id: "mega_digger", name: { tr: "Dev Maden Ekskavatörü", en: "Mega Mining Rig" }, icon: "⚙️", hourlySoil: 30000, cost: 500000 }
     ];
 
     const TASKS = [
-      { id: "first_machine", title: "İlk İş Makineni Al", target: 1, rewardSilver: 500 },
-      { id: "collect_soil", title: "Depoya 200 Toprak Aktar", target: 200, rewardSilver: 400 },
-      { id: "sell_soil", title: "100 Toprak Satışı Yap", target: 100, rewardGold: 2 }
+      { id: "first_machine", title: { tr: "İlk İş Makineni Al", en: "Buy Your First Machine" }, target: 1, rewardSilver: 500, rewardGold: 0 },
+      { id: "collect_soil", title: { tr: "Depoya 200 Toprak Aktar", en: "Transfer 200 Soil to Depot" }, target: 200, rewardSilver: 400, rewardGold: 0 },
+      { id: "sell_soil", title: { tr: "100 Toprak Satışı Yap", en: "Sell 100 Soil" }, target: 100, rewardSilver: 0, rewardGold: 2 }
     ];
 
-    function getDefaultState() {
-      const counts = {};
-      const quantities = {};
-      for (const m of MACHINES) {
-        counts[m.id] = 0;
-        quantities[m.id] = 1;
+    const I18N = {
+      tr: {
+        fleetSuffix: "Saha Filosu",
+        navShop: "Mağaza",
+        navTasks: "Görevler",
+        navMachines: "Makineler",
+        navDepot: "Depo",
+        navMenu: "Menü",
+        fieldStatus: "Saha Kazım Durumu",
+        totalMachines: "Toplam Makine",
+        fieldSoil: "Sahadaki Toprak",
+        hourlyRate: "Saatlik Üretim",
+        perHour: "/sa",
+        transferBtn: "Depoya Aktar",
+        machinesTitle: "İş Makineleri",
+        startedZero: "0 makineyle başladın",
+        fleetActive: "Filo aktif",
+        hourlyLabel: "Saatlik",
+        soilUnit: "toprak",
+        unitCost: "Birim",
+        ownedLabel: "Sahip olunan",
+        qtySuffix: "adet",
+        buyBtn: "Al",
+        depotTitle: "Toprak Deposu",
+        sellRateInfo: "Satış oranı: <b>100 Toprak = 1 Altın + 1 Gümüş</b> (yalnızca 100'lük katlar satılır).",
+        sellBtn: "Sat",
+        soilWord: "Toprak",
+        upgradeBtn: "+500 Kapasite (🥈 500)",
+        depositTitle: "Bakiye Ekle (Kripto Yatırım)",
+        rateLabel: "Kur: <b>$1 = 10.000 Gümüş</b>",
+        depositDesc: "Uygun ağı seçip transfer yapabilir, ardından USD tutarı ve işlem hash'ini (TXID) girerek bildirim bırakabilirsin.",
+        copyBtn: "Kopyala",
+        amountPlaceholder: "Gönderilen tutar (USD, ör. 5)",
+        txidPlaceholder: "İşlem Hash / TXID",
+        submitDeposit: "Yatırım Bildirimi Gönder",
+        myDeposits: "Yatırım Bildirimlerim",
+        noDeposits: "Henüz yatırım bildirimi göndermedin.",
+        pendingStatus: "Onay Bekliyor",
+        approvedStatus: "Onaylandı",
+        sendToAdmin: "İlet",
+        tasksTitle: "Görevler",
+        rewardLabel: "Ödül",
+        claimedBtn: "Alındı",
+        claimBtn: "Ödülü Al",
+        inProgressBtn: "Devam",
+        inviteTitle: "Arkadaş Daveti",
+        inviteDesc: "Arkadaşlarını DirtRush'a davet ederek birlikte büyüyebilirsiniz.",
+        inviteBtn: "Arkadaşını Davet Et",
+        inviteText: "DirtRush'a gel, iş makineleriyle toprak kazıp birlikte büyütelim!",
+        copiedToast: "kopyalandı.",
+        openInTelegram: "Lütfen bu uygulamayı Telegram üzerinden aç.",
+        syncError: "Sunucu ile bağlantı kurulamadı."
+      },
+      en: {
+        fleetSuffix: "Field Fleet",
+        navShop: "Shop",
+        navTasks: "Tasks",
+        navMachines: "Machines",
+        navDepot: "Depot",
+        navMenu: "Menu",
+        fieldStatus: "Field Dig Status",
+        totalMachines: "Total Machines",
+        fieldSoil: "Field Soil",
+        hourlyRate: "Hourly Output",
+        perHour: "/hr",
+        transferBtn: "Move to Depot",
+        machinesTitle: "Machines",
+        startedZero: "Started with 0 machines",
+        fleetActive: "Fleet active",
+        hourlyLabel: "Hourly",
+        soilUnit: "soil",
+        unitCost: "Unit",
+        ownedLabel: "Owned",
+        qtySuffix: "x",
+        buyBtn: "Buy",
+        depotTitle: "Soil Depot",
+        sellRateInfo: "Sale rate: <b>100 Soil = 1 Gold + 1 Silver</b> (only multiples of 100 are sold).",
+        sellBtn: "Sell",
+        soilWord: "Soil",
+        upgradeBtn: "+500 Capacity (🥈 500)",
+        depositTitle: "Add Balance (Crypto Deposit)",
+        rateLabel: "Rate: <b>$1 = 10,000 Silver</b>",
+        depositDesc: "Select a network to send funds, then enter the USD amount and transaction hash (TXID) to submit a deposit notice.",
+        copyBtn: "Copy",
+        amountPlaceholder: "Sent amount (USD, e.g. 5)",
+        txidPlaceholder: "Transaction Hash / TXID",
+        submitDeposit: "Submit Deposit Notice",
+        myDeposits: "My Deposit Notices",
+        noDeposits: "No deposit notices submitted yet.",
+        pendingStatus: "Pending Approval",
+        approvedStatus: "Approved",
+        sendToAdmin: "Send",
+        tasksTitle: "Tasks",
+        rewardLabel: "Reward",
+        claimedBtn: "Claimed",
+        claimBtn: "Claim",
+        inProgressBtn: "In Progress",
+        inviteTitle: "Invite Friends",
+        inviteDesc: "Invite friends to DirtRush and grow your operation together.",
+        inviteBtn: "Invite a Friend",
+        inviteText: "Join DirtRush, dig soil with heavy machines, and grow together!",
+        copiedToast: "copied.",
+        openInTelegram: "Please open this Mini App inside Telegram.",
+        syncError: "Could not reach server."
       }
-      return {
+    };
+
+    function detectLang() {
+      const tgLang = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user
+        ? window.Telegram.WebApp.initDataUnsafe.user.language_code
+        : "";
+      const browserLang = navigator.language || "";
+      const code = String(tgLang || browserLang || "en").toLowerCase();
+      return code.startsWith("tr") ? "tr" : "en";
+    }
+
+    const lang = detectLang();
+    const t = I18N[lang];
+    document.documentElement.lang = lang;
+
+    let activeTab = "machines";
+    let isBusy = false;
+    let quantities = {
+      mini_excavator: 1,
+      loader: 1,
+      crawler: 1,
+      dump_truck: 1,
+      mega_digger: 1
+    };
+
+    let serverState = {
+      user: {
+        telegram_user_id: null,
+        username: null,
+        first_name: "Operator",
         gold: 0,
         silver: 1000,
-        fieldSoil: 0,
-        depotSoil: 0,
-        depotCapacity: 1000,
-        totalTransferredSoil: 0,
-        totalSoldSoil: 0,
-        claimedTasks: [],
-        depositRequests: [],
-        counts,
-        quantities,
-        lastTick: Date.now()
-      };
-    }
-
-    let state = loadState();
-    let activeTab = "machines";
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return getDefaultState();
-        const parsed = JSON.parse(raw);
-        const def = getDefaultState();
-        return {
-          ...def,
-          ...parsed,
-          counts: { ...def.counts, ...(parsed.counts || {}) },
-          quantities: { ...def.quantities, ...(parsed.quantities || {}) },
-          claimedTasks: Array.isArray(parsed.claimedTasks) ? parsed.claimedTasks : [],
-          depositRequests: Array.isArray(parsed.depositRequests) ? parsed.depositRequests : []
-        };
-      } catch {
-        return getDefaultState();
-      }
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
+        field_soil: 0,
+        depot_soil: 0,
+        depot_capacity: 1000,
+        total_transferred_soil: 0,
+        total_sold_soil: 0,
+        claimed_tasks: [],
+        machine_counts: {
+          mini_excavator: 0,
+          loader: 0,
+          crawler: 0,
+          dump_truck: 0,
+          mega_digger: 0
+        },
+        last_tick: new Date().toISOString()
+      },
+      deposits: [],
+      referralCount: 0
+    };
 
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => el.classList.remove("show"), 2200);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 2300);
     }
 
     function formatNum(n) {
-      return Math.floor(n).toLocaleString("tr-TR");
-    }
-
-    function getTotalMachines() {
-      return Object.values(state.counts).reduce((acc, v) => acc + v, 0);
+      return Math.floor(Number(n || 0)).toLocaleString(lang === "tr" ? "tr-TR" : "en-US");
     }
 
     function getHourlySoil() {
-      return MACHINES.reduce((sum, m) => sum + (state.counts[m.id] || 0) * m.hourlySoil, 0);
+      const counts = serverState.user.machine_counts || {};
+      return MACHINES.reduce((sum, m) => sum + Number(counts[m.id] || 0) * m.hourlySoil, 0);
     }
 
-    function advanceTimeBySeconds(seconds) {
-      if (seconds <= 0) return;
+    function getLiveFieldSoil() {
+      const base = Number(serverState.user.field_soil || 0);
       const hourly = getHourlySoil();
-      const produced = (hourly / 3600) * seconds;
-      state.fieldSoil += produced;
-      state.lastTick = Date.now();
+      const lastTickMs = new Date(serverState.user.last_tick || Date.now()).getTime();
+      const elapsedSec = Math.max(0, (Date.now() - lastTickMs) / 1000);
+      return base + (hourly / 3600) * elapsedSec;
     }
 
-    function transferFieldToDepot() {
-      const availableToTransfer = Math.floor(state.fieldSoil);
-      if (availableToTransfer <= 0) {
-        showToast("Sahada aktarılacak toprak yok.");
-        return;
-      }
-      const spaceLeft = Math.max(0, state.depotCapacity - Math.floor(state.depotSoil));
-      if (spaceLeft <= 0) {
-        showToast("Depo dolu! Önce satış yap veya kapasite artır.");
-        return;
-      }
-      const moved = Math.min(availableToTransfer, spaceLeft);
-      state.fieldSoil -= moved;
-      state.depotSoil += moved;
-      state.totalTransferredSoil += moved;
-      saveState();
-      render();
-      showToast(`${formatNum(moved)} toprak depoya aktarıldı.`);
-    }
-
-    function sellSoilBatch() {
-      const sellable = Math.floor(state.depotSoil / 100) * 100;
-      if (sellable < 100) {
-        showToast("Satış için depoda en az 100 toprak olmalı.");
-        return;
-      }
-      const units = sellable / 100;
-      state.depotSoil -= sellable;
-      state.gold += units;
-      state.silver += units;
-      state.totalSoldSoil += sellable;
-      saveState();
-      render();
-      showToast(`${formatNum(sellable)} toprak satıldı: +${units} Altın, +${units} Gümüş`);
-    }
-
-    function upgradeDepotCapacity() {
-      const upgradeCost = 500;
-      if (state.silver < upgradeCost) {
-        showToast("Kapasite artırmak için 500 Gümüş gerekli.");
-        return;
-      }
-      state.silver -= upgradeCost;
-      state.depotCapacity += 500;
-      saveState();
-      render();
-      showToast("Depo kapasitesi +500 artırıldı.");
-    }
-
-    function changeQty(machineId, delta) {
-      const current = state.quantities[machineId] || 1;
-      state.quantities[machineId] = Math.max(1, current + delta);
-      saveState();
-      render();
-    }
-
-    function buyMachine(machineId) {
-      const machine = MACHINES.find((m) => m.id === machineId);
-      if (!machine) return;
-      const qty = state.quantities[machineId] || 1;
-      const totalCost = machine.cost * qty;
-      if (state.silver < totalCost) {
-        showToast("Yetersiz Gümüş bakiyesi.");
-        return;
-      }
-      state.silver -= totalCost;
-      state.counts[machineId] = (state.counts[machineId] || 0) + qty;
-      state.quantities[machineId] = 1;
-      saveState();
-      render();
-      showToast(`${qty} adet ${machine.name} alındı!`);
-    }
-
-    function claimTask(taskId) {
-      if (state.claimedTasks.includes(taskId)) return;
-      const task = TASKS.find((t) => t.id === taskId);
-      if (!task || !isTaskCompleted(task)) return;
-
-      if (task.rewardSilver) state.silver += task.rewardSilver;
-      if (task.rewardGold) state.gold += task.rewardGold;
-      state.claimedTasks.push(taskId);
-      saveState();
-      render();
-      showToast("Görev ödülü alındı!");
+    function getTotalMachines() {
+      const counts = serverState.user.machine_counts || {};
+      return Object.values(counts).reduce((acc, v) => acc + Number(v || 0), 0);
     }
 
     function isTaskCompleted(task) {
+      const u = serverState.user;
       if (task.id === "first_machine") return getTotalMachines() >= task.target;
-      if (task.id === "collect_soil") return state.totalTransferredSoil >= task.target;
-      if (task.id === "sell_soil") return state.totalSoldSoil >= task.target;
+      if (task.id === "collect_soil") return Number(u.total_transferred_soil || 0) >= task.target;
+      if (task.id === "sell_soil") return Number(u.total_sold_soil || 0) >= task.target;
       return false;
+    }
+
+    async function callApi(action, payload = {}) {
+      const tg = window.Telegram && window.Telegram.WebApp;
+      const initData = tg && tg.initData ? tg.initData : "";
+      const startParam = tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param
+        ? tg.initDataUnsafe.start_param
+        : "";
+
+      if (!initData) {
+        showToast(t.openInTelegram);
+        return null;
+      }
+
+      isBusy = true;
+      render();
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action,
+            initData,
+            payload: { startParam, ...payload }
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || t.syncError);
+          return null;
+        }
+        if (data.user) serverState.user = data.user;
+        if (Array.isArray(data.deposits)) serverState.deposits = data.deposits;
+        if (typeof data.referralCount === "number") serverState.referralCount = data.referralCount;
+        return data;
+      } catch {
+        showToast(t.syncError);
+        return null;
+      } finally {
+        isBusy = false;
+        render();
+      }
+    }
+
+    function changeQty(machineId, delta) {
+      quantities[machineId] = Math.max(1, (quantities[machineId] || 1) + delta);
+      render();
+    }
+
+    async function buyMachine(machineId) {
+      const qty = quantities[machineId] || 1;
+      const res = await callApi("buy_machine", { machineId, qty });
+      if (res) {
+        quantities[machineId] = 1;
+        showToast(lang === "tr" ? "Makine alındı!" : "Machine purchased!");
+      }
+    }
+
+    async function transferFieldToDepot() {
+      const res = await callApi("transfer_depot");
+      if (res) {
+        showToast(lang === "tr" ? "Toprak depoya aktarıldı." : "Soil moved to depot.");
+      }
+    }
+
+    async function sellSoilBatch() {
+      const res = await callApi("sell_soil");
+      if (res) {
+        showToast(lang === "tr" ? "Toprak satışı tamamlandı." : "Soil sold.");
+      }
+    }
+
+    async function upgradeDepotCapacity() {
+      const res = await callApi("upgrade_depot");
+      if (res) {
+        showToast(lang === "tr" ? "Depo kapasitesi artırıldı." : "Depot capacity upgraded.");
+      }
+    }
+
+    async function claimTask(taskId) {
+      const res = await callApi("claim_task", { taskId });
+      if (res) {
+        showToast(lang === "tr" ? "Görev ödülü alındı!" : "Task reward claimed!");
+      }
     }
 
     function copyText(text, label) {
       if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
         navigator.clipboard.writeText(text).then(() => {
-          showToast(`${label} kopyalandı.`);
-        }).catch(() => {
-          showToast("Kopyalama desteklenmiyor, elle seçip kopyala.");
-        });
-      } else {
-        showToast("Kopyalama desteklenmiyor, elle seçip kopyala.");
+          showToast(`${label} ${t.copiedToast}`);
+        }).catch(() => {});
       }
     }
 
@@ -678,10 +769,10 @@
       if (!amtEl || !prevEl) return;
       const usdVal = parseFloat(amtEl.value);
       const silverVal = Number.isFinite(usdVal) && usdVal > 0 ? usdVal * USD_TO_SILVER_RATE : 0;
-      prevEl.textContent = `🥈 ${formatNum(silverVal)} Gümüş`;
+      prevEl.textContent = `🥈 ${formatNum(silverVal)} Silver`;
     }
 
-    function submitDepositRequest() {
+    async function submitDepositRequest() {
       const netEl = document.getElementById("deposit-network");
       const amtEl = document.getElementById("deposit-amount");
       const txEl = document.getElementById("deposit-txid");
@@ -690,44 +781,26 @@
       const usdAmount = amtEl ? parseFloat(amtEl.value) : NaN;
       const txid = txEl ? txEl.value.trim() : "";
 
-      if (!Number.isFinite(usdAmount) || usdAmount <= 0) {
-        showToast("Lütfen geçerli bir USD tutarı gir.");
-        return;
-      }
-      if (!txid || txid.length < 6) {
-        showToast("Lütfen geçerli bir TXID / İşlem Hash'i gir.");
+      if (!Number.isFinite(usdAmount) || usdAmount <= 0 || txid.length < 6) {
+        showToast(lang === "tr" ? "Tutar ve geçerli TXID gir." : "Enter a valid USD amount and TXID.");
         return;
       }
 
-      const estimatedSilver = Math.floor(usdAmount * USD_TO_SILVER_RATE);
-
-      state.depositRequests.unshift({
-        id: "req_" + Date.now(),
-        network,
-        usdAmount,
-        estimatedSilver,
-        txid,
-        status: "Onay Bekliyor",
-        createdAt: new Date().toLocaleString("tr-TR")
-      });
-      saveState();
-      render();
-      showToast("Yatırım bildirimi kaydedildi. Onay bekleniyor.");
+      const res = await callApi("submit_deposit", { network, usdAmount, txid });
+      if (res) {
+        showToast(lang === "tr" ? "Yatırım bildirimi kaydedildi." : "Deposit notice submitted.");
+      }
     }
 
     function sendDepositReceiptToAdmin(reqIndex) {
-      const req = state.depositRequests[reqIndex];
+      const req = serverState.deposits[reqIndex];
       if (!req) return;
-      const tgUser = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe
-        ? window.Telegram.WebApp.initDataUnsafe.user
-        : null;
-      const who = tgUser ? `${tgUser.first_name || ""} (@${tgUser.username || "yok"}, ID: ${tgUser.id})` : "Misafir";
-
+      const u = serverState.user;
       const msg =
-        `Merhaba, Şantiyem bakiye ekleme bildirimi:\n` +
-        `Kullanıcı: ${who}\n` +
-        `Ağ: ${req.network}\n` +
-        `Tutar: $${req.usdAmount} (${formatNum(req.estimatedSilver)} Gümüş)\n` +
+        `DirtRush Deposit Notice\n` +
+        `User: ${u.first_name || ""} (@${u.username || "none"}, ID: ${u.telegram_user_id})\n` +
+        `Network: ${req.network}\n` +
+        `Amount: $${req.usd_amount} (${formatNum(req.estimated_silver)} Silver)\n` +
         `TXID: ${req.txid}`;
 
       const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(ADMIN_CONTACT_URL)}&text=${encodeURIComponent(msg)}`;
@@ -741,13 +814,12 @@
 
     function inviteFriend() {
       const tg = window.Telegram && window.Telegram.WebApp;
-      const userId = tg && tg.initDataUnsafe && tg.initDataUnsafe.user
-        ? tg.initDataUnsafe.user.id
-        : "guest";
+      const userId = serverState.user.telegram_user_id ||
+        (tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : "guest");
       const shareTargetUrl = `${APP_URL}?startapp=ref_${userId}`;
       const shareUrl =
         `https://t.me/share/url?url=${encodeURIComponent(shareTargetUrl)}` +
-        `&text=${encodeURIComponent(INVITE_TEXT)}`;
+        `&text=${encodeURIComponent(t.inviteText)}`;
 
       if (tg && typeof tg.openTelegramLink === "function") {
         tg.openTelegramLink(shareUrl);
@@ -757,44 +829,50 @@
     }
 
     function renderHeader() {
-      document.getElementById("gold-balance").textContent = formatNum(state.gold);
-      document.getElementById("silver-balance").textContent = formatNum(state.silver);
+      document.getElementById("gold-balance").textContent = formatNum(serverState.user.gold);
+      document.getElementById("silver-balance").textContent = formatNum(serverState.user.silver);
 
-      const tgUser = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe
-        ? window.Telegram.WebApp.initDataUnsafe.user
-        : null;
-      document.getElementById("user-greeting").textContent = tgUser && tgUser.first_name
-        ? `${tgUser.first_name} • Şantiye Filosu`
-        : "Saha Filosu";
+      const name = serverState.user.first_name || "DirtRush";
+      document.getElementById("user-greeting").textContent = `${name} • ${t.fleetSuffix}`;
+
+      document.getElementById("nav-shop").textContent = t.navShop;
+      document.getElementById("nav-tasks").textContent = t.navTasks;
+      document.getElementById("nav-machines").textContent = t.navMachines;
+      document.getElementById("nav-depot").textContent = t.navDepot;
+      document.getElementById("nav-menu").textContent = t.navMenu;
     }
 
     function renderMachinesView() {
       const hourly = getHourlySoil();
       const totalCount = getTotalMachines();
+      const liveField = getLiveFieldSoil();
+      const counts = serverState.user.machine_counts || {};
 
       const cardsHtml = MACHINES.map((m) => {
-        const owned = state.counts[m.id] || 0;
-        const qty = state.quantities[m.id] || 1;
+        const owned = Number(counts[m.id] || 0);
+        const qty = quantities[m.id] || 1;
         const totalCost = m.cost * qty;
+        const canAfford = Number(serverState.user.silver || 0) >= totalCost && !isBusy;
+
         return `
           <div class="machine-card">
             <div>
               <div class="machine-icon">${m.icon}</div>
-              <div class="machine-name">${m.name}</div>
+              <div class="machine-name">${m.name[lang]}</div>
               <div class="machine-meta">
-                Saatlik: <b>${formatNum(m.hourlySoil)}</b> toprak<br />
-                Birim: 🥈 <b>${formatNum(m.cost)}</b>
+                ${t.hourlyLabel}: <b>${formatNum(m.hourlySoil)}</b> ${t.soilUnit}<br />
+                ${t.unitCost}: 🥈 <b>${formatNum(m.cost)}</b>
               </div>
-              <div class="machine-owned">Sahip olunan: ${owned}</div>
+              <div class="machine-owned">${t.ownedLabel}: ${owned}</div>
             </div>
             <div>
               <div class="qty-row">
-                <button class="secondary qty-btn" type="button" onclick="changeQty('${m.id}', -1)">-</button>
-                <span class="qty-val">${qty} adet</span>
-                <button class="secondary qty-btn" type="button" onclick="changeQty('${m.id}', 1)">+</button>
+                <button class="secondary qty-btn" type="button" ${isBusy ? "disabled" : ""} onclick="changeQty('${m.id}', -1)">-</button>
+                <span class="qty-val">${qty} ${t.qtySuffix}</span>
+                <button class="secondary qty-btn" type="button" ${isBusy ? "disabled" : ""} onclick="changeQty('${m.id}', 1)">+</button>
               </div>
-              <button type="button" style="width:100%" ${state.silver < totalCost ? "disabled" : ""} onclick="buyMachine('${m.id}')">
-                Al (🥈 ${formatNum(totalCost)})
+              <button type="button" style="width:100%" ${!canAfford ? "disabled" : ""} onclick="buyMachine('${m.id}')">
+                ${t.buyBtn} (🥈 ${formatNum(totalCost)})
               </button>
             </div>
           </div>
@@ -804,29 +882,29 @@
       return `
         <div class="card">
           <div class="section-title">
-            <span>Saha Kazım Durumu</span>
-            <span class="muted">Toplam Makine: ${totalCount}</span>
+            <span>${t.fieldStatus}</span>
+            <span class="muted">${t.totalMachines}: ${totalCount}</span>
           </div>
           <div class="field-stats">
             <div class="stat-box">
-              <div class="stat-label">Sahadaki Toprak</div>
-              <div class="stat-value">🪨 ${formatNum(state.fieldSoil)}</div>
+              <div class="stat-label">${t.fieldSoil}</div>
+              <div class="stat-value">🪨 ${formatNum(liveField)}</div>
             </div>
             <div class="stat-box">
-              <div class="stat-label">Saatlik Üretim</div>
-              <div class="stat-value">⚡ ${formatNum(hourly)}/sa</div>
+              <div class="stat-label">${t.hourlyRate}</div>
+              <div class="stat-value">⚡ ${formatNum(hourly)}${t.perHour}</div>
             </div>
           </div>
           <div class="btn-row">
-            <button class="amber" type="button" style="width:100%" onclick="transferFieldToDepot()">
-              Depoya Aktar
+            <button class="amber" type="button" style="width:100%" ${isBusy ? "disabled" : ""} onclick="transferFieldToDepot()">
+              ${t.transferBtn}
             </button>
           </div>
         </div>
 
         <div class="section-title">
-          <span>İş Makineleri</span>
-          <span class="muted">${totalCount === 0 ? "0 makineyle başladın" : "Filo aktif"}</span>
+          <span>${t.machinesTitle}</span>
+          <span class="muted">${totalCount === 0 ? t.startedZero : t.fleetActive}</span>
         </div>
         <div class="machines-grid">
           ${cardsHtml}
@@ -835,26 +913,27 @@
     }
 
     function renderDepotView() {
-      const pct = Math.min(100, (state.depotSoil / state.depotCapacity) * 100);
-      const sellable = Math.floor(state.depotSoil / 100) * 100;
+      const depotSoil = Number(serverState.user.depot_soil || 0);
+      const depotCap = Number(serverState.user.depot_capacity || 1000);
+      const pct = Math.min(100, (depotSoil / depotCap) * 100);
+      const sellable = Math.floor(depotSoil / 100) * 100;
+
       return `
         <div class="card">
           <div class="section-title">
-            <span>Toprak Deposu</span>
-            <span class="muted">${formatNum(state.depotSoil)} / ${formatNum(state.depotCapacity)}</span>
+            <span>${t.depotTitle}</span>
+            <span class="muted">${formatNum(depotSoil)} / ${formatNum(depotCap)}</span>
           </div>
           <div class="progress-wrap">
             <div class="progress-bar" style="width:${pct}%"></div>
           </div>
-          <p class="muted" style="margin-bottom:12px;">
-            Satış oranı: <b>100 Toprak = 1 Altın + 1 Gümüş</b> (yalnızca 100'lük katlar satılır).
-          </p>
+          <p class="muted" style="margin-bottom:12px;">${t.sellRateInfo}</p>
           <div class="btn-row">
-            <button type="button" style="flex:1" ${sellable < 100 ? "disabled" : ""} onclick="sellSoilBatch()">
-              Sat (${formatNum(sellable)} Toprak)
+            <button type="button" style="flex:1" ${(sellable < 100 || isBusy) ? "disabled" : ""} onclick="sellSoilBatch()">
+              ${t.sellBtn} (${formatNum(sellable)} ${t.soilWord})
             </button>
-            <button class="secondary" type="button" onclick="upgradeDepotCapacity()">
-              +500 Kapasite (🥈 500)
+            <button class="secondary" type="button" ${isBusy ? "disabled" : ""} onclick="upgradeDepotCapacity()">
+              ${t.upgradeBtn}
             </button>
           </div>
         </div>
@@ -866,8 +945,8 @@
         <div class="wallet-box">
           <div class="wallet-head">
             <span>${w.network}</span>
-            <button class="secondary small-btn" type="button" onclick="copyText('${w.address}', '${w.network} adresi')">
-              Kopyala
+            <button class="secondary small-btn" type="button" onclick="copyText('${w.address}', '${w.network}')">
+              ${t.copyBtn}
             </button>
           </div>
           <div class="wallet-addr">${w.address}</div>
@@ -878,74 +957,73 @@
         <option value="${w.network}">${w.network}</option>
       `).join("");
 
-      const requestsHtml = state.depositRequests.length
-        ? state.depositRequests.map((r, idx) => `
+      const requestsHtml = serverState.deposits.length
+        ? serverState.deposits.map((r, idx) => `
             <div class="list-item">
               <div>
-                <b>$${r.usdAmount} → 🥈 ${formatNum(r.estimatedSilver)}</b>
+                <b>$${r.usd_amount} → 🥈 ${formatNum(r.estimated_silver)}</b>
                 <div class="muted">${r.network}</div>
                 <div class="muted">TXID: ${r.txid}</div>
-                <div class="muted">${r.createdAt} — <b>${r.status}</b></div>
+                <div class="muted"><b>${r.status === "approved" ? t.approvedStatus : t.pendingStatus}</b></div>
               </div>
               <button class="secondary small-btn" type="button" onclick="sendDepositReceiptToAdmin(${idx})">
-                İlet
+                ${t.sendToAdmin}
               </button>
             </div>
           `).join("")
-        : `<p class="muted">Henüz yatırım bildirimi göndermedin.</p>`;
+        : `<p class="muted">${t.noDeposits}</p>`;
 
       return `
         <div class="card">
-          <div class="section-title"><span>Bakiye Ekle (Kripto Yatırım)</span></div>
+          <div class="section-title"><span>${t.depositTitle}</span></div>
           <div class="rate-banner">
-            <span>Kur: <b>$1 = 10.000 Gümüş</b></span>
-            <span id="usd-silver-preview" class="silver">🥈 0 Gümüş</span>
+            <span>${t.rateLabel}</span>
+            <span id="usd-silver-preview" class="silver">🥈 0</span>
           </div>
-          <p class="muted" style="margin-bottom:12px;">
-            Aşağıdaki cüzdan adreslerinden uygun ağı seçip USD transferi yapabilir, ardından tutar ve işlem hash'ini (TXID) girerek bildirim bırakabilirsin.
-          </p>
+          <p class="muted" style="margin-bottom:12px;">${t.depositDesc}</p>
           ${walletsHtml}
 
           <div class="input-group">
             <select id="deposit-network">
               ${networkOptionsHtml}
             </select>
-            <input id="deposit-amount" type="number" step="any" min="0.01" placeholder="Gönderilen tutar (USD, ör. 5)" oninput="updateUsdPreview()" />
-            <input id="deposit-txid" type="text" placeholder="İşlem Hash / TXID" />
-            <button type="button" onclick="submitDepositRequest()">
-              Yatırım Bildirimi Gönder
+            <input id="deposit-amount" type="number" step="any" min="0.01" placeholder="${t.amountPlaceholder}" oninput="updateUsdPreview()" />
+            <input id="deposit-txid" type="text" placeholder="${t.txidPlaceholder}" />
+            <button type="button" ${isBusy ? "disabled" : ""} onclick="submitDepositRequest()">
+              ${t.submitDeposit}
             </button>
           </div>
         </div>
 
         <div class="card">
-          <div class="section-title"><span>Yatırım Bildirimlerim</span></div>
+          <div class="section-title"><span>${t.myDeposits}</span></div>
           ${requestsHtml}
         </div>
       `;
     }
 
     function renderTasksView() {
-      const html = TASKS.map((t) => {
-        const done = isTaskCompleted(t);
-        const claimed = state.claimedTasks.includes(t.id);
+      const claimedList = Array.isArray(serverState.user.claimed_tasks) ? serverState.user.claimed_tasks : [];
+      const html = TASKS.map((task) => {
+        const done = isTaskCompleted(task);
+        const claimed = claimedList.includes(task.id);
         const rewardText = [
-          t.rewardSilver ? `🥈 ${t.rewardSilver}` : "",
-          t.rewardGold ? `🪙 ${t.rewardGold}` : ""
+          task.rewardSilver ? `🥈 ${task.rewardSilver}` : "",
+          task.rewardGold ? `🪙 ${task.rewardGold}` : ""
         ].filter(Boolean).join(" + ");
 
         return `
           <div class="list-item">
             <div>
-              <b>${t.title}</b>
-              <div class="muted">Ödül: ${rewardText}</div>
+              <b>${task.title[lang]}</b>
+              <div class="muted">${t.rewardLabel}: ${rewardText}</div>
             </div>
             <button
               type="button"
-              ${(!done || claimed) ? "disabled" : ""}
-              onclick="claimTask('${t.id}')"
+              ${(!done || claimed || isBusy) ? "disabled" : ""}
+              onclick="claimTask('${task.id}')"
             >
-              ${claimed ? "Alındı" : done ? "Ödülü Al" : "Devam"}
+              ${claimed ? t.claimedBtn : done ? t.claimBtn : t.inProgressBtn}
             </button>
           </div>
         `;
@@ -953,7 +1031,7 @@
 
       return `
         <div class="card">
-          <div class="section-title"><span>Görevler</span></div>
+          <div class="section-title"><span>${t.tasksTitle}</span></div>
           ${html}
         </div>
       `;
@@ -962,13 +1040,11 @@
     function renderMenuView() {
       return `
         <div class="card">
-          <div class="section-title"><span>Arkadaş Daveti</span></div>
-          <p class="muted" style="margin-bottom:12px;">
-            Arkadaşlarını şantiyeye davet ederek birlikte büyüyebilirsiniz.
-          </p>
+          <div class="section-title"><span>${t.inviteTitle}</span></div>
+          <p class="muted" style="margin-bottom:12px;">${t.inviteDesc}</p>
           <div class="btn-row">
             <button id="invite-friend-btn" type="button" style="width:100%" onclick="inviteFriend()">
-              Arkadaşını Davet Et
+              ${t.inviteBtn}
             </button>
           </div>
         </div>
@@ -983,8 +1059,7 @@
       else if (activeTab === "shop") {
         container.innerHTML = renderShopView();
         updateUsdPreview();
-      }
-      else if (activeTab === "tasks") container.innerHTML = renderTasksView();
+      } else if (activeTab === "tasks") container.innerHTML = renderTasksView();
       else if (activeTab === "menu") container.innerHTML = renderMenuView();
 
       document.querySelectorAll(".nav-btn").forEach((btn) => {
@@ -1004,16 +1079,11 @@
       window.Telegram.WebApp.expand();
     }
 
-    const now = Date.now();
-    const elapsedSec = Math.max(0, Math.floor((now - (state.lastTick || now)) / 1000));
-    advanceTimeBySeconds(elapsedSec);
-    saveState();
     render();
+    callApi("sync");
 
     setInterval(() => {
-      advanceTimeBySeconds(1);
-      saveState();
-      if (activeTab === "machines") {
+      if (activeTab === "machines" && getHourlySoil() > 0) {
         render();
       }
     }, 1000);
