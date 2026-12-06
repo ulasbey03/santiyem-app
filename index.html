@@ -17,7 +17,6 @@
       --accent-hover: #2563eb;
       --gold: #f59e0b;
       --silver: #cbd5e1;
-      --soil: #b45309;
       --soil-light: #d97706;
       --success: #10b981;
     }
@@ -403,12 +402,12 @@
       const counts = {};
       const quantities = {};
       for (const m of MACHINES) {
-        counts[m.id] = 0; // Kullanıcı 0 makine ile başlar
+        counts[m.id] = 0;
         quantities[m.id] = 1;
       }
       return {
         gold: 0,
-        silver: 1000, // İlk makineyi (1.000 Gümüş) alabilmesi için başlangıç bakiyesi
+        silver: 1000,
         fieldSoil: 0,
         depotSoil: 0,
         depotCapacity: 1000,
@@ -589,7 +588,7 @@
       state = getDefaultState();
       saveState();
       render();
-      showToast("İlerleme 0 makine ile sıfırlandı.");
+      showToast("İlerleme sıfırlandı.");
     }
 
     function renderHeader() {
@@ -654,11 +653,8 @@
             </div>
           </div>
           <div class="btn-row">
-            <button class="amber" type="button" style="flex:1" onclick="transferFieldToDepot()">
+            <button class="amber" type="button" style="width:100%" onclick="transferFieldToDepot()">
               Depoya Aktar
-            </button>
-            <button class="secondary" type="button" onclick="advanceTimeBySeconds(3600); saveState(); render(); showToast('+1 saat üretim eklendi.');">
-              +1 Saat İleri Sar
             </button>
           </div>
         </div>
@@ -703,25 +699,10 @@
     function renderShopView() {
       return `
         <div class="card">
-          <div class="section-title"><span>Gümüş Paketleri (Test)</span></div>
-          <div class="list-item">
-            <div>
-              <b>2.500 Gümüş Paketi</b>
-              <div class="muted">Yeni makine alımları için hızlı bakiye</div>
-            </div>
-            <button type="button" onclick="state.silver += 2500; saveState(); render(); showToast('+2.500 Gümüş eklendi.');">
-              Al
-            </button>
-          </div>
-          <div class="list-item">
-            <div>
-              <b>15.000 Gümüş Paketi</b>
-              <div class="muted">Orta sınıf makineler için bakiye</div>
-            </div>
-            <button type="button" onclick="state.silver += 15000; saveState(); render(); showToast('+15.000 Gümüş eklendi.');">
-              Al
-            </button>
-          </div>
+          <div class="section-title"><span>Mağaza</span></div>
+          <p class="muted">
+            İş makinelerini <b>Makineler</b> ekranından Gümüş bakiyenle satın alabilir, kazdığın toprağı <b>Depo</b> üzerinden Altın ve Gümüşe çevirebilirsin.
+          </p>
         </div>
       `;
     }
@@ -765,7 +746,7 @@
         <div class="card">
           <div class="section-title"><span>Arkadaş Daveti & Ayarlar</span></div>
           <p class="muted" style="margin-bottom:12px;">
-            Arkadaşlarını davet et veya şantiye verilerini sıfırdan (0 makine) başlat.
+            Arkadaşlarını davet et veya şantiye verilerini sıfırdan başlat.
           </p>
           <div class="btn-row" style="margin-bottom:10px;">
             <button id="invite-friend-btn" type="button" style="flex:1" onclick="inviteFriend()">
@@ -773,7 +754,7 @@
             </button>
           </div>
           <button class="secondary" type="button" style="width:100%" onclick="resetProgress()">
-            İlerlemeyi Sıfırla (0 Makine)
+            İlerlemeyi Sıfırla
           </button>
         </div>
       `;
