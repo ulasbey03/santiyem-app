@@ -110,6 +110,7 @@
     .muted {
       color: var(--muted);
       font-size: 12px;
+      line-height: 1.45;
     }
 
     .field-stats {
@@ -172,6 +173,12 @@
     button.amber {
       background: var(--soil-light);
       color: #fff;
+    }
+
+    button.small-btn {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
     }
 
     .machines-grid {
@@ -270,6 +277,70 @@
 
     .list-item:last-child {
       margin-bottom: 0;
+    }
+
+    .wallet-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+
+    .wallet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .wallet-addr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text);
+      word-break: break-all;
+      background: var(--bg);
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .rate-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
     }
 
     .toast {
@@ -383,6 +454,27 @@
     const STORAGE_KEY = "santiye_mini_app_v1";
     const APP_URL = "https://t.me/diggers_bot/app";
     const INVITE_TEXT = "Şantiyem'e gel, iş makineleriyle toprak kazıp birlikte büyütelim!";
+    const ADMIN_CONTACT_URL = "https://t.me/kullanici_adin"; // Kendi Telegram kullanıcı adını yaz
+    const USD_TO_SILVER_RATE = 10000; // 1 USD = 10.000 oyun içi para (Gümüş)
+
+    // Kendi kripto cüzdan adreslerini buraya gir
+    const CRYPTO_WALLETS = [
+      {
+        id: "usdt_trc20",
+        network: "USDT — TRC20 (Tron)",
+        address: "TYourTronWalletAddressHere123456789"
+      },
+      {
+        id: "usdt_bep20",
+        network: "USDT / BNB — BEP20 (BNB Smart Chain)",
+        address: "0xYourEvmWalletAddressHere1234567890abcdef"
+      },
+      {
+        id: "ton",
+        network: "TON — The Open Network",
+        address: "UQYourTonWalletAddressHere1234567890"
+      }
+    ];
 
     const MACHINES = [
       { id: "mini_excavator", name: "Mini Ekskavatör", icon: "🚜", hourlySoil: 42, cost: 1000 },
@@ -414,6 +506,7 @@
         totalTransferredSoil: 0,
         totalSoldSoil: 0,
         claimedTasks: [],
+        depositRequests: [],
         counts,
         quantities,
         lastTick: Date.now()
@@ -434,7 +527,8 @@
           ...parsed,
           counts: { ...def.counts, ...(parsed.counts || {}) },
           quantities: { ...def.quantities, ...(parsed.quantities || {}) },
-          claimedTasks: Array.isArray(parsed.claimedTasks) ? parsed.claimedTasks : []
+          claimedTasks: Array.isArray(parsed.claimedTasks) ? parsed.claimedTasks : [],
+          depositRequests: Array.isArray(parsed.depositRequests) ? parsed.depositRequests : []
         };
       } catch {
         return getDefaultState();
@@ -450,7 +544,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => el.classList.remove("show"), 2000);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 2200);
     }
 
     function formatNum(n) {
@@ -566,6 +660,85 @@
       return false;
     }
 
+    function copyText(text, label) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(`${label} kopyalandı.`);
+        }).catch(() => {
+          showToast("Kopyalama desteklenmiyor, elle seçip kopyala.");
+        });
+      } else {
+        showToast("Kopyalama desteklenmiyor, elle seçip kopyala.");
+      }
+    }
+
+    function updateUsdPreview() {
+      const amtEl = document.getElementById("deposit-amount");
+      const prevEl = document.getElementById("usd-silver-preview");
+      if (!amtEl || !prevEl) return;
+      const usdVal = parseFloat(amtEl.value);
+      const silverVal = Number.isFinite(usdVal) && usdVal > 0 ? usdVal * USD_TO_SILVER_RATE : 0;
+      prevEl.textContent = `🥈 ${formatNum(silverVal)} Gümüş`;
+    }
+
+    function submitDepositRequest() {
+      const netEl = document.getElementById("deposit-network");
+      const amtEl = document.getElementById("deposit-amount");
+      const txEl = document.getElementById("deposit-txid");
+
+      const network = netEl ? netEl.value : "";
+      const usdAmount = amtEl ? parseFloat(amtEl.value) : NaN;
+      const txid = txEl ? txEl.value.trim() : "";
+
+      if (!Number.isFinite(usdAmount) || usdAmount <= 0) {
+        showToast("Lütfen geçerli bir USD tutarı gir.");
+        return;
+      }
+      if (!txid || txid.length < 6) {
+        showToast("Lütfen geçerli bir TXID / İşlem Hash'i gir.");
+        return;
+      }
+
+      const estimatedSilver = Math.floor(usdAmount * USD_TO_SILVER_RATE);
+
+      state.depositRequests.unshift({
+        id: "req_" + Date.now(),
+        network,
+        usdAmount,
+        estimatedSilver,
+        txid,
+        status: "Onay Bekliyor",
+        createdAt: new Date().toLocaleString("tr-TR")
+      });
+      saveState();
+      render();
+      showToast("Yatırım bildirimi kaydedildi. Onay bekleniyor.");
+    }
+
+    function sendDepositReceiptToAdmin(reqIndex) {
+      const req = state.depositRequests[reqIndex];
+      if (!req) return;
+      const tgUser = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe
+        ? window.Telegram.WebApp.initDataUnsafe.user
+        : null;
+      const who = tgUser ? `${tgUser.first_name || ""} (@${tgUser.username || "yok"}, ID: ${tgUser.id})` : "Misafir";
+
+      const msg =
+        `Merhaba, Şantiyem bakiye ekleme bildirimi:\n` +
+        `Kullanıcı: ${who}\n` +
+        `Ağ: ${req.network}\n` +
+        `Tutar: $${req.usdAmount} (${formatNum(req.estimatedSilver)} Gümüş)\n` +
+        `TXID: ${req.txid}`;
+
+      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(ADMIN_CONTACT_URL)}&text=${encodeURIComponent(msg)}`;
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (tg && typeof tg.openTelegramLink === "function") {
+        tg.openTelegramLink(shareUrl);
+      } else {
+        window.open(shareUrl, "_blank", "noopener,noreferrer");
+      }
+    }
+
     function inviteFriend() {
       const tg = window.Telegram && window.Telegram.WebApp;
       const userId = tg && tg.initDataUnsafe && tg.initDataUnsafe.user
@@ -581,14 +754,6 @@
       } else {
         window.open(shareUrl, "_blank", "noopener,noreferrer");
       }
-    }
-
-    function resetProgress() {
-      localStorage.removeItem(STORAGE_KEY);
-      state = getDefaultState();
-      saveState();
-      render();
-      showToast("İlerleme sıfırlandı.");
     }
 
     function renderHeader() {
@@ -697,12 +862,65 @@
     }
 
     function renderShopView() {
+      const walletsHtml = CRYPTO_WALLETS.map((w) => `
+        <div class="wallet-box">
+          <div class="wallet-head">
+            <span>${w.network}</span>
+            <button class="secondary small-btn" type="button" onclick="copyText('${w.address}', '${w.network} adresi')">
+              Kopyala
+            </button>
+          </div>
+          <div class="wallet-addr">${w.address}</div>
+        </div>
+      `).join("");
+
+      const networkOptionsHtml = CRYPTO_WALLETS.map((w) => `
+        <option value="${w.network}">${w.network}</option>
+      `).join("");
+
+      const requestsHtml = state.depositRequests.length
+        ? state.depositRequests.map((r, idx) => `
+            <div class="list-item">
+              <div>
+                <b>$${r.usdAmount} → 🥈 ${formatNum(r.estimatedSilver)}</b>
+                <div class="muted">${r.network}</div>
+                <div class="muted">TXID: ${r.txid}</div>
+                <div class="muted">${r.createdAt} — <b>${r.status}</b></div>
+              </div>
+              <button class="secondary small-btn" type="button" onclick="sendDepositReceiptToAdmin(${idx})">
+                İlet
+              </button>
+            </div>
+          `).join("")
+        : `<p class="muted">Henüz yatırım bildirimi göndermedin.</p>`;
+
       return `
         <div class="card">
-          <div class="section-title"><span>Mağaza</span></div>
-          <p class="muted">
-            İş makinelerini <b>Makineler</b> ekranından Gümüş bakiyenle satın alabilir, kazdığın toprağı <b>Depo</b> üzerinden Altın ve Gümüşe çevirebilirsin.
+          <div class="section-title"><span>Bakiye Ekle (Kripto Yatırım)</span></div>
+          <div class="rate-banner">
+            <span>Kur: <b>$1 = 10.000 Gümüş</b></span>
+            <span id="usd-silver-preview" class="silver">🥈 0 Gümüş</span>
+          </div>
+          <p class="muted" style="margin-bottom:12px;">
+            Aşağıdaki cüzdan adreslerinden uygun ağı seçip USD transferi yapabilir, ardından tutar ve işlem hash'ini (TXID) girerek bildirim bırakabilirsin.
           </p>
+          ${walletsHtml}
+
+          <div class="input-group">
+            <select id="deposit-network">
+              ${networkOptionsHtml}
+            </select>
+            <input id="deposit-amount" type="number" step="any" min="0.01" placeholder="Gönderilen tutar (USD, ör. 5)" oninput="updateUsdPreview()" />
+            <input id="deposit-txid" type="text" placeholder="İşlem Hash / TXID" />
+            <button type="button" onclick="submitDepositRequest()">
+              Yatırım Bildirimi Gönder
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title"><span>Yatırım Bildirimlerim</span></div>
+          ${requestsHtml}
         </div>
       `;
     }
@@ -744,18 +962,15 @@
     function renderMenuView() {
       return `
         <div class="card">
-          <div class="section-title"><span>Arkadaş Daveti & Ayarlar</span></div>
+          <div class="section-title"><span>Arkadaş Daveti</span></div>
           <p class="muted" style="margin-bottom:12px;">
-            Arkadaşlarını davet et veya şantiye verilerini sıfırdan başlat.
+            Arkadaşlarını şantiyeye davet ederek birlikte büyüyebilirsiniz.
           </p>
-          <div class="btn-row" style="margin-bottom:10px;">
-            <button id="invite-friend-btn" type="button" style="flex:1" onclick="inviteFriend()">
+          <div class="btn-row">
+            <button id="invite-friend-btn" type="button" style="width:100%" onclick="inviteFriend()">
               Arkadaşını Davet Et
             </button>
           </div>
-          <button class="secondary" type="button" style="width:100%" onclick="resetProgress()">
-            İlerlemeyi Sıfırla
-          </button>
         </div>
       `;
     }
@@ -765,7 +980,10 @@
       const container = document.getElementById("view-container");
       if (activeTab === "machines") container.innerHTML = renderMachinesView();
       else if (activeTab === "depot") container.innerHTML = renderDepotView();
-      else if (activeTab === "shop") container.innerHTML = renderShopView();
+      else if (activeTab === "shop") {
+        container.innerHTML = renderShopView();
+        updateUsdPreview();
+      }
       else if (activeTab === "tasks") container.innerHTML = renderTasksView();
       else if (activeTab === "menu") container.innerHTML = renderMenuView();
 
