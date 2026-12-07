@@ -451,8 +451,8 @@
   </nav>
 
   <script>
-    // Kendi Supabase proje adresini gir: https://nrcsyscdaflqzhbyvehv.supabase.co/functions/v1/dirtrush-api
     const API_URL = "https://nrcsyscdaflqzhbyvehv.supabase.co/functions/v1/dirtrush-api";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fWo_1xxqUEOehKS2HCb8Vg_vgE53_oW";
     const APP_URL = "https://t.me/dirtrush_bot/DirtRush";
     const ADMIN_CONTACT_URL = "https://t.me/kullanici_adin";
     const USD_TO_SILVER_RATE = 10000;
@@ -688,7 +688,11 @@
       try {
         const res = await fetch(API_URL, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
+            "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          },
           body: JSON.stringify({
             action,
             initData,
