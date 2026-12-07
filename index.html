@@ -456,6 +456,7 @@
     const APP_URL = "https://t.me/dirtrush_bot/DirtRush";
     const ADMIN_CONTACT_URL = "https://t.me/kullanici_adin";
     const USD_TO_SILVER_RATE = 10000;
+    const CLAIM_COOLDOWN_MS = 4 * 60 * 60 * 1000;
 
     const CRYPTO_WALLETS = [
       { id: "usdt_trc20", network: "USDT — TRC20 (Tron)", address: "TYourTronWalletAddressHere123456789" },
@@ -491,6 +492,10 @@
         hourlyRate: "Saatlik Üretim",
         perHour: "/sa",
         transferBtn: "Depoya Aktar",
+        bonus4hTitle: "4 Saatlik Giriş Ödülü",
+        bonus4hDesc: "Her 4 saatte bir giriş ödülü alarak sahaya daha hızlı makine ekleyebilirsin.",
+        claim4hReady: "Ödülü Al (🥈 150)",
+        claim4hWait: "Sonraki ödül",
         machinesTitle: "İş Makineleri",
         startedZero: "0 makineyle başladın",
         fleetActive: "Filo aktif",
@@ -523,7 +528,8 @@
         claimBtn: "Ödülü Al",
         inProgressBtn: "Devam",
         inviteTitle: "Arkadaş Daveti",
-        inviteDesc: "Arkadaşlarını DirtRush'a davet ederek birlikte büyüyebilirsiniz.",
+        inviteDesc: "Davet ettiğin her arkadaş kayıt olduğunda sana sabit <b>🥈 250 + 🪙 1</b> ödül verilir.",
+        invitedCountLabel: "Davet edilen arkadaş",
         inviteBtn: "Arkadaşını Davet Et",
         inviteText: "DirtRush'a gel, iş makineleriyle toprak kazıp birlikte büyütelim!",
         copiedToast: "kopyalandı.",
@@ -543,6 +549,10 @@
         hourlyRate: "Hourly Output",
         perHour: "/hr",
         transferBtn: "Move to Depot",
+        bonus4hTitle: "4-Hour Check-In Reward",
+        bonus4hDesc: "Claim a small check-in bonus every 4 hours to expand your fleet faster.",
+        claim4hReady: "Claim Bonus (🥈 150)",
+        claim4hWait: "Next bonus in",
         machinesTitle: "Machines",
         startedZero: "Started with 0 machines",
         fleetActive: "Fleet active",
@@ -575,7 +585,8 @@
         claimBtn: "Claim",
         inProgressBtn: "In Progress",
         inviteTitle: "Invite Friends",
-        inviteDesc: "Invite friends to DirtRush and grow your operation together.",
+        inviteDesc: "Each friend who joins gives you a fixed reward of <b>🥈 250 + 🪙 1</b>.",
+        invitedCountLabel: "Invited friends",
         inviteBtn: "Invite a Friend",
         inviteText: "Join DirtRush, dig soil with heavy machines, and grow together!",
         copiedToast: "copied.",
@@ -613,7 +624,7 @@
         username: null,
         first_name: "Operator",
         gold: 0,
-        silver: 1000,
+        silver: 2000,
         field_soil: 0,
         depot_soil: 0,
         depot_capacity: 1000,
@@ -627,6 +638,7 @@
           dump_truck: 0,
           mega_digger: 0
         },
+        last_claim_4h: null,
         last_tick: new Date().toISOString()
       },
       deposits: [],
@@ -643,6 +655,23 @@
 
     function formatNum(n) {
       return Math.floor(Number(n || 0)).toLocaleString(lang === "tr" ? "tr-TR" : "en-US");
+    }
+
+    function formatDuration(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      const pad = (x) => String(x).padStart(2, "0");
+      return `${pad(h)}:${pad(m)}:${pad(s)}`;
+    }
+
+    function get4hRemainingMs() {
+      const lastIso = serverState.user.last_claim_4h;
+      if (!lastIso) return 0;
+      const lastMs = new Date(lastIso).getTime();
+      if (!Number.isFinite(lastMs)) return 0;
+      return Math.max(0, CLAIM_COOLDOWN_MS - (Date.now() - lastMs));
     }
 
     function getHourlySoil() {
@@ -714,6 +743,13 @@
       } finally {
         isBusy = false;
         render();
+      }
+    }
+
+    async function claim4hBonus() {
+      const res = await callApi("claim_4h_bonus");
+      if (res) {
+        showToast(lang === "tr" ? "4 saatlik giriş ödülü eklendi (+150 Gümüş)!" : "4-hour check-in bonus claimed (+150 Silver)!");
       }
     }
 
@@ -851,6 +887,7 @@
       const totalCount = getTotalMachines();
       const liveField = getLiveFieldSoil();
       const counts = serverState.user.machine_counts || {};
+      const rem4h = get4hRemainingMs();
 
       const cardsHtml = MACHINES.map((m) => {
         const owned = Number(counts[m.id] || 0);
@@ -904,6 +941,22 @@
               ${t.transferBtn}
             </button>
           </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">
+            <span>${t.bonus4hTitle}</span>
+            <span class="silver"><b>🥈 150</b></span>
+          </div>
+          <p class="muted" style="margin-bottom:10px;">${t.bonus4hDesc}</p>
+          <button
+            type="button"
+            style="width:100%"
+            ${(rem4h > 0 || isBusy) ? "disabled" : ""}
+            onclick="claim4hBonus()"
+          >
+            ${rem4h > 0 ? `${t.claim4hWait}: ${formatDuration(rem4h)}` : t.claim4hReady}
+          </button>
         </div>
 
         <div class="section-title">
@@ -1045,7 +1098,8 @@
       return `
         <div class="card">
           <div class="section-title"><span>${t.inviteTitle}</span></div>
-          <p class="muted" style="margin-bottom:12px;">${t.inviteDesc}</p>
+          <p class="muted" style="margin-bottom:8px;">${t.inviteDesc}</p>
+          <p class="muted" style="margin-bottom:12px;">${t.invitedCountLabel}: <b>${formatNum(serverState.referralCount)}</b></p>
           <div class="btn-row">
             <button id="invite-friend-btn" type="button" style="width:100%" onclick="inviteFriend()">
               ${t.inviteBtn}
@@ -1087,7 +1141,7 @@
     callApi("sync");
 
     setInterval(() => {
-      if (activeTab === "machines" && getHourlySoil() > 0) {
+      if (activeTab === "machines" && (getHourlySoil() > 0 || get4hRemainingMs() > 0)) {
         render();
       }
     }, 1000);
