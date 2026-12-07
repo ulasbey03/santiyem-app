@@ -436,6 +436,13 @@
       margin-top: 1px;
     }
 
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
     .zone-signboard {
       background: linear-gradient(180deg, #b45309, #78350f);
       border: 2px solid #fde68a;
@@ -452,6 +459,17 @@
       font-weight: 900;
       color: #fef08a;
       line-height: 1.2;
+    }
+
+    .guide-reopen-pill {
+      background: rgba(15, 23, 62, 0.88);
+      border: 1px solid #93c5fd;
+      color: #e0f2fe;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 9.5px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .scene-overlay-bottom {
@@ -540,6 +558,83 @@
     .oyna-btn:active:not(:disabled) {
       transform: translateY(2px);
       box-shadow: 0 3px 0 #92400e;
+    }
+
+    /* Yeni Üye Tanıtım Rehberi Kartı */
+    .onboarding-card {
+      background: linear-gradient(135deg, rgba(15, 23, 62, 0.94), rgba(30, 58, 138, 0.94));
+      border: 2px solid #fbbf24;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .onboarding-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .onboarding-step-pill {
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid #fbbf24;
+      color: #fde047;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .onboarding-skip {
+      background: transparent;
+      border: none;
+      color: #93c5fd;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 4px;
+      cursor: pointer;
+    }
+
+    .onboarding-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .onboarding-desc {
+      font-size: 12px;
+      color: #dbeafe;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .onboarding-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .onboarding-dot {
+      height: 6px;
+      flex: 1;
+      border-radius: 999px;
+      background: rgba(147, 197, 253, 0.3);
+    }
+
+    .onboarding-dot.active {
+      background: #fde047;
+    }
+
+    .onboarding-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
     /* Mavi Oyun Paneli */
@@ -828,31 +923,6 @@
       color: var(--muted);
       font-size: 12px;
       line-height: 1.45;
-    }
-
-    .field-stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .stat-box {
-      background: rgba(15, 23, 62, 0.78);
-      border: 1px solid rgba(147, 197, 253, 0.35);
-      border-radius: 11px;
-      padding: 8px 10px;
-    }
-
-    .stat-label {
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-
-    .stat-value {
-      font-size: 13px;
-      font-weight: 800;
     }
 
     button {
@@ -1240,10 +1310,38 @@
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fWo_1xxqUEOehKS2HCb8Vg_vgE53_oW";
     const APP_URL = "https://t.me/dirtrush_bot/DirtRush";
     const ADMIN_CONTACT_URL = "https://t.me/kullanici_adin";
+    const GUIDE_STORAGE_KEY = "dirtrush_guide_dismissed_v1";
     const USD_TO_SILVER_RATE = 10000;
     const GOLD_TO_USD_RATE = 10000;
     const MIN_WITHDRAW_GOLD = 2;
     const CLAIM_COOLDOWN_MS = 4 * 60 * 60 * 1000;
+
+    const GUIDE_STEPS = [
+      {
+        title: "1. Kepçe / İş Makinesi Al ve Üretime Başla",
+        desc: "Makineler sekmesinden ilk iş makineni (örneğin Mini Ekskavatör) alarak sahada otomatik toprak kazımına başla.",
+        actionLabel: "Makinelere Git",
+        actionTab: "machines"
+      },
+      {
+        title: "2. Kazım Hızını ve Depo Doluluğunu Takip Et",
+        desc: "Makinelerin çalıştıkça sahada toprak birikir ve kepçenin altındaki depo çubuğu anlık doluluk oranını gösterir.",
+        actionLabel: null,
+        actionTab: null
+      },
+      {
+        title: "3. Depoyu Boşalt, Sat ve Kapasiteyi Artır",
+        desc: "Depoyu Boşalt & Sat butonuyla biriken toprakları satıp Altın ve Gümüş kazan; Depoyu Yükselt ile kapasiteyi +500 artır.",
+        actionLabel: null,
+        actionTab: null
+      },
+      {
+        title: "4. Görevler, Market ve Para Çekim",
+        desc: "Görevlerden ve arkadaş davetlerinden ekstra ödül topla, Market'ten bakiye yükle ve biriken Altınlarını Çekim sekmesinden çek.",
+        actionLabel: "Çekim Ekranına Bak",
+        actionTab: "withdraw"
+      }
+    ];
 
     const CRYPTO_OPTIONS = [
       {
@@ -1300,6 +1398,14 @@
     let selectedCryptoId = CRYPTO_OPTIONS[0].id;
     let isBusy = false;
     let lastSaleSummary = null;
+
+    let guideStepIndex = 0;
+    let guideDismissed = false;
+    try {
+      guideDismissed = localStorage.getItem(GUIDE_STORAGE_KEY) === "1";
+    } catch {
+      guideDismissed = false;
+    }
 
     let quantities = {
       mini_excavator: 1,
@@ -1408,6 +1514,49 @@
       return Object.values(counts).reduce((acc, v) => acc + Number(v || 0), 0);
     }
 
+    function isNewMember() {
+      return getTotalMachines() === 0;
+    }
+
+    function shouldShowGuide() {
+      if (!guideDismissed) return true;
+      return false;
+    }
+
+    function dismissGuide() {
+      guideDismissed = true;
+      try {
+        localStorage.setItem(GUIDE_STORAGE_KEY, "1");
+      } catch {}
+      render();
+    }
+
+    function openGuide() {
+      guideDismissed = false;
+      guideStepIndex = 0;
+      try {
+        localStorage.removeItem(GUIDE_STORAGE_KEY);
+      } catch {}
+      render();
+    }
+
+    function nextGuideStep() {
+      if (guideStepIndex < GUIDE_STEPS.length - 1) {
+        guideStepIndex += 1;
+        render();
+      } else {
+        dismissGuide();
+        showToast("Tanıtım tamamlandı! İyi kazançlar.");
+      }
+    }
+
+    function prevGuideStep() {
+      if (guideStepIndex > 0) {
+        guideStepIndex -= 1;
+        render();
+      }
+    }
+
     function getTaskProgress(task) {
       const u = serverState.user;
       if (task.id === "first_machine") return Math.min(task.target, getTotalMachines());
@@ -1480,13 +1629,8 @@
     }
 
     async function onPlayAction() {
-      if (getTotalMachines() === 0) {
-        switchTab("machines");
-        showToast("Kazıma başlamak için önce bir iş makinesi ekle!");
-        return;
-      }
-      await callApi("sync");
-      showToast("Kepçe sahada toprak çıkarmaya devam ediyor!");
+      switchTab("machines");
+      showToast("İlk kepçe / iş makineni seçip üretime başla!");
     }
 
     async function dumpAndSellDepot() {
@@ -1550,6 +1694,7 @@
       const res = await callApi("buy_machine", { machineId, qty });
       if (res) {
         quantities[machineId] = 1;
+        dismissGuide();
         showToast("İş makinesi filoya eklendi!");
       }
     }
@@ -1778,9 +1923,51 @@
       }
     }
 
+    function renderGuideCard() {
+      if (!shouldShowGuide()) return "";
+      const step = GUIDE_STEPS[guideStepIndex] || GUIDE_STEPS[0];
+      const isLast = guideStepIndex === GUIDE_STEPS.length - 1;
+
+      const dotsHtml = GUIDE_STEPS.map((_, idx) => `
+        <div class="onboarding-dot ${idx <= guideStepIndex ? "active" : ""}"></div>
+      `).join("");
+
+      return `
+        <div class="onboarding-card">
+          <div class="onboarding-top">
+            <span class="onboarding-step-pill">OYUN REHBERİ • ${guideStepIndex + 1}/${GUIDE_STEPS.length}</span>
+            <button type="button" class="onboarding-skip" onclick="dismissGuide()">Kapat ✕</button>
+          </div>
+          <div class="onboarding-title">${step.title}</div>
+          <div class="onboarding-desc">${step.desc}</div>
+          <div class="onboarding-dots">${dotsHtml}</div>
+          <div class="onboarding-actions">
+            <div style="display:flex;gap:6px;">
+              <button
+                type="button"
+                class="secondary small-btn"
+                ${guideStepIndex === 0 ? "disabled" : ""}
+                onclick="prevGuideStep()"
+              >
+                ‹ Geri
+              </button>
+              ${step.actionTab
+                ? `<button type="button" class="secondary small-btn" onclick="switchTab('${step.actionTab}')">${step.actionLabel}</button>`
+                : ""
+              }
+            </div>
+            <button type="button" class="small-btn" onclick="nextGuideStep()">
+              ${isLast ? "Tamam ✓" : "İleri ›"}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
     function renderHomeView() {
       const hourly = getHourlySoil();
       const totalMachines = getTotalMachines();
+      const showPlayCta = isNewMember();
       const rem4h = get4hRemainingMs();
       const isDigging = hourly > 0;
       const zoneLevel = Math.max(1, Math.floor(totalMachines / 2) + 1);
@@ -1799,9 +1986,10 @@
         : "";
 
       return `
+        ${renderGuideCard()}
+
         <div class="home-scene ${isDigging ? "active" : ""}">
           <svg class="scene-bg-svg" viewBox="0 0 360 365" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <!-- Uzak Şehir & Vinçler -->
             <rect x="20" y="118" width="24" height="90" fill="#60a5fa" opacity="0.65" />
             <rect x="48" y="92" width="28" height="116" fill="#3b82f6" opacity="0.6" />
             <line x1="92" y1="56" x2="92" y2="205" stroke="#1e40af" stroke-width="3" opacity="0.55" />
@@ -1809,22 +1997,18 @@
             <line x1="292" y1="64" x2="292" y2="205" stroke="#1e40af" stroke-width="3" opacity="0.55" />
             <line x1="240" y1="76" x2="325" y2="76" stroke="#1e40af" stroke-width="2.5" opacity="0.55" />
 
-            <!-- Toprak Zemin & Kazı Yığını -->
             <path d="M 0 198 Q 110 184 220 198 T 360 194 L 360 365 L 0 365 Z" fill="#c26d1f" />
             <path d="M 0 218 Q 140 204 270 218 T 360 214 L 360 365 L 0 365 Z" fill="#854412" />
             <ellipse cx="142" cy="210" rx="56" ry="13" fill="#a15316" />
             <ellipse cx="174" cy="213" rx="30" ry="8" fill="#d97706" />
 
-            <!-- Kalkan Toz Bulutları -->
             <circle class="dust-puff dust-a" cx="132" cy="202" r="9" fill="#fef3c7" />
             <circle class="dust-puff dust-b" cx="158" cy="204" r="8" fill="#fde68a" />
 
-            <!-- Uçan Toprak & Taş Parçacıkları -->
             <circle class="soil-clod clod-a" cx="134" cy="196" r="5" fill="#fbbf24" />
             <circle class="soil-clod clod-b" cx="154" cy="194" r="4.2" fill="#f59e0b" />
             <circle class="soil-clod clod-c" cx="144" cy="190" r="3.6" fill="#fef08a" />
 
-            <!-- Ekskavatör Gövde & Paletler -->
             <g class="excavator-chassis">
               <rect x="198" y="148" width="76" height="28" rx="7" fill="#f59e0b" stroke="#7c2d12" stroke-width="2" />
               <rect x="218" y="134" width="38" height="15" rx="4" fill="#bae6fd" stroke="#1e293b" stroke-width="1.5" />
@@ -1834,7 +2018,6 @@
               <circle cx="268" cy="184.5" r="5" fill="#cbd5e1" />
             </g>
 
-            <!-- Çok Eklemli Gerçekçi Bom + Kol + Kepçe -->
             <g class="boom-assembly">
               <line x1="204" y1="158" x2="156" y2="124" stroke="#fde047" stroke-width="8.5" stroke-linecap="round" />
               <line x1="196" y1="168" x2="154" y2="142" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round" />
@@ -1873,9 +2056,15 @@
                 </button>
               </div>
 
-              <button type="button" class="zone-signboard" onclick="switchTab('machines')">
-                <div class="zone-sign-title">Seviye ${zoneLevel}<br />Yeni Bölge<br />Açıldı!</div>
-              </button>
+              <div class="right-stack">
+                <button type="button" class="zone-signboard" onclick="switchTab('machines')">
+                  <div class="zone-sign-title">Seviye ${zoneLevel}<br />Yeni Bölge<br />Açıldı!</div>
+                </button>
+                ${guideDismissed
+                  ? `<button type="button" class="guide-reopen-pill" onclick="openGuide()">📖 Rehber</button>`
+                  : ""
+                }
+              </div>
             </div>
           </div>
 
@@ -1895,9 +2084,10 @@
               </div>
             </div>
 
-            <button type="button" class="oyna-btn" ${isBusy ? "disabled" : ""} onclick="onPlayAction()">
-              Oyna »
-            </button>
+            ${showPlayCta
+              ? `<button type="button" class="oyna-btn" ${isBusy ? "disabled" : ""} onclick="onPlayAction()">Oyna »</button>`
+              : ""
+            }
           </div>
         </div>
 
