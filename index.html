@@ -454,8 +454,10 @@
     const API_URL = "https://nrcsyscdaflqzhbyvehv.supabase.co/functions/v1/dirtrush-api";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fWo_1xxqUEOehKS2HCb8Vg_vgE53_oW";
     const APP_URL = "https://t.me/dirtrush_bot/DirtRush";
-    const ADMIN_CONTACT_URL = "https://t.me/JackKotlin";
+    const ADMIN_CONTACT_URL = "https://t.me/kullanici_adin";
     const USD_TO_SILVER_RATE = 10000;
+    const GOLD_TO_USD_RATE = 10000;
+    const MIN_WITHDRAW_GOLD = 2;
     const CLAIM_COOLDOWN_MS = 4 * 60 * 60 * 1000;
 
     const CRYPTO_WALLETS = [
@@ -521,6 +523,8 @@
         noDeposits: "Henüz yatırım bildirimi göndermedin.",
         pendingStatus: "Onay Bekliyor",
         approvedStatus: "Onaylandı",
+        paidStatus: "Ödendi",
+        rejectedStatus: "Reddedildi (İade Edildi)",
         sendToAdmin: "İlet",
         tasksTitle: "Görevler",
         rewardLabel: "Ödül",
@@ -532,6 +536,14 @@
         invitedCountLabel: "Davet edilen arkadaş",
         inviteBtn: "Arkadaşını Davet Et",
         inviteText: "DirtRush'a gel, iş makineleriyle toprak kazıp birlikte büyütelim!",
+        withdrawTitle: "Bakiye Çekimi (Altın → USD)",
+        withdrawRateLabel: "Çekim Kuru: <b>10.000 Altın = $1</b>",
+        withdrawDesc: "Minimum çekim <b>2 Altın</b>. Talep açıldığında Altın bakiyen düşülür; reddedilirse otomatik iade edilir.",
+        withdrawGoldPlaceholder: "Çekilecek Altın (min. 2)",
+        withdrawWalletPlaceholder: "Cüzdan Adresin",
+        submitWithdrawBtn: "Çekim Talebi Oluştur",
+        myWithdrawals: "Çekim Taleplerim",
+        noWithdrawals: "Henüz çekim talebi oluşturmadın.",
         copiedToast: "kopyalandı.",
         openInTelegram: "Lütfen bu uygulamayı Telegram üzerinden aç.",
         syncError: "Sunucu ile bağlantı kurulamadı."
@@ -578,6 +590,8 @@
         noDeposits: "No deposit notices submitted yet.",
         pendingStatus: "Pending Approval",
         approvedStatus: "Approved",
+        paidStatus: "Paid",
+        rejectedStatus: "Rejected (Refunded)",
         sendToAdmin: "Send",
         tasksTitle: "Tasks",
         rewardLabel: "Reward",
@@ -589,6 +603,14 @@
         invitedCountLabel: "Invited friends",
         inviteBtn: "Invite a Friend",
         inviteText: "Join DirtRush, dig soil with heavy machines, and grow together!",
+        withdrawTitle: "Withdraw Balance (Gold → USD)",
+        withdrawRateLabel: "Rate: <b>10,000 Gold = $1</b>",
+        withdrawDesc: "Minimum withdrawal is <b>2 Gold</b>. Gold is deducted when submitted and refunded if rejected.",
+        withdrawGoldPlaceholder: "Gold to withdraw (min. 2)",
+        withdrawWalletPlaceholder: "Your Wallet Address",
+        submitWithdrawBtn: "Submit Withdrawal Request",
+        myWithdrawals: "My Withdrawals",
+        noWithdrawals: "No withdrawal requests yet.",
         copiedToast: "copied.",
         openInTelegram: "Please open this Mini App inside Telegram.",
         syncError: "Could not reach server."
@@ -642,6 +664,7 @@
         last_tick: new Date().toISOString()
       },
       deposits: [],
+      withdrawals: [],
       referralCount: 0
     };
 
@@ -655,6 +678,13 @@
 
     function formatNum(n) {
       return Math.floor(Number(n || 0)).toLocaleString(lang === "tr" ? "tr-TR" : "en-US");
+    }
+
+    function formatUsd(n) {
+      const val = Number(n || 0);
+      if (!Number.isFinite(val) || val <= 0) return "$0";
+      const formatted = val.toFixed(6).replace(/0+$/, "").replace(/\.$/, "");
+      return `$${formatted}`;
     }
 
     function formatDuration(ms) {
@@ -735,6 +765,7 @@
         }
         if (data.user) serverState.user = data.user;
         if (Array.isArray(data.deposits)) serverState.deposits = data.deposits;
+        if (Array.isArray(data.withdrawals)) serverState.withdrawals = data.withdrawals;
         if (typeof data.referralCount === "number") serverState.referralCount = data.referralCount;
         return data;
       } catch {
@@ -812,6 +843,15 @@
       prevEl.textContent = `🥈 ${formatNum(silverVal)} Silver`;
     }
 
+    function updateWithdrawPreview() {
+      const goldEl = document.getElementById("withdraw-gold");
+      const prevEl = document.getElementById("withdraw-usd-preview");
+      if (!goldEl || !prevEl) return;
+      const goldVal = Math.floor(Number(goldEl.value || 0));
+      const usdVal = goldVal > 0 ? goldVal / GOLD_TO_USD_RATE : 0;
+      prevEl.textContent = formatUsd(usdVal);
+    }
+
     async function submitDepositRequest() {
       const netEl = document.getElementById("deposit-network");
       const amtEl = document.getElementById("deposit-amount");
@@ -829,6 +869,34 @@
       const res = await callApi("submit_deposit", { network, usdAmount, txid });
       if (res) {
         showToast(lang === "tr" ? "Yatırım bildirimi kaydedildi." : "Deposit notice submitted.");
+      }
+    }
+
+    async function submitWithdrawRequest() {
+      const netEl = document.getElementById("withdraw-network");
+      const goldEl = document.getElementById("withdraw-gold");
+      const walEl = document.getElementById("withdraw-wallet");
+
+      const network = netEl ? netEl.value : "";
+      const goldAmount = goldEl ? Math.floor(Number(goldEl.value)) : NaN;
+      const walletAddress = walEl ? walEl.value.trim() : "";
+
+      if (!Number.isFinite(goldAmount) || goldAmount < MIN_WITHDRAW_GOLD) {
+        showToast(lang === "tr" ? "En az 2 Altın çekebilirsin." : "Minimum withdrawal is 2 Gold.");
+        return;
+      }
+      if (Number(serverState.user.gold || 0) < goldAmount) {
+        showToast(lang === "tr" ? "Yetersiz Altın bakiyesi." : "Insufficient Gold balance.");
+        return;
+      }
+      if (walletAddress.length < 15) {
+        showToast(lang === "tr" ? "Geçerli bir cüzdan adresi gir." : "Enter a valid wallet address.");
+        return;
+      }
+
+      const res = await callApi("request_withdrawal", { goldAmount, network, walletAddress });
+      if (res) {
+        showToast(lang === "tr" ? "Çekim talebi oluşturuldu." : "Withdrawal request submitted.");
       }
     }
 
@@ -866,6 +934,13 @@
       } else {
         window.open(shareUrl, "_blank", "noopener,noreferrer");
       }
+    }
+
+    function getWithdrawStatusLabel(status) {
+      if (status === "paid") return t.paidStatus;
+      if (status === "approved") return t.approvedStatus;
+      if (status === "rejected") return t.rejectedStatus;
+      return t.pendingStatus;
     }
 
     function renderHeader() {
@@ -1095,6 +1170,23 @@
     }
 
     function renderMenuView() {
+      const networkOptionsHtml = CRYPTO_WALLETS.map((w) => `
+        <option value="${w.network}">${w.network}</option>
+      `).join("");
+
+      const wdListHtml = serverState.withdrawals.length
+        ? serverState.withdrawals.map((w) => `
+            <div class="list-item">
+              <div>
+                <b>🪙 ${formatNum(w.gold_amount)} → ${formatUsd(w.usd_amount)}</b>
+                <div class="muted">${w.network}</div>
+                <div class="muted">${w.wallet_address}</div>
+                <div class="muted"><b>${getWithdrawStatusLabel(w.status)}</b></div>
+              </div>
+            </div>
+          `).join("")
+        : `<p class="muted">${t.noWithdrawals}</p>`;
+
       return `
         <div class="card">
           <div class="section-title"><span>${t.inviteTitle}</span></div>
@@ -1105,6 +1197,30 @@
               ${t.inviteBtn}
             </button>
           </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title"><span>${t.withdrawTitle}</span></div>
+          <div class="rate-banner">
+            <span>${t.withdrawRateLabel}</span>
+            <span id="withdraw-usd-preview" class="gold">$0</span>
+          </div>
+          <p class="muted" style="margin-bottom:10px;">${t.withdrawDesc}</p>
+          <div class="input-group">
+            <select id="withdraw-network">
+              ${networkOptionsHtml}
+            </select>
+            <input id="withdraw-gold" type="number" step="1" min="${MIN_WITHDRAW_GOLD}" placeholder="${t.withdrawGoldPlaceholder}" oninput="updateWithdrawPreview()" />
+            <input id="withdraw-wallet" type="text" placeholder="${t.withdrawWalletPlaceholder}" />
+            <button type="button" ${isBusy ? "disabled" : ""} onclick="submitWithdrawRequest()">
+              ${t.submitWithdrawBtn}
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title"><span>${t.myWithdrawals}</span></div>
+          ${wdListHtml}
         </div>
       `;
     }
@@ -1118,7 +1234,10 @@
         container.innerHTML = renderShopView();
         updateUsdPreview();
       } else if (activeTab === "tasks") container.innerHTML = renderTasksView();
-      else if (activeTab === "menu") container.innerHTML = renderMenuView();
+      else if (activeTab === "menu") {
+        container.innerHTML = renderMenuView();
+        updateWithdrawPreview();
+      }
 
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.tab === activeTab);
