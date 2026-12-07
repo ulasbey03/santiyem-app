@@ -7,17 +7,21 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #181a20;
-      --surface: #222630;
-      --surface-2: #2a2f3c;
-      --border: #323847;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --gold: #f59e0b;
-      --silver: #cbd5e1;
-      --soil-light: #d97706;
+      --bg-top: #2c1e14;
+      --bg-mid: #1d222e;
+      --bg-bottom: #141821;
+      --surface: rgba(34, 39, 52, 0.88);
+      --surface-2: rgba(46, 53, 70, 0.9);
+      --border: rgba(251, 191, 36, 0.18);
+      --border-soft: rgba(148, 163, 184, 0.2);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --gold: #fbbf24;
+      --silver: #e2e8f0;
+      --soil-light: #f59e0b;
+      --soil-dark: #d97706;
       --success: #10b981;
       --success-hover: #059669;
     }
@@ -30,11 +34,14 @@
     }
 
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 80% 8%, rgba(245, 158, 11, 0.22), transparent 42%),
+        radial-gradient(circle at 12% 35%, rgba(56, 189, 248, 0.14), transparent 45%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bottom) 100%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 90px;
     }
 
     .app {
@@ -48,23 +55,26 @@
       justify-content: space-between;
       align-items: center;
       background: var(--surface);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 12px 14px;
       margin-bottom: 12px;
       gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
     }
 
     .brand {
-      font-weight: 700;
+      font-weight: 800;
       font-size: 16px;
       letter-spacing: 0.2px;
+      color: #fff;
     }
 
     .brand span {
       display: block;
       font-size: 11px;
-      font-weight: 400;
+      font-weight: 500;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -77,11 +87,11 @@
 
     .pill {
       background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
       padding: 6px 10px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       display: flex;
       align-items: center;
       gap: 5px;
@@ -93,10 +103,12 @@
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
       padding: 14px;
       margin-bottom: 12px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
     }
 
     .section-title {
@@ -115,13 +127,15 @@
       line-height: 1.45;
     }
 
-    /* Kazı Sahası & Kepçe Animasyonu */
+    /* Canlı Kazı Sahası & Kepçe Animasyonu */
     .dig-stage {
       position: relative;
-      height: 132px;
-      background: linear-gradient(180deg, #1b202b 0%, #232733 68%, #3b2614 68%, #29180b 100%);
+      height: 154px;
+      background:
+        radial-gradient(circle at 75% 22%, rgba(253, 224, 71, 0.25), transparent 36%),
+        linear-gradient(180deg, #1d3557 0%, #2b4c7e 45%, #457b9d 64%, #7c3f12 64%, #4a2309 100%);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       margin-bottom: 12px;
     }
@@ -131,28 +145,28 @@
       top: 8px;
       left: 10px;
       z-index: 4;
-      background: rgba(24, 26, 32, 0.82);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 8px;
+      background: rgba(20, 24, 33, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 9px;
+      padding: 4px 9px;
       font-size: 11px;
-      font-weight: 600;
-      color: var(--text);
+      font-weight: 700;
+      color: #fff;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
 
     .dig-badge .dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #6b7280;
+      background: #94a3b8;
     }
 
     .dig-stage.active .dig-badge .dot {
-      background: var(--success);
-      box-shadow: 0 0 8px var(--success);
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
     }
 
     .dig-svg {
@@ -169,36 +183,33 @@
       transform-origin: 96px 76px;
     }
 
-    .bucket-soil {
-      opacity: 0;
-    }
-
+    .bucket-soil,
     .soil-clod {
       opacity: 0;
     }
 
     .dig-stage.active .excavator-arm {
-      animation: armDig 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      animation: armDig 2.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
 
     .dig-stage.active .bucket-assembly {
-      animation: bucketScoop 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      animation: bucketScoop 2.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
 
     .dig-stage.active .bucket-soil {
-      animation: soilLoad 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      animation: soilLoad 2.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
 
     .dig-stage.active .clod-1 {
-      animation: clodPop1 2.2s ease-out infinite;
+      animation: clodPop1 2.1s ease-out infinite;
     }
 
     .dig-stage.active .clod-2 {
-      animation: clodPop2 2.2s ease-out infinite;
+      animation: clodPop2 2.1s ease-out infinite;
     }
 
     .dig-stage.active .clod-3 {
-      animation: clodPop3 2.2s ease-out infinite;
+      animation: clodPop3 2.1s ease-out infinite;
     }
 
     .dig-stage:not(.active) .excavator-arm {
@@ -213,7 +224,7 @@
     @keyframes armDig {
       0% { transform: rotate(0deg); }
       35% { transform: rotate(15deg); }
-      60% { transform: rotate(-9deg); }
+      60% { transform: rotate(-10deg); }
       85% { transform: rotate(-4deg); }
       100% { transform: rotate(0deg); }
     }
@@ -234,21 +245,21 @@
 
     @keyframes clodPop1 {
       0%, 32% { opacity: 0; transform: translate(0px, 0px) scale(0.6); }
-      45% { opacity: 1; transform: translate(-10px, -16px) scale(1); }
+      45% { opacity: 1; transform: translate(-10px, -17px) scale(1); }
       65% { opacity: 0; transform: translate(-20px, -4px) scale(0.7); }
       100% { opacity: 0; }
     }
 
     @keyframes clodPop2 {
       0%, 35% { opacity: 0; transform: translate(0px, 0px) scale(0.6); }
-      50% { opacity: 1; transform: translate(8px, -18px) scale(1.05); }
-      70% { opacity: 0; transform: translate(18px, -3px) scale(0.65); }
+      50% { opacity: 1; transform: translate(9px, -19px) scale(1.05); }
+      70% { opacity: 0; transform: translate(19px, -3px) scale(0.65); }
       100% { opacity: 0; }
     }
 
     @keyframes clodPop3 {
       0%, 38% { opacity: 0; transform: translate(0px, 0px) scale(0.5); }
-      53% { opacity: 1; transform: translate(-2px, -22px) scale(0.95); }
+      53% { opacity: 1; transform: translate(-2px, -23px) scale(0.95); }
       74% { opacity: 0; transform: translate(-8px, -6px) scale(0.6); }
       100% { opacity: 0; }
     }
@@ -262,7 +273,7 @@
 
     .stat-box {
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       border-radius: 12px;
       padding: 10px 12px;
     }
@@ -285,14 +296,18 @@
 
     button {
       border: none;
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 10px 12px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       color: #fff;
       background: var(--accent);
-      transition: background 0.15s ease, opacity 0.15s ease;
+      transition: background 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
     }
 
     button:hover:not(:disabled) {
@@ -307,23 +322,19 @@
     button.secondary {
       background: var(--surface-2);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
     }
 
     button.amber {
-      background: var(--soil-light);
+      background: linear-gradient(135deg, var(--soil-light), var(--soil-dark));
       color: #fff;
     }
 
     button.pay-btn {
-      background: var(--success);
+      background: linear-gradient(135deg, var(--success), var(--success-hover));
       color: #fff;
       font-size: 14px;
       padding: 12px;
-    }
-
-    button.pay-btn:hover:not(:disabled) {
-      background: var(--success-hover);
     }
 
     button.small-btn {
@@ -332,69 +343,105 @@
       border-radius: 8px;
     }
 
-    .machines-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    .fleet-summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+
+    .machines-list {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
 
-    .machine-card {
+    .machine-row-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 12px 14px;
       display: flex;
-      flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .machine-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
     }
 
     .machine-icon {
-      font-size: 26px;
-      line-height: 1;
-      margin-bottom: 6px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
     }
 
     .machine-name {
       font-size: 14px;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .machine-meta {
       font-size: 12px;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     .machine-owned {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--success);
-      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #34d399;
+      margin-top: 4px;
+    }
+
+    .machine-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .qty-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 6px;
-      margin-bottom: 6px;
     }
 
     .qty-btn {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       padding: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: 14px;
+      border-radius: 8px;
     }
 
     .qty-val {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
+      min-width: 34px;
+      text-align: center;
     }
 
     .progress-wrap {
@@ -404,12 +451,12 @@
       border-radius: 999px;
       overflow: hidden;
       margin: 10px 0 12px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
     }
 
     .progress-bar {
       height: 100%;
-      background: var(--soil-light);
+      background: linear-gradient(90deg, var(--soil-light), var(--gold));
       width: 0%;
       transition: width 0.2s ease;
     }
@@ -420,7 +467,7 @@
       align-items: center;
       gap: 10px;
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       border-radius: 12px;
       padding: 11px 12px;
       margin-bottom: 8px;
@@ -442,7 +489,7 @@
       font-size: 12px;
       border-radius: 8px;
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       color: var(--text);
     }
 
@@ -454,7 +501,7 @@
 
     .summary-panel {
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       border-radius: 12px;
       padding: 12px;
       margin: 10px 0;
@@ -485,7 +532,7 @@
 
     .coin-card {
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       border-radius: 12px;
       padding: 10px 12px;
       display: flex;
@@ -495,22 +542,17 @@
       color: var(--text);
     }
 
-    .coin-card:hover:not(:disabled) {
-      background: #323847;
-      border-color: var(--accent);
-    }
-
     .coin-card.selected {
       border-color: var(--success);
-      background: #1f2e2b;
+      background: rgba(16, 185, 129, 0.16);
     }
 
     .coin-badge {
       width: 30px;
       height: 30px;
       border-radius: 999px;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: var(--bg-bottom);
+      border: 1px solid var(--border-soft);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -536,8 +578,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: var(--bg-bottom);
+      border: 1px solid var(--border-soft);
       border-radius: 10px;
       padding: 9px 10px;
       margin-top: 6px;
@@ -559,7 +601,7 @@
     }
 
     .status-pill {
-      background: #14532d;
+      background: rgba(20, 83, 45, 0.85);
       color: #86efac;
       border: 1px solid #166534;
       font-size: 11px;
@@ -568,6 +610,28 @@
       border-radius: 8px;
       text-transform: uppercase;
       letter-spacing: 0.3px;
+    }
+
+    .wallet-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+
+    .rate-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
     .input-group {
@@ -581,7 +645,7 @@
       width: 100%;
       background: var(--surface-2);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 13px;
@@ -595,11 +659,11 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 86px;
+      bottom: 88px;
       transform: translateX(-50%);
       background: #111318;
       color: #fff;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       padding: 9px 14px;
       border-radius: 10px;
       font-size: 12px;
@@ -621,11 +685,12 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: var(--surface);
+      background: rgba(24, 28, 38, 0.94);
+      backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
       z-index: 100;
     }
 
@@ -633,14 +698,15 @@
       background: transparent;
       color: var(--muted);
       flex: 1;
-      padding: 6px 4px;
+      padding: 6px 2px;
       border-radius: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.15;
     }
 
     .nav-btn:hover:not(:disabled) {
@@ -648,8 +714,9 @@
     }
 
     .nav-btn.active {
-      color: var(--text);
-      background: var(--surface-2);
+      color: #fff;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid var(--border);
     }
 
     .nav-icon {
@@ -677,6 +744,18 @@
   <div id="toast" class="toast"></div>
 
   <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="machines" type="button">
+      <span class="nav-icon">🚜</span>
+      <span id="nav-machines">Machines</span>
+    </button>
+    <button class="nav-btn" data-tab="add_machine" type="button">
+      <span class="nav-icon">➕</span>
+      <span id="nav-add-machine">Add Rig</span>
+    </button>
+    <button class="nav-btn" data-tab="depot" type="button">
+      <span class="nav-icon">📦</span>
+      <span id="nav-depot">Depot</span>
+    </button>
     <button class="nav-btn" data-tab="shop" type="button">
       <span class="nav-icon">🛒</span>
       <span id="nav-shop">Shop</span>
@@ -684,14 +763,6 @@
     <button class="nav-btn" data-tab="tasks" type="button">
       <span class="nav-icon">📋</span>
       <span id="nav-tasks">Tasks</span>
-    </button>
-    <button class="nav-btn active" data-tab="machines" type="button">
-      <span class="nav-icon">🚜</span>
-      <span id="nav-machines">Machines</span>
-    </button>
-    <button class="nav-btn" data-tab="depot" type="button">
-      <span class="nav-icon">📦</span>
-      <span id="nav-depot">Depot</span>
     </button>
     <button class="nav-btn" data-tab="menu" type="button">
       <span class="nav-icon">⚙️</span>
@@ -760,7 +831,8 @@
         fleetSuffix: "Saha Filosu",
         navShop: "Mağaza",
         navTasks: "Görevler",
-        navMachines: "Makineler",
+        navMachines: "Saha",
+        navAddMachine: "Makine Ekle",
         navDepot: "Depo",
         navMenu: "Menü",
         fieldStatus: "Saha Kazım Durumu",
@@ -771,11 +843,13 @@
         diggingActive: "Toprak çıkarılıyor",
         diggingIdle: "Makine bekleniyor",
         transferBtn: "Depoya Aktar",
+        goAddMachineBtn: "İş Makinesi Ekle",
         bonus4hTitle: "4 Saatlik Giriş Ödülü",
         bonus4hDesc: "Her 4 saatte bir giriş ödülü alarak sahaya daha hızlı makine ekleyebilirsin.",
         claim4hReady: "Ödülü Al (🥈 150)",
         claim4hWait: "Sonraki ödül",
-        machinesTitle: "İş Makineleri",
+        addMachineTitle: "İş Makinesi Ekle",
+        addMachineDesc: "Filona yeni iş makineleri ekleyerek saatlik toprak kazım hızını artır.",
         startedZero: "0 makineyle başladın",
         fleetActive: "Filo aktif",
         hourlyLabel: "Saatlik",
@@ -838,7 +912,8 @@
         fleetSuffix: "Field Fleet",
         navShop: "Shop",
         navTasks: "Tasks",
-        navMachines: "Machines",
+        navMachines: "Field",
+        navAddMachine: "Add Rig",
         navDepot: "Depot",
         navMenu: "Menu",
         fieldStatus: "Field Dig Status",
@@ -849,11 +924,13 @@
         diggingActive: "Excavating soil",
         diggingIdle: "Awaiting machine",
         transferBtn: "Move to Depot",
+        goAddMachineBtn: "Add Machines",
         bonus4hTitle: "4-Hour Check-In Reward",
         bonus4hDesc: "Claim a small check-in bonus every 4 hours to expand your fleet faster.",
         claim4hReady: "Claim Bonus (🥈 150)",
         claim4hWait: "Next bonus in",
-        machinesTitle: "Machines",
+        addMachineTitle: "Add Machines",
+        addMachineDesc: "Add heavy machines to your fleet and boost your hourly soil output.",
         startedZero: "Started with 0 machines",
         fleetActive: "Fleet active",
         hourlyLabel: "Hourly",
@@ -1035,6 +1112,12 @@
       return false;
     }
 
+    function switchTab(tabName) {
+      activeTab = tabName;
+      if (activeTab === "shop") shopStep = "amount";
+      render();
+    }
+
     async function callApi(action, payload = {}) {
       const tg = window.Telegram && window.Telegram.WebApp;
       const initData = tg && tg.initData ? tg.initData : "";
@@ -1099,7 +1182,7 @@
       const res = await callApi("buy_machine", { machineId, qty });
       if (res) {
         quantities[machineId] = 1;
-        showToast(lang === "tr" ? "Makine alındı!" : "Machine purchased!");
+        showToast(lang === "tr" ? "Makine filoya eklendi!" : "Machine added to fleet!");
       }
     }
 
@@ -1293,38 +1376,39 @@
             <span class="dot"></span>
             <span>${isActive ? t.diggingActive : t.diggingIdle}</span>
           </div>
-          <svg class="dig-svg" viewBox="0 0 360 132" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            <!-- Toprak yığını ve zemin -->
-            <path d="M 0 92 Q 70 80 135 90 Q 210 82 285 91 Q 325 87 360 92 L 360 132 L 0 132 Z" fill="#5c3616" />
-            <ellipse cx="92" cy="94" rx="42" ry="11" fill="#7c471b" />
-            <ellipse cx="122" cy="96" rx="24" ry="7" fill="#925420" />
+          <svg class="dig-svg" viewBox="0 0 360 154" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <!-- Güneş & Uzak Tepeler -->
+            <circle cx="292" cy="34" r="18" fill="#fde047" opacity="0.9" />
+            <path d="M 0 105 Q 85 78 180 105 T 360 102 L 360 154 L 0 154 Z" fill="#854d17" />
+            <path d="M 0 112 Q 90 96 165 112 Q 250 98 360 110 L 360 154 L 0 154 Z" fill="#5c330d" />
+            <ellipse cx="92" cy="113" rx="44" ry="11" fill="#9a581c" />
+            <ellipse cx="122" cy="115" rx="25" ry="7" fill="#b46923" />
 
             <!-- Çıkan toprak parçacıkları -->
-            <circle class="soil-clod clod-1" cx="88" cy="84" r="4.2" fill="#b46928" />
-            <circle class="soil-clod clod-2" cx="104" cy="82" r="3.5" fill="#d97706" />
-            <circle class="soil-clod clod-3" cx="96" cy="79" r="3" fill="#92400e" />
+            <circle class="soil-clod clod-1" cx="88" cy="102" r="4.4" fill="#d97706" />
+            <circle class="soil-clod clod-2" cx="104" cy="100" r="3.6" fill="#fbbf24" />
+            <circle class="soil-clod clod-3" cx="96" cy="97" r="3.2" fill="#b45309" />
 
             <!-- Kepçe gövdesi ve palet -->
             <g class="excavator-body">
-              <rect x="150" y="64" width="66" height="24" rx="6" fill="#d97706" stroke="#92400e" stroke-width="1.5" />
-              <rect x="168" y="54" width="32" height="12" rx="4" fill="#38bdf8" opacity="0.8" stroke="#1e293b" stroke-width="1.2" />
-              <rect x="144" y="88" width="78" height="14" rx="7" fill="#1f2430" stroke="#4b5563" stroke-width="1.5" />
-              <circle cx="155" cy="95" r="4.5" fill="#6b7280" />
-              <circle cx="183" cy="95" r="4.5" fill="#6b7280" />
-              <circle cx="211" cy="95" r="4.5" fill="#6b7280" />
+              <rect x="150" y="64" width="66" height="24" rx="6" fill="#f59e0b" stroke="#92400e" stroke-width="1.5" />
+              <rect x="168" y="54" width="32" height="12" rx="4" fill="#7dd3fc" stroke="#1e293b" stroke-width="1.2" />
+              <rect x="144" y="88" width="78" height="15" rx="7.5" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
+              <circle cx="155" cy="95.5" r="4.5" fill="#94a3b8" />
+              <circle cx="183" cy="95.5" r="4.5" fill="#94a3b8" />
+              <circle cx="211" cy="95.5" r="4.5" fill="#94a3b8" />
             </g>
 
             <!-- Hareketli bom, kol ve toprak çıkaran kepçe -->
             <g class="excavator-arm">
-              <line x1="155" y1="68" x2="114" y2="42" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" />
-              <line x1="114" y1="42" x2="96" y2="76" stroke="#fbbf24" stroke-width="5.5" stroke-linecap="round" />
-              <line x1="145" y1="76" x2="112" y2="56" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="155" y1="68" x2="114" y2="42" stroke="#fbbf24" stroke-width="7" stroke-linecap="round" />
+              <line x1="114" y1="42" x2="96" y2="76" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round" />
+              <line x1="145" y1="76" x2="112" y2="56" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round" />
 
               <g class="bucket-assembly">
-                <path d="M 96 76 L 74 78 L 70 92 L 94 94 L 101 83 Z" fill="#4b5563" stroke="#9ca3af" stroke-width="1.5" stroke-linejoin="round" />
-                <path d="M 74 78 L 66 83 L 70 92" fill="none" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round" />
-                <!-- Kepçedeki toprak -->
-                <path class="bucket-soil" d="M 76 77 Q 86 68 96 75 L 93 80 L 76 80 Z" fill="#a1581c" />
+                <path d="M 96 76 L 74 78 L 70 92 L 94 94 L 101 83 Z" fill="#475569" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round" />
+                <path d="M 74 78 L 66 83 L 70 92" fill="none" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" />
+                <path class="bucket-soil" d="M 76 77 Q 86 68 96 75 L 93 80 L 76 80 Z" fill="#b45309" />
               </g>
             </g>
           </svg>
@@ -1339,10 +1423,11 @@
       const name = serverState.user.first_name || "DirtRush";
       document.getElementById("user-greeting").textContent = `${name} • ${t.fleetSuffix}`;
 
+      document.getElementById("nav-machines").textContent = t.navMachines;
+      document.getElementById("nav-add-machine").textContent = t.navAddMachine;
+      document.getElementById("nav-depot").textContent = t.navDepot;
       document.getElementById("nav-shop").textContent = t.navShop;
       document.getElementById("nav-tasks").textContent = t.navTasks;
-      document.getElementById("nav-machines").textContent = t.navMachines;
-      document.getElementById("nav-depot").textContent = t.navDepot;
       document.getElementById("nav-menu").textContent = t.navMenu;
     }
 
@@ -1350,40 +1435,8 @@
       const hourly = getHourlySoil();
       const totalCount = getTotalMachines();
       const liveField = getLiveFieldSoil();
-      const counts = serverState.user.machine_counts || {};
       const rem4h = get4hRemainingMs();
       const isDigging = hourly > 0;
-
-      const cardsHtml = MACHINES.map((m) => {
-        const owned = Number(counts[m.id] || 0);
-        const qty = quantities[m.id] || 1;
-        const totalCost = m.cost * qty;
-        const canAfford = Number(serverState.user.silver || 0) >= totalCost && !isBusy;
-
-        return `
-          <div class="machine-card">
-            <div>
-              <div class="machine-icon">${m.icon}</div>
-              <div class="machine-name">${m.name[lang]}</div>
-              <div class="machine-meta">
-                ${t.hourlyLabel}: <b>${formatNum(m.hourlySoil)}</b> ${t.soilUnit}<br />
-                ${t.unitCost}: 🥈 <b>${formatNum(m.cost)}</b>
-              </div>
-              <div class="machine-owned">${t.ownedLabel}: ${owned}</div>
-            </div>
-            <div>
-              <div class="qty-row">
-                <button class="secondary qty-btn" type="button" ${isBusy ? "disabled" : ""} onclick="changeQty('${m.id}', -1)">-</button>
-                <span class="qty-val">${qty} ${t.qtySuffix}</span>
-                <button class="secondary qty-btn" type="button" ${isBusy ? "disabled" : ""} onclick="changeQty('${m.id}', 1)">+</button>
-              </div>
-              <button type="button" style="width:100%" ${!canAfford ? "disabled" : ""} onclick="buyMachine('${m.id}')">
-                ${t.buyBtn} (🥈 ${formatNum(totalCost)})
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
 
       return `
         <div class="card">
@@ -1403,8 +1456,11 @@
             </div>
           </div>
           <div class="btn-row">
-            <button class="amber" type="button" style="width:100%" ${isBusy ? "disabled" : ""} onclick="transferFieldToDepot()">
+            <button class="amber" type="button" style="flex:1" ${isBusy ? "disabled" : ""} onclick="transferFieldToDepot()">
               ${t.transferBtn}
+            </button>
+            <button type="button" style="flex:1" ${isBusy ? "disabled" : ""} onclick="switchTab('add_machine')">
+              ➕ ${t.goAddMachineBtn}
             </button>
           </div>
         </div>
@@ -1424,13 +1480,61 @@
             ${rem4h > 0 ? `${t.claim4hWait}: ${formatDuration(rem4h)}` : t.claim4hReady}
           </button>
         </div>
+      `;
+    }
 
-        <div class="section-title">
-          <span>${t.machinesTitle}</span>
-          <span class="muted">${totalCount === 0 ? t.startedZero : t.fleetActive}</span>
+    function renderAddMachineView() {
+      const totalCount = getTotalMachines();
+      const hourly = getHourlySoil();
+      const counts = serverState.user.machine_counts || {};
+
+      const rowsHtml = MACHINES.map((m) => {
+        const owned = Number(counts[m.id] || 0);
+        const qty = quantities[m.id] || 1;
+        const totalCost = m.cost * qty;
+        const canAfford = Number(serverState.user.silver || 0) >= totalCost && !isBusy;
+
+        return `
+          <div class="machine-row-card">
+            <div class="machine-left">
+              <div class="machine-icon">${m.icon}</div>
+              <div>
+                <div class="machine-name">${m.name[lang]}</div>
+                <div class="machine-meta">
+                  ${t.hourlyLabel}: <b>${formatNum(m.hourlySoil)}</b> ${t.soilUnit}<br />
+                  ${t.unitCost}: 🥈 <b>${formatNum(m.cost)}</b>
+                </div>
+                <div class="machine-owned">${t.ownedLabel}: ${owned}</div>
+              </div>
+            </div>
+            <div class="machine-right">
+              <div class="qty-row">
+                <button class="secondary qty-btn" type="button" ${isBusy ? "disabled" : ""} onclick="changeQty('${m.id}', -1)">-</button>
+                <span class="qty-val">${qty} ${t.qtySuffix}</span>
+                <button class="secondary qty-btn" type="button" ${isBusy ? "disabled" : ""} onclick="changeQty('${m.id}', 1)">+</button>
+              </div>
+              <button type="button" ${!canAfford ? "disabled" : ""} onclick="buyMachine('${m.id}')">
+                ${t.buyBtn} (🥈 ${formatNum(totalCost)})
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="card">
+          <div class="section-title">
+            <span>${t.addMachineTitle}</span>
+            <span class="muted">${totalCount === 0 ? t.startedZero : t.fleetActive}</span>
+          </div>
+          <p class="muted" style="margin-bottom:10px;">${t.addMachineDesc}</p>
+          <div class="fleet-summary-row">
+            <span class="muted">${t.totalMachines}: <b>${totalCount}</b></span>
+            <span class="muted">${t.hourlyRate}: <b>⚡ ${formatNum(hourly)}${t.perHour}</b></span>
+          </div>
         </div>
-        <div class="machines-grid">
-          ${cardsHtml}
+        <div class="machines-list">
+          ${rowsHtml}
         </div>
       `;
     }
@@ -1720,6 +1824,7 @@
       renderHeader();
       const container = document.getElementById("view-container");
       if (activeTab === "machines") container.innerHTML = renderMachinesView();
+      else if (activeTab === "add_machine") container.innerHTML = renderAddMachineView();
       else if (activeTab === "depot") container.innerHTML = renderDepotView();
       else if (activeTab === "shop") {
         container.innerHTML = renderShopView();
@@ -1737,9 +1842,7 @@
 
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        activeTab = btn.dataset.tab;
-        if (activeTab === "shop") shopStep = "amount";
-        render();
+        switchTab(btn.dataset.tab);
       });
     });
 
