@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DirtRush</title>
+  <title>DirtRush v2.1</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -467,6 +467,19 @@
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
     }
 
+    .version-tag {
+      display: inline-block;
+      margin-top: 4px;
+      margin-left: 6px;
+      background: rgba(15, 23, 62, 0.85);
+      border: 1px solid #93c5fd;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #e0f2fe;
+    }
+
     .side-widgets-row {
       display: flex;
       justify-content: space-between;
@@ -617,6 +630,18 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+    }
+
+    .quick-dig-btn {
+      width: 100%;
+      background: linear-gradient(180deg, #f59e0b, #d97706);
+      border: 1.5px solid #fde68a;
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
     }
 
     .depot-action-grid {
@@ -1270,7 +1295,8 @@
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fWo_1xxqUEOehKS2HCb8Vg_vgE53_oW";
     const APP_URL = "https://t.me/dirtrush_bot/DirtRush";
     const ADMIN_CONTACT_URL = "https://t.me/kullanici_adin";
-    const ONBOARDING_DONE_KEY = "dirtrush_first_start_completed_v1";
+    const ONBOARDING_DONE_KEY = "dirtrush_first_start_completed_v2_1";
+    const QUICK_SOIL_KEY = "dirtrush_quick_soil_v2_1";
     const USD_TO_SILVER_RATE = 10000;
     const GOLD_TO_USD_RATE = 10000;
     const MIN_WITHDRAW_GOLD = 2;
@@ -1332,7 +1358,14 @@
     let isBusy = false;
     let lastSaleSummary = null;
 
-    // İlk kez başlatan kullanıcı popup aşaması: 1 = hoşgeldin (ana sayfa), 2 = makine tanıtımı (makineler ekranı), 0 = bitti
+    let quickBonusSoil = 0;
+    try {
+      quickBonusSoil = Number(localStorage.getItem(QUICK_SOIL_KEY) || 0);
+    } catch {
+      quickBonusSoil = 0;
+    }
+
+    // 1 = ana sayfa karşılama popup, 2 = makine tanıtım popup, 0 = tamamlandı
     let welcomePopupStage = 1;
     try {
       if (localStorage.getItem(ONBOARDING_DONE_KEY) === "1") {
@@ -1428,7 +1461,7 @@
     }
 
     function getLiveFieldSoil() {
-      const base = Number(serverState.user.field_soil || 0);
+      const base = Number(serverState.user.field_soil || 0) + Number(quickBonusSoil || 0);
       const hourly = getHourlySoil();
       const lastTickMs = new Date(serverState.user.last_tick || Date.now()).getTime();
       const elapsedSec = Math.max(0, (Date.now() - lastTickMs) / 1000);
@@ -1465,7 +1498,16 @@
     function handleStartGameFromMachinesPopup() {
       markOnboardingCompleted();
       render();
-      showToast("Dirt Rush'a hoş geldin! İlk iş makineni seçip kazıma başlayabilirsin.");
+      showToast("Dirt Rush v2.1'e hoş geldin! İlk iş makineni seçip kazıma başlayabilirsin.");
+    }
+
+    function quickDigSoil() {
+      quickBonusSoil += 5;
+      try {
+        localStorage.setItem(QUICK_SOIL_KEY, String(quickBonusSoil));
+      } catch {}
+      showToast("⛏️ Sahaya +5 toprak eklendi!");
+      render();
     }
 
     function getTaskProgress(task) {
@@ -1557,7 +1599,13 @@
 
       if (liveFieldFloor >= 1) {
         const trRes = await callApi("transfer_depot");
-        if (!trRes) return;
+        if (!trRes) {
+          quickBonusSoil = 0;
+          try { localStorage.setItem(QUICK_SOIL_KEY, "0"); } catch {}
+          return;
+        }
+        quickBonusSoil = 0;
+        try { localStorage.setItem(QUICK_SOIL_KEY, "0"); } catch {}
       }
 
       const afterTransferDepot = Number(serverState.user.depot_soil || 0);
@@ -1800,7 +1848,7 @@
         root.innerHTML = `
           <div class="welcome-modal-backdrop" role="dialog" aria-modal="true">
             <div class="welcome-modal-card">
-              <div class="welcome-modal-badge">BAŞLANGIÇ REHBERİ • 1/2</div>
+              <div class="welcome-modal-badge">BAŞLANGIÇ REHBERİ • ADIM 1/2</div>
               <div class="welcome-modal-icon">🏗️</div>
               <div class="welcome-modal-title">Dirt Rush</div>
               <p class="welcome-modal-text">
@@ -1819,7 +1867,7 @@
         root.innerHTML = `
           <div class="welcome-modal-backdrop" role="dialog" aria-modal="true">
             <div class="welcome-modal-card">
-              <div class="welcome-modal-badge">BAŞLANGIÇ REHBERİ • 2/2</div>
+              <div class="welcome-modal-badge">BAŞLANGIÇ REHBERİ • ADIM 2/2</div>
               <div class="welcome-modal-icon">🚜</div>
               <div class="welcome-modal-title">İş Makineleri & Kazım</div>
               <p class="welcome-modal-text">
@@ -1888,7 +1936,7 @@
       const hourly = getHourlySoil();
       const totalMachines = getTotalMachines();
       const rem4h = get4hRemainingMs();
-      const isDigging = hourly > 0;
+      const isDigging = hourly > 0 || quickBonusSoil > 0;
       const zoneLevel = Math.max(1, Math.floor(totalMachines / 2) + 1);
       const m = getLiveDepotMetrics();
       const canUpgrade = Number(serverState.user.silver || 0) >= 500 && !isBusy;
@@ -1957,6 +2005,7 @@
             <div class="logo-center-wrap">
               <div class="main-logo">DIRT<span class="rush">RUSH</span></div><br />
               <div class="logo-subtitle-pill">Kaz, İnşa Et, Zirveye Çık!</div>
+              <span class="version-tag">v2.1</span>
             </div>
 
             <div class="side-widgets-row">
@@ -2002,6 +2051,15 @@
             <span>📦 Depo & Satış Kontrolü</span>
             <span class="muted">Kapasite: <b>${formatNum(m.depotCap)}</b></span>
           </div>
+
+          <button
+            type="button"
+            class="quick-dig-btn"
+            ${isBusy ? "disabled" : ""}
+            onclick="quickDigSoil()"
+          >
+            ⛏️ Hızlı Kazım (+5 Toprak)
+          </button>
 
           <div class="depot-action-grid">
             <button
