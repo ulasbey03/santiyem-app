@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -7,21 +7,15 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg-night: #120e24;
-      --bg-purple: #25194d;
-      --bg-ember: #4a2216;
-      --surface: rgba(24, 21, 43, 0.88);
-      --surface-2: rgba(39, 34, 69, 0.92);
-      --border: rgba(251, 191, 36, 0.34);
-      --border-soft: rgba(167, 139, 250, 0.24);
-      --text: #f8fafc;
-      --muted: #cbd5e1;
+      --panel-blue: #1a2868;
+      --panel-blue-2: #24398e;
+      --panel-border: #60a5fa;
+      --gold-border: #fbbf24;
+      --gold-text: #fde047;
+      --text: #ffffff;
+      --muted: #dbeafe;
       --accent: #38bdf8;
       --accent-hover: #0284c7;
-      --gold: #fbbf24;
-      --silver: #e2e8f0;
-      --soil-light: #f59e0b;
-      --soil-dark: #d97706;
       --success: #10b981;
       --success-hover: #059669;
     }
@@ -34,54 +28,48 @@
     }
 
     body {
-      background-color: var(--bg-night);
-      background-image: var(--custom-bg, none),
-        radial-gradient(circle at 72% 18%, rgba(251, 146, 60, 0.28), transparent 44%),
-        radial-gradient(circle at 22% 25%, rgba(139, 92, 246, 0.32), transparent 48%),
-        linear-gradient(180deg, #1a1336 0%, #24194a 45%, #2b1819 100%);
-      background-size: cover, auto, auto, auto;
-      background-position: center;
-      background-attachment: fixed;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(254, 240, 138, 0.25), transparent 50%),
+        linear-gradient(180deg, #3b82f6 0%, #2563eb 36%, #1e3a8a 72%, #172554 100%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
-      padding-bottom: 92px;
+      padding-bottom: 84px;
     }
 
     .app {
-      max-width: 480px;
+      max-width: 460px;
       margin: 0 auto;
-      padding: 12px;
+      padding: 8px 10px 14px;
     }
 
-    /* Üst HUD (Görseldeki Profil + Bakiye + Enerji Çizgisi) */
+    /* Üst HUD Çubuğu */
     .top-hud {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--surface);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      gap: 8px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      background: rgba(15, 23, 62, 0.82);
+      border: 1.5px solid rgba(147, 197, 253, 0.55);
+      border-radius: 14px;
+      padding: 6px 8px;
+      margin-bottom: 8px;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
-    .profile-box {
+    .hud-left {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 7px;
       min-width: 0;
     }
 
-    .avatar-circle {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      border: 2px solid var(--gold);
+    .avatar-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #60a5fa, #1d4ed8);
+      border: 2px solid #fde047;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -89,12 +77,12 @@
       flex-shrink: 0;
     }
 
-    .profile-meta {
+    .user-meta {
       min-width: 0;
     }
 
-    .profile-name {
-      font-size: 13px;
+    .user-name-line {
+      font-size: 11px;
       font-weight: 800;
       color: #fff;
       white-space: nowrap;
@@ -102,148 +90,137 @@
       text-overflow: ellipsis;
     }
 
-    .xp-bar-wrap {
-      width: 88px;
-      height: 7px;
-      background: rgba(15, 23, 42, 0.85);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      margin-top: 4px;
-    }
-
-    .xp-bar-fill {
-      height: 100%;
-      width: 68%;
-      background: linear-gradient(90deg, #fbbf24, #f59e0b);
-    }
-
-    .hud-stats {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .hud-pill {
-      background: var(--surface-2);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 5px 8px;
-      font-size: 12px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-    }
-
-    .gold { color: var(--gold); }
-    .silver { color: var(--silver); }
-    .energy { color: #fde047; }
-
-    /* Hero Sahne (DirtRush Logo + Ekskavatör + OYNA Butonu) */
-    .hero-card {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1.5px solid var(--border);
-      background: linear-gradient(180deg, #1b1538 0%, #2c1f5c 42%, #7c3515 76%, #451c0b 100%);
-      margin-bottom: 12px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
-    }
-
-    .hero-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      padding: 12px 12px 0;
-      gap: 8px;
-      position: relative;
-      z-index: 3;
-    }
-
-    .logo-block {
-      text-align: left;
-    }
-
-    .dirtrush-logo {
-      display: inline-block;
-      font-size: 24px;
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: #fde047;
-      text-shadow:
-        0 2px 0 #9a3412,
-        0 4px 12px rgba(0, 0, 0, 0.65);
-      line-height: 1;
-    }
-
-    .dirtrush-logo span {
-      color: #38bdf8;
-    }
-
-    .logo-tagline {
-      margin-top: 4px;
-      display: inline-block;
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #fef08a;
-    }
-
-    .side-events {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      align-items: flex-end;
-    }
-
-    .event-chip {
-      background: rgba(24, 20, 44, 0.88);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      border-radius: 10px;
-      padding: 5px 8px;
-      font-size: 10px;
-      font-weight: 700;
-      color: #fff;
+    .lvl-line {
       display: flex;
       align-items: center;
       gap: 5px;
-      cursor: pointer;
-      text-align: left;
+      margin-top: 2px;
     }
 
-    .event-chip b {
-      color: var(--gold);
-      display: block;
+    .lvl-badge {
       font-size: 11px;
+      font-weight: 900;
+      color: var(--gold-text);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
     }
 
-    .hero-stage-wrap {
+    .xp-track {
+      width: 68px;
+      height: 9px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+    }
+
+    .xp-fill {
+      height: 100%;
+      width: 68%;
+      background: linear-gradient(90deg, #4ade80, #22c55e);
+    }
+
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .res-pill {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(15, 23, 62, 0.92);
+      border: 1.5px solid rgba(147, 197, 253, 0.5);
+      border-radius: 999px;
+      padding: 3px 6px 3px 4px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .res-coin {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fef08a, #eab308);
+      color: #422006;
+      font-size: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+
+    .res-gem {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #e9d5ff, #9333ea);
+      color: #fff;
+      font-size: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+
+    .plus-mini {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #4ade80, #16a34a);
+      color: #fff;
+      font-size: 11px;
+      line-height: 1;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gear-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(30, 58, 138, 0.9);
+      border: 1px solid rgba(147, 197, 253, 0.5);
+      font-size: 13px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Ana Sayfa Şantiye & Ekskavatör Sahnesi */
+    .home-scene {
       position: relative;
-      height: 156px;
-      margin-top: -8px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(147, 197, 253, 0.7);
+      background: linear-gradient(180deg, #60a5fa 0%, #93c5fd 42%, #fde68a 74%, #c26d1f 74%, #7c3f12 100%);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+      margin-bottom: 8px;
+      min-height: 365px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .hero-svg {
+    .scene-bg-svg {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      display: block;
+      z-index: 1;
     }
 
     .excavator-arm {
-      transform-origin: 185px 78px;
+      transform-origin: 204px 168px;
     }
 
     .bucket-assembly {
-      transform-origin: 122px 94px;
+      transform-origin: 146px 190px;
     }
 
     .bucket-soil,
@@ -251,31 +228,31 @@
       opacity: 0;
     }
 
-    .hero-card.active .excavator-arm {
+    .home-scene.active .excavator-arm {
       animation: armDig 2.0s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
 
-    .hero-card.active .bucket-assembly {
+    .home-scene.active .bucket-assembly {
       animation: bucketScoop 2.0s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
 
-    .hero-card.active .bucket-soil {
+    .home-scene.active .bucket-soil {
       animation: soilLoad 2.0s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
 
-    .hero-card.active .clod-1 {
+    .home-scene.active .clod-1 {
       animation: clodPop1 2.0s ease-out infinite;
     }
 
-    .hero-card.active .clod-2 {
+    .home-scene.active .clod-2 {
       animation: clodPop2 2.0s ease-out infinite;
     }
 
-    .hero-card.active .clod-3 {
+    .home-scene.active .clod-3 {
       animation: clodPop3 2.0s ease-out infinite;
     }
 
-    .hero-card:not(.active) .excavator-arm {
+    .home-scene:not(.active) .excavator-arm {
       animation: armIdle 3.2s ease-in-out infinite;
     }
 
@@ -308,104 +285,409 @@
 
     @keyframes clodPop1 {
       0%, 32% { opacity: 0; transform: translate(0px, 0px) scale(0.6); }
-      45% { opacity: 1; transform: translate(-10px, -17px) scale(1); }
-      65% { opacity: 0; transform: translate(-20px, -4px) scale(0.7); }
+      45% { opacity: 1; transform: translate(-11px, -18px) scale(1); }
+      65% { opacity: 0; transform: translate(-22px, -4px) scale(0.7); }
       100% { opacity: 0; }
     }
 
     @keyframes clodPop2 {
       0%, 35% { opacity: 0; transform: translate(0px, 0px) scale(0.6); }
-      50% { opacity: 1; transform: translate(9px, -19px) scale(1.05); }
-      70% { opacity: 0; transform: translate(19px, -3px) scale(0.65); }
+      50% { opacity: 1; transform: translate(10px, -20px) scale(1.05); }
+      70% { opacity: 0; transform: translate(20px, -3px) scale(0.65); }
       100% { opacity: 0; }
     }
 
     @keyframes clodPop3 {
       0%, 38% { opacity: 0; transform: translate(0px, 0px) scale(0.5); }
-      53% { opacity: 1; transform: translate(-2px, -23px) scale(0.95); }
-      74% { opacity: 0; transform: translate(-8px, -6px) scale(0.6); }
+      53% { opacity: 1; transform: translate(-2px, -24px) scale(0.95); }
+      74% { opacity: 0; transform: translate(-9px, -6px) scale(0.6); }
       100% { opacity: 0; }
     }
 
-    .play-cta-box {
-      padding: 0 14px 14px;
-      text-align: center;
+    .scene-overlay-top {
       position: relative;
-      z-index: 3;
+      z-index: 2;
+      padding: 8px 8px 0;
     }
 
-    .play-cta-btn {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 14px;
-      background: linear-gradient(180deg, #fde047 0%, #f59e0b 55%, #d97706 100%);
-      color: #271204;
-      font-size: 18px;
+    .logo-center-wrap {
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .main-logo {
+      display: inline-block;
+      font-size: 38px;
       font-weight: 900;
-      letter-spacing: 0.4px;
-      border: 2px solid #fef08a;
-      box-shadow: 0 6px 0 #92400e, 0 12px 24px rgba(0, 0, 0, 0.45);
+      font-style: italic;
+      letter-spacing: 0.5px;
+      line-height: 0.95;
+      color: #fde047;
+      -webkit-text-stroke: 2px #7c2d12;
+      text-shadow:
+        0 3px 0 #9a3412,
+        0 6px 14px rgba(0, 0, 0, 0.55);
+    }
+
+    .main-logo .rush {
+      color: #fb923c;
+    }
+
+    .logo-subtitle-pill {
+      display: inline-block;
+      margin-top: 4px;
+      background: linear-gradient(90deg, #1e3a8a, #2563eb, #1e3a8a);
+      border: 1.5px solid #fde047;
+      border-radius: 999px;
+      padding: 2px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fef08a;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .side-widgets-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-top: 6px;
+      gap: 8px;
+    }
+
+    .left-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .widget-card {
+      background: rgba(23, 37, 84, 0.88);
+      border: 1.5px solid #93c5fd;
+      border-radius: 10px;
+      padding: 5px 7px;
+      min-width: 72px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.32);
       cursor: pointer;
     }
 
-    .play-cta-btn:active:not(:disabled) {
-      transform: translateY(3px);
+    .widget-icon {
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    .widget-title {
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+      margin-top: 2px;
+    }
+
+    .widget-sub {
+      font-size: 9px;
+      font-weight: 700;
+      color: #fde047;
+      margin-top: 1px;
+    }
+
+    .zone-signboard {
+      background: linear-gradient(180deg, #b45309, #78350f);
+      border: 2px solid #fde68a;
+      border-radius: 10px;
+      padding: 6px 9px;
+      max-width: 118px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+    }
+
+    .zone-sign-title {
+      font-size: 10px;
+      font-weight: 900;
+      color: #fef08a;
+      line-height: 1.2;
+    }
+
+    .scene-overlay-bottom {
+      position: relative;
+      z-index: 2;
+      padding: 0 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .bottom-corner-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .mini-stat-tag {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(253, 224, 71, 0.55);
+      border-radius: 9px;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #fef08a;
+    }
+
+    .chest-timer-box {
+      background: rgba(23, 37, 84, 0.9);
+      border: 1.5px solid #fde047;
+      border-radius: 10px;
+      padding: 4px 8px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .chest-timer-txt {
+      font-size: 9px;
+      font-weight: 800;
+      color: #fde047;
+      display: block;
+    }
+
+    .oyna-btn {
+      margin-top: 6px;
+      width: 78%;
+      max-width: 260px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 52%, #d97706 100%);
+      border: 2.5px solid #fffbeb;
+      color: #271204;
+      font-size: 22px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 0.5px;
+      box-shadow: 0 5px 0 #92400e, 0 10px 20px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+
+    .oyna-btn:active:not(:disabled) {
+      transform: translateY(2px);
       box-shadow: 0 3px 0 #92400e;
     }
 
-    .play-sub-pill {
-      display: inline-block;
-      margin-top: 8px;
-      background: rgba(24, 20, 44, 0.85);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-radius: 999px;
-      padding: 3px 12px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #fde68a;
-    }
-
-    .league-banner {
-      background: linear-gradient(90deg, rgba(120, 53, 15, 0.85), rgba(30, 27, 75, 0.9), rgba(120, 53, 15, 0.85));
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .league-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #fde047;
-    }
-
-    .league-sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .card {
-      background: var(--surface);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
-    }
-
-    .section-title {
-      font-size: 15px;
-      font-weight: 700;
+    /* Mavi Oyun Paneli (Görevler / Makineler / Geliştirmeler / Market) */
+    .blue-panel {
+      background: linear-gradient(180deg, var(--panel-blue-2) 0%, var(--panel-blue) 100%);
+      border: 2px solid var(--panel-border);
+      border-radius: 18px;
+      padding: 12px;
       margin-bottom: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .panel-header-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .subtabs-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(15, 23, 62, 0.72);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .subtab-btn {
+      position: relative;
+      background: rgba(30, 58, 138, 0.75);
+      color: #cbd5e1;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 7px 6px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .subtab-btn.active {
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      color: #fff;
+      border-color: #bae6fd;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.5);
+    }
+
+    .badge-count {
+      position: absolute;
+      top: -6px;
+      right: 4px;
+      background: #ef4444;
+      color: #fff;
+      border: 1.5px solid #fff;
+      border-radius: 999px;
+      padding: 0 5px;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 15px;
+    }
+
+    .quest-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(15, 23, 62, 0.78);
+      border: 1.5px solid rgba(147, 197, 253, 0.45);
+      border-radius: 13px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+
+    .quest-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .quest-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #eff6ff, #bfdbfe);
+      border: 1.5px solid #60a5fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .quest-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .quest-prog {
+      font-size: 11px;
+      font-weight: 700;
+      color: #93c5fd;
+      margin-top: 2px;
+    }
+
+    .quest-rewards {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .git-btn {
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      border: 1.5px solid #bae6fd;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #fff;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .git-btn.claim-ready {
+      background: linear-gradient(180deg, #fde047, #d97706);
+      border-color: #fffbeb;
+      color: #271204;
+    }
+
+    .git-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .chest-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(90deg, rgba(120, 53, 15, 0.9), rgba(30, 58, 138, 0.95));
+      border: 1.5px solid var(--gold-border);
+      border-radius: 13px;
+      padding: 8px 10px;
+      margin-top: 4px;
+    }
+
+    .chest-mid {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chest-bar-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold-text);
+    }
+
+    .chest-prog-track {
+      width: 100%;
+      height: 11px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .chest-prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      transition: width 0.25s ease;
+    }
+
+    .chest-claim-btn {
+      background: linear-gradient(180deg, #94a3b8, #475569);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #fff;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chest-claim-btn.ready {
+      background: linear-gradient(180deg, #4ade80, #16a34a);
+      border-color: #bbf7d0;
+    }
+
+    /* Ortak Form & Kart Stilleri */
+    .section-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      color: #fff;
     }
 
     .muted {
@@ -417,26 +699,26 @@
     .field-stats {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .stat-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 10px 12px;
+      background: rgba(15, 23, 62, 0.78);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: 11px;
+      padding: 9px 10px;
     }
 
     .stat-label {
       font-size: 11px;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .stat-value {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 800;
     }
 
     .btn-row {
@@ -446,18 +728,13 @@
 
     button {
       border: none;
-      border-radius: 11px;
-      padding: 10px 12px;
-      font-size: 13px;
-      font-weight: 700;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 800;
       cursor: pointer;
       color: #fff;
       background: var(--accent);
-      transition: background 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
-    }
-
-    button:active:not(:disabled) {
-      transform: scale(0.98);
     }
 
     button:hover:not(:disabled) {
@@ -470,145 +747,122 @@
     }
 
     button.secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border-soft);
+      background: rgba(15, 23, 62, 0.85);
+      color: #fff;
+      border: 1px solid rgba(147, 197, 253, 0.45);
     }
 
     button.amber {
-      background: linear-gradient(135deg, var(--soil-light), var(--soil-dark));
-      color: #fff;
+      background: linear-gradient(180deg, #fbbf24, #d97706);
+      color: #271204;
     }
 
     button.pay-btn {
-      background: linear-gradient(135deg, var(--success), var(--success-hover));
+      background: linear-gradient(180deg, #34d399, #059669);
       color: #fff;
-      font-size: 14px;
-      padding: 12px;
+      font-size: 13px;
+      padding: 11px;
     }
 
     button.small-btn {
-      padding: 6px 10px;
-      font-size: 12px;
+      padding: 6px 9px;
+      font-size: 11px;
       border-radius: 8px;
     }
 
-    .fleet-summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
-      margin-bottom: 10px;
-    }
-
-    .machines-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
     .machine-row-card {
-      background: var(--surface);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border-soft);
-      border-radius: 15px;
-      padding: 12px 14px;
+      background: rgba(15, 23, 62, 0.78);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      border-radius: 12px;
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      margin-bottom: 8px;
     }
 
     .machine-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
 
     .machine-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(30, 58, 138, 0.85);
+      border: 1px solid #93c5fd;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 22px;
       flex-shrink: 0;
     }
 
     .machine-name {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 3px;
+      font-size: 13px;
+      font-weight: 800;
     }
 
     .machine-meta {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
     .machine-owned {
       font-size: 11px;
-      font-weight: 700;
-      color: #34d399;
-      margin-top: 4px;
+      font-weight: 800;
+      color: #4ade80;
+      margin-top: 2px;
     }
 
     .machine-right {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
     .qty-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .qty-btn {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      border-radius: 8px;
+      font-size: 13px;
+      border-radius: 7px;
     }
 
     .qty-val {
-      font-size: 12px;
-      font-weight: 700;
-      min-width: 34px;
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 30px;
       text-align: center;
     }
 
     .progress-wrap {
       width: 100%;
       height: 10px;
-      background: var(--surface-2);
+      background: rgba(15, 23, 42, 0.9);
       border-radius: 999px;
       overflow: hidden;
-      margin: 10px 0 12px;
-      border: 1px solid var(--border-soft);
+      margin: 8px 0 10px;
+      border: 1px solid rgba(147, 197, 253, 0.35);
     }
 
     .progress-bar {
       height: 100%;
-      background: linear-gradient(90deg, var(--soil-light), var(--gold));
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
       width: 0%;
-      transition: width 0.2s ease;
     }
 
     .list-item {
@@ -616,15 +870,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 11px 12px;
+      background: rgba(15, 23, 62, 0.78);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: 11px;
+      padding: 10px 12px;
       margin-bottom: 8px;
-    }
-
-    .list-item:last-child {
-      margin-bottom: 0;
     }
 
     .preset-grid {
@@ -635,42 +885,32 @@
     }
 
     .preset-btn {
-      padding: 8px 6px;
+      padding: 7px 6px;
       font-size: 12px;
-      border-radius: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border-soft);
-      color: var(--text);
-    }
-
-    .preset-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: rgba(15, 23, 62, 0.85);
+      border: 1px solid rgba(147, 197, 253, 0.4);
       color: #fff;
     }
 
+    .preset-btn.active {
+      background: #0284c7;
+      border-color: #bae6fd;
+    }
+
     .summary-panel {
-      background: var(--surface-2);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 12px;
-      margin: 10px 0;
+      background: rgba(15, 23, 62, 0.82);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 11px;
+      padding: 10px;
+      margin: 8px 0;
       text-align: center;
     }
 
-    .summary-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
     .summary-big {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--gold);
-      margin-top: 4px;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--gold-text);
+      margin-top: 3px;
     }
 
     .coin-grid {
@@ -681,46 +921,29 @@
     }
 
     .coin-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 10px 12px;
+      background: rgba(15, 23, 62, 0.85);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      border-radius: 11px;
+      padding: 9px 10px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       text-align: left;
-      color: var(--text);
-    }
-
-    .coin-card.selected {
-      border-color: var(--success);
-      background: rgba(16, 185, 129, 0.16);
+      color: #fff;
     }
 
     .coin-badge {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 999px;
-      background: var(--bg-night);
-      border: 1px solid var(--border-soft);
+      background: #172554;
+      border: 1px solid #93c5fd;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .coin-title {
       font-size: 13px;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .coin-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
+      font-weight: 900;
+      flex-shrink: 0;
     }
 
     .copy-field {
@@ -728,96 +951,70 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: var(--bg-night);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 9px 10px;
-      margin-top: 6px;
+      background: #0f172a;
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-top: 5px;
     }
 
     .copy-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
-      word-break: break-all;
-      color: var(--text);
-    }
-
-    .status-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin: 10px 0;
-    }
-
-    .status-pill {
-      background: rgba(20, 83, 45, 0.85);
-      color: #86efac;
-      border: 1px solid #166534;
       font-size: 11px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
+      word-break: break-all;
     }
 
     .wallet-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 11px 12px;
-      margin-bottom: 10px;
+      background: rgba(15, 23, 62, 0.78);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: 11px;
+      padding: 10px;
+      margin-bottom: 8px;
     }
 
     .rate-banner {
-      background: var(--surface-2);
-      border: 1px solid var(--border-soft);
+      background: rgba(15, 23, 62, 0.82);
+      border: 1px solid rgba(147, 197, 253, 0.4);
       border-radius: 10px;
-      padding: 9px 12px;
+      padding: 8px 10px;
       font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 10px;
+      font-weight: 700;
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
     }
 
     .input-group {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     input, select {
       width: 100%;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border-soft);
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid rgba(147, 197, 253, 0.45);
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
+      padding: 9px 11px;
+      font-size: 12px;
       outline: none;
-    }
-
-    input:focus, select:focus {
-      border-color: var(--accent);
     }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 88px;
+      bottom: 84px;
       transform: translateX(-50%);
-      background: #111318;
+      background: #0f172a;
       color: #fff;
-      border: 1px solid var(--border-soft);
-      padding: 9px 14px;
+      border: 1px solid #93c5fd;
+      padding: 8px 14px;
       border-radius: 10px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       z-index: 999;
       opacity: 0;
       pointer-events: none;
@@ -830,47 +1027,44 @@
       opacity: 1;
     }
 
+    /* Alt 5 Sekmeli Menü (Görseldeki Ana Sayfa / Makineler / Geliştirmeler / Görevler / Market) */
     .bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(20, 17, 36, 0.95);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      border-top: 2px solid #60a5fa;
       display: flex;
       justify-content: space-around;
-      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+      padding: 5px 4px calc(6px + env(safe-area-inset-bottom));
       z-index: 100;
     }
 
     .nav-btn {
+      position: relative;
       background: transparent;
-      color: var(--muted);
+      color: #cbd5e1;
       flex: 1;
-      padding: 6px 2px;
+      padding: 4px 2px;
       border-radius: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       font-size: 10px;
-      font-weight: 700;
-      line-height: 1.15;
-    }
-
-    .nav-btn:hover:not(:disabled) {
-      background: var(--surface-2);
+      font-weight: 800;
+      line-height: 1.1;
     }
 
     .nav-btn.active {
-      color: #fff;
-      background: rgba(245, 158, 11, 0.24);
-      border: 1px solid var(--border);
+      color: var(--gold-text);
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.55);
     }
 
     .nav-icon {
-      font-size: 16px;
+      font-size: 18px;
       line-height: 1;
     }
   </style>
@@ -878,18 +1072,29 @@
 <body>
   <div class="app">
     <div class="top-hud">
-      <div class="profile-box">
-        <div class="avatar-circle">👷</div>
-        <div class="profile-meta">
-          <div id="user-greeting" class="profile-name">Operator</div>
-          <div class="xp-bar-wrap"><div class="xp-bar-fill"></div></div>
+      <div class="hud-left">
+        <div class="avatar-box">👷</div>
+        <div class="user-meta">
+          <div id="user-name" class="user-name-line">Operatör</div>
+          <div class="lvl-line">
+            <span id="lvl-badge" class="lvl-badge">Lv.1</span>
+            <div class="xp-track"><div id="xp-fill" class="xp-fill"></div></div>
+          </div>
         </div>
       </div>
 
-      <div class="hud-stats">
-        <div class="hud-pill gold" title="Gold">🪙 <span id="gold-balance">0</span></div>
-        <div class="hud-pill silver" title="Silver">🥈 <span id="silver-balance">0</span></div>
-        <div class="hud-pill energy" title="Hourly Output">⚡ <span id="top-hourly">0/sa</span></div>
+      <div class="hud-right">
+        <div class="res-pill" title="Silver">
+          <span class="res-coin">S</span>
+          <span id="silver-balance">0</span>
+          <button type="button" class="plus-mini" onclick="switchTab('market')">+</button>
+        </div>
+        <div class="res-pill" title="Gold">
+          <span class="res-gem">G</span>
+          <span id="gold-balance">0</span>
+          <button type="button" class="plus-mini" onclick="switchTab('market')">+</button>
+        </div>
+        <button type="button" class="gear-btn" title="Çekim & Davet" onclick="switchTab('withdraw')">⚙️</button>
       </div>
     </div>
 
@@ -899,29 +1104,27 @@
   <div id="toast" class="toast"></div>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="machines" type="button">
+    <button class="nav-btn active" data-tab="home" type="button">
+      <span class="nav-icon">🏠</span>
+      <span id="nav-home">Ana Sayfa</span>
+    </button>
+    <button class="nav-btn" data-tab="machines" type="button">
       <span class="nav-icon">🚜</span>
-      <span id="nav-machines">Saha</span>
+      <span id="nav-machines">Makineler</span>
+      <span id="nav-machines-badge" class="badge-count" style="display:none;">!</span>
     </button>
-    <button class="nav-btn" data-tab="add_machine" type="button">
-      <span class="nav-icon">➕</span>
-      <span id="nav-add-machine">Makineler</span>
-    </button>
-    <button class="nav-btn" data-tab="depot" type="button">
+    <button class="nav-btn" data-tab="upgrades" type="button">
       <span class="nav-icon">⬆️</span>
-      <span id="nav-depot">Yükseltme</span>
+      <span id="nav-upgrades">Geliştirmeler</span>
     </button>
     <button class="nav-btn" data-tab="tasks" type="button">
-      <span class="nav-icon">📋</span>
+      <span class="nav-icon">🏆</span>
       <span id="nav-tasks">Görevler</span>
+      <span id="nav-tasks-badge" class="badge-count" style="display:none;">0</span>
     </button>
-    <button class="nav-btn" data-tab="shop" type="button">
-      <span class="nav-icon">🛒</span>
-      <span id="nav-shop">Market</span>
-    </button>
-    <button class="nav-btn" data-tab="menu" type="button">
-      <span class="nav-icon">🎒</span>
-      <span id="nav-menu">Envanter</span>
+    <button class="nav-btn" data-tab="market" type="button">
+      <span class="nav-icon">🏪</span>
+      <span id="nav-market">Market</span>
     </button>
   </nav>
 
@@ -930,17 +1133,10 @@
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fWo_1xxqUEOehKS2HCb8Vg_vgE53_oW";
     const APP_URL = "https://t.me/dirtrush_bot/DirtRush";
     const ADMIN_CONTACT_URL = "https://t.me/kullanici_adin";
-    // İstersen kendi arka plan görselinin URL'sini aşağıya yazabilirsin (örn. "./bg-dirtrush.jpg")
-    const BG_IMAGE_URL = "";
-
     const USD_TO_SILVER_RATE = 10000;
     const GOLD_TO_USD_RATE = 10000;
     const MIN_WITHDRAW_GOLD = 2;
     const CLAIM_COOLDOWN_MS = 4 * 60 * 60 * 1000;
-
-    if (BG_IMAGE_URL) {
-      document.body.style.setProperty("--custom-bg", `url("${BG_IMAGE_URL}")`);
-    }
 
     const CRYPTO_OPTIONS = [
       {
@@ -975,212 +1171,23 @@
     const PRESET_USD_AMOUNTS = [3, 5, 10, 25];
 
     const MACHINES = [
-      { id: "mini_excavator", name: { tr: "Mini Ekskavatör", en: "Mini Excavator" }, icon: "🚜", hourlySoil: 42, cost: 1000 },
-      { id: "loader", name: { tr: "Loder (Yükleyici)", en: "Wheel Loader" }, icon: "🛞", hourlySoil: 221, cost: 5000 },
-      { id: "crawler", name: { tr: "Paletli Kazıcı", en: "Crawler Excavator" }, icon: "🏗️", hourlySoil: 1150, cost: 25000 },
-      { id: "dump_truck", name: { tr: "Kaya Kamionu", en: "Haul Dump Truck" }, icon: "🚚", hourlySoil: 5900, cost: 100000 },
-      { id: "mega_digger", name: { tr: "Dev Maden Ekskavatörü", en: "Mega Mining Rig" }, icon: "⚙️", hourlySoil: 30000, cost: 500000 }
+      { id: "mini_excavator", name: "Mini Ekskavatör", icon: "🚜", hourlySoil: 42, cost: 1000 },
+      { id: "loader", name: "Loder (Yükleyici)", icon: "🛞", hourlySoil: 221, cost: 5000 },
+      { id: "crawler", name: "Paletli Kazıcı", icon: "🏗️", hourlySoil: 1150, cost: 25000 },
+      { id: "dump_truck", name: "Kaya Kamionu", icon: "🚚", hourlySoil: 5900, cost: 100000 },
+      { id: "mega_digger", name: "Dev Maden Ekskavatörü", icon: "⚙️", hourlySoil: 30000, cost: 500000 }
     ];
 
     const TASKS = [
-      { id: "first_machine", title: { tr: "İlk İş Makineni Al", en: "Buy Your First Machine" }, target: 1, rewardSilver: 500, rewardGold: 0 },
-      { id: "collect_soil", title: { tr: "Depoya 200 Toprak Aktar", en: "Transfer 200 Soil to Depot" }, target: 200, rewardSilver: 400, rewardGold: 0 },
-      { id: "sell_soil", title: { tr: "100 Toprak Satışı Yap", en: "Sell 100 Soil" }, target: 100, rewardSilver: 0, rewardGold: 2 }
+      { id: "first_machine", tab: "daily", icon: "🚜", title: "İlk İş Makineni Al", target: 1, rewardSilver: 500, rewardGold: 0 },
+      { id: "collect_soil", tab: "daily", icon: "🪨", title: "Depoya 200 Toprak Aktar", target: 200, rewardSilver: 400, rewardGold: 0 },
+      { id: "sell_soil", tab: "weekly", icon: "💰", title: "100 Toprak Satışı Yap", target: 100, rewardSilver: 0, rewardGold: 2 },
+      { id: "invite_friend", tab: "special", icon: "👥", title: "Arkadaşını Davet Et", target: 1, rewardSilver: 250, rewardGold: 1 }
     ];
 
-    const I18N = {
-      tr: {
-        tagline: "Kaz, Yüksel, Fethet!",
-        playBtn: "OYNA »",
-        zoneLabel: "Aktif Saha • Kazım Hattı",
-        dailyGift: "4s Hediye",
-        quickBonus: "🥈 150 Bonus",
-        leagueTitle: "Haftalık Kazım Ligi",
-        leagueSub: "En yüksek üretim ve satış sıralaması",
-        leagueRank: "#12 Sıra",
-        navShop: "Market",
-        navTasks: "Görevler",
-        navMachines: "Saha",
-        navAddMachine: "Makineler",
-        navDepot: "Yükseltme",
-        navMenu: "Envanter",
-        fieldStatus: "Saha Kazım Durumu",
-        totalMachines: "Toplam Makine",
-        fieldSoil: "Sahadaki Toprak",
-        hourlyRate: "Saatlik Üretim",
-        perHour: "/sa",
-        diggingActive: "Toprak çıkarılıyor",
-        diggingIdle: "Makine bekleniyor",
-        transferBtn: "Depoya Aktar",
-        goAddMachineBtn: "İş Makinesi Ekle",
-        bonus4hTitle: "4 Saatlik Giriş Ödülü",
-        bonus4hDesc: "Her 4 saatte bir giriş ödülü alarak sahaya daha hızlı makine ekleyebilirsin.",
-        claim4hReady: "Ödülü Al (🥈 150)",
-        claim4hWait: "Sonraki ödül",
-        addMachineTitle: "İş Makineleri",
-        addMachineDesc: "Filona yeni iş makineleri ekleyerek saatlik toprak kazım hızını artır.",
-        startedZero: "0 makineyle başladın",
-        fleetActive: "Filo aktif",
-        hourlyLabel: "Saatlik",
-        soilUnit: "toprak",
-        unitCost: "Birim",
-        ownedLabel: "Sahip olunan",
-        qtySuffix: "adet",
-        buyBtn: "Al",
-        depotTitle: "Depo & Yükseltmeler",
-        sellRateInfo: "Satış oranı: <b>100 Toprak = 1 Altın + 1 Gümüş</b> (yalnızca 100'lük katlar satılır).",
-        sellBtn: "Sat",
-        soilWord: "Toprak",
-        upgradeBtn: "+500 Kapasite (🥈 500)",
-        topupTitle: "BAKİYE YÜKLEME",
-        selectAmountLabel: "TUTAR SEÇ (USD):",
-        customUsdPlaceholder: "Özel USD tutarı (ör. 3)",
-        youWillGetLabel: "ALACAĞIN:",
-        payBtn: "ÖDE",
-        selectCoinTitle: "KRİPTO PARA SEÇ",
-        sendCryptoTitle: "KRİPTO PARAYI GÖNDER",
-        walletAddressLabel: "CÜZDAN ADRESİ",
-        amountUsdLabel: "TUTAR (USD)",
-        paymentWaiting: "ÖDEME BEKLENİYOR",
-        addedAfterApproval: "Onaylandığında bakiyene eklenir",
-        sendCryptoNote: "Seçili ağdaki cüzdan adresine tutarı gönderdikten sonra işlem hash'ini (TXID) aşağıya girip bildirimi kaydet.",
-        changeCoinBtn: "Başka ağ / coin seç",
-        copyBtn: "Kopyala",
-        txidPlaceholder: "İşlem Hash / TXID",
-        submitDeposit: "Yatırım Bildirimi Gönder",
-        myDeposits: "Yatırım Bildirimlerim",
-        noDeposits: "Henüz yatırım bildirimi göndermedin.",
-        pendingStatus: "Onay Bekliyor",
-        approvedStatus: "Onaylandı",
-        paidStatus: "Ödendi",
-        rejectedStatus: "Reddedildi (İade Edildi)",
-        sendToAdmin: "İlet",
-        tasksTitle: "Görevler",
-        rewardLabel: "Ödül",
-        claimedBtn: "Alındı",
-        claimBtn: "Ödülü Al",
-        inProgressBtn: "Devam",
-        inviteTitle: "Arkadaş Daveti",
-        inviteDesc: "Davet ettiğin her arkadaş kayıt olduğunda sana sabit <b>🥈 250 + 🪙 1</b> ödül verilir.",
-        invitedCountLabel: "Davet edilen arkadaş",
-        inviteBtn: "Arkadaşını Davet Et",
-        inviteText: "DirtRush'a gel, iş makineleriyle toprak kazıp birlikte büyütelim!",
-        withdrawTitle: "Bakiye Çekimi (Altın → USD)",
-        withdrawRateLabel: "Çekim Kuru: <b>10.000 Altın = $1</b>",
-        withdrawDesc: "Minimum çekim <b>2 Altın</b>. Talep açıldığında Altın bakiyen düşülür; reddedilirse otomatik iade edilir.",
-        withdrawGoldPlaceholder: "Çekilecek Altın (min. 2)",
-        withdrawWalletPlaceholder: "Cüzdan Adresin",
-        submitWithdrawBtn: "Çekim Talebi Oluştur",
-        myWithdrawals: "Çekim Taleplerim",
-        noWithdrawals: "Henüz çekim talebi oluşturmadın.",
-        copiedToast: "kopyalandı.",
-        openInTelegram: "Lütfen bu uygulamayı Telegram üzerinden aç.",
-        syncError: "Sunucu ile bağlantı kurulamadı."
-      },
-      en: {
-        tagline: "Dig, Rise, Conquer!",
-        playBtn: "PLAY »",
-        zoneLabel: "Active Site • Dig Line",
-        dailyGift: "4h Gift",
-        quickBonus: "🥈 150 Bonus",
-        leagueTitle: "Weekly Dig League",
-        leagueSub: "Top production & sales leaderboard",
-        leagueRank: "Rank #12",
-        navShop: "Market",
-        navTasks: "Tasks",
-        navMachines: "Field",
-        navAddMachine: "Machines",
-        navDepot: "Upgrades",
-        navMenu: "Inventory",
-        fieldStatus: "Field Dig Status",
-        totalMachines: "Total Machines",
-        fieldSoil: "Field Soil",
-        hourlyRate: "Hourly Output",
-        perHour: "/hr",
-        diggingActive: "Excavating soil",
-        diggingIdle: "Awaiting machine",
-        transferBtn: "Move to Depot",
-        goAddMachineBtn: "Add Machines",
-        bonus4hTitle: "4-Hour Check-In Reward",
-        bonus4hDesc: "Claim a small check-in bonus every 4 hours to expand your fleet faster.",
-        claim4hReady: "Claim Bonus (🥈 150)",
-        claim4hWait: "Next bonus in",
-        addMachineTitle: "Machines",
-        addMachineDesc: "Add heavy machines to your fleet and boost your hourly soil output.",
-        startedZero: "Started with 0 machines",
-        fleetActive: "Fleet active",
-        hourlyLabel: "Hourly",
-        soilUnit: "soil",
-        unitCost: "Unit",
-        ownedLabel: "Owned",
-        qtySuffix: "x",
-        buyBtn: "Buy",
-        depotTitle: "Depot & Upgrades",
-        sellRateInfo: "Sale rate: <b>100 Soil = 1 Gold + 1 Silver</b> (only multiples of 100 are sold).",
-        sellBtn: "Sell",
-        soilWord: "Soil",
-        upgradeBtn: "+500 Capacity (🥈 500)",
-        topupTitle: "BALANCE TOP-UP",
-        selectAmountLabel: "SELECT AMOUNT (USD):",
-        customUsdPlaceholder: "Custom USD amount (e.g. 3)",
-        youWillGetLabel: "YOU WILL GET:",
-        payBtn: "PAY",
-        selectCoinTitle: "SELECT CRYPTO",
-        sendCryptoTitle: "SEND CRYPTO",
-        walletAddressLabel: "WALLET ADDRESS",
-        amountUsdLabel: "AMOUNT (USD)",
-        paymentWaiting: "WAITING FOR PAYMENT",
-        addedAfterApproval: "Added to balance once approved",
-        sendCryptoNote: "After sending the amount to the selected network address, enter your Transaction Hash (TXID) below and submit.",
-        changeCoinBtn: "Choose another coin / network",
-        copyBtn: "Copy",
-        txidPlaceholder: "Transaction Hash / TXID",
-        submitDeposit: "Submit Deposit Notice",
-        myDeposits: "My Deposit Notices",
-        noDeposits: "No deposit notices submitted yet.",
-        pendingStatus: "Pending Approval",
-        approvedStatus: "Approved",
-        paidStatus: "Paid",
-        rejectedStatus: "Rejected (Refunded)",
-        sendToAdmin: "Send",
-        tasksTitle: "Tasks",
-        rewardLabel: "Reward",
-        claimedBtn: "Claimed",
-        claimBtn: "Claim",
-        inProgressBtn: "In Progress",
-        inviteTitle: "Invite Friends",
-        inviteDesc: "Each friend who joins gives you a fixed reward of <b>🥈 250 + 🪙 1</b>.",
-        invitedCountLabel: "Invited friends",
-        inviteBtn: "Invite a Friend",
-        inviteText: "Join DirtRush, dig soil with heavy machines, and grow together!",
-        withdrawTitle: "Withdraw Balance (Gold → USD)",
-        withdrawRateLabel: "Rate: <b>10,000 Gold = $1</b>",
-        withdrawDesc: "Minimum withdrawal is <b>2 Gold</b>. Gold is deducted when submitted and refunded if rejected.",
-        withdrawGoldPlaceholder: "Gold to withdraw (min. 2)",
-        withdrawWalletPlaceholder: "Your Wallet Address",
-        submitWithdrawBtn: "Submit Withdrawal Request",
-        myWithdrawals: "My Withdrawals",
-        noWithdrawals: "No withdrawal requests yet.",
-        copiedToast: "copied.",
-        openInTelegram: "Please open this Mini App inside Telegram.",
-        syncError: "Could not reach server."
-      }
-    };
-
-    function detectLang() {
-      const tgLang = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user
-        ? window.Telegram.WebApp.initDataUnsafe.user.language_code
-        : "";
-      const browserLang = navigator.language || "";
-      const code = String(tgLang || browserLang || "en").toLowerCase();
-      return code.startsWith("tr") ? "tr" : "en";
-    }
-
-    const lang = detectLang();
-    const t = I18N[lang];
-    document.documentElement.lang = lang;
-
-    let activeTab = "machines";
+    let activeTab = "home";
+    let taskSubTab = "daily";
+    let chestClaimed = false;
     let shopStep = "amount";
     let selectedUsdAmount = 3;
     let selectedCryptoId = CRYPTO_OPTIONS[0].id;
@@ -1198,7 +1205,7 @@
       user: {
         telegram_user_id: null,
         username: null,
-        first_name: "Operator",
+        first_name: "Operatör",
         gold: 0,
         silver: 2000,
         field_soil: 0,
@@ -1231,7 +1238,7 @@
     }
 
     function formatNum(n) {
-      return Math.floor(Number(n || 0)).toLocaleString(lang === "tr" ? "tr-TR" : "en-US");
+      return Math.floor(Number(n || 0)).toLocaleString("tr-TR");
     }
 
     function formatUsd(n) {
@@ -1280,17 +1287,27 @@
       return Object.values(counts).reduce((acc, v) => acc + Number(v || 0), 0);
     }
 
-    function isTaskCompleted(task) {
+    function getTaskProgress(task) {
       const u = serverState.user;
-      if (task.id === "first_machine") return getTotalMachines() >= task.target;
-      if (task.id === "collect_soil") return Number(u.total_transferred_soil || 0) >= task.target;
-      if (task.id === "sell_soil") return Number(u.total_sold_soil || 0) >= task.target;
-      return false;
+      if (task.id === "first_machine") return Math.min(task.target, getTotalMachines());
+      if (task.id === "collect_soil") return Math.min(task.target, Number(u.total_transferred_soil || 0));
+      if (task.id === "sell_soil") return Math.min(task.target, Number(u.total_sold_soil || 0));
+      if (task.id === "invite_friend") return Math.min(task.target, Number(serverState.referralCount || 0));
+      return 0;
+    }
+
+    function isTaskCompleted(task) {
+      return getTaskProgress(task) >= task.target;
+    }
+
+    function getClaimableTaskCount() {
+      const claimedList = Array.isArray(serverState.user.claimed_tasks) ? serverState.user.claimed_tasks : [];
+      return TASKS.filter((tk) => isTaskCompleted(tk) && !claimedList.includes(tk.id)).length;
     }
 
     function switchTab(tabName) {
       activeTab = tabName;
-      if (activeTab === "shop") shopStep = "amount";
+      if (tabName === "market") shopStep = "amount";
       render();
     }
 
@@ -1302,7 +1319,7 @@
         : "";
 
       if (!initData) {
-        showToast(t.openInTelegram);
+        showToast("Lütfen bu uygulamayı Telegram üzerinden aç.");
         return null;
       }
 
@@ -1324,7 +1341,7 @@
         });
         const data = await res.json();
         if (!res.ok) {
-          showToast(data.error || t.syncError);
+          showToast(data.error || "Sunucu ile bağlantı kurulamadı.");
           return null;
         }
         if (data.user) serverState.user = data.user;
@@ -1333,7 +1350,7 @@
         if (typeof data.referralCount === "number") serverState.referralCount = data.referralCount;
         return data;
       } catch {
-        showToast(t.syncError);
+        showToast("Sunucu ile bağlantı kurulamadı.");
         return null;
       } finally {
         isBusy = false;
@@ -1342,25 +1359,23 @@
     }
 
     async function onPlayAction() {
-      const total = getTotalMachines();
-      if (total === 0) {
-        switchTab("add_machine");
-        showToast(lang === "tr" ? "Kazıma başlamak için önce bir makine ekle!" : "Add a machine first to start digging!");
+      if (getTotalMachines() === 0) {
+        switchTab("machines");
+        showToast("Kazıma başlamak için önce bir iş makinesi ekle!");
         return;
       }
-      const liveField = Math.floor(getLiveFieldSoil());
-      if (liveField >= 1) {
+      if (Math.floor(getLiveFieldSoil()) >= 1) {
         await transferFieldToDepot();
       } else {
         await callApi("sync");
-        showToast(lang === "tr" ? "Saha senkronize edildi, kepçe çalışıyor!" : "Field synced, excavator digging!");
+        showToast("Saha senkronize edildi, kepçe toprak çıkarıyor!");
       }
     }
 
     async function claim4hBonus() {
       const res = await callApi("claim_4h_bonus");
       if (res) {
-        showToast(lang === "tr" ? "4 saatlik giriş ödülü eklendi (+150 Gümüş)!" : "4-hour check-in bonus claimed (+150 Silver)!");
+        showToast("4 saatlik hediye alındı (+150 Gümüş)!");
       }
     }
 
@@ -1374,42 +1389,50 @@
       const res = await callApi("buy_machine", { machineId, qty });
       if (res) {
         quantities[machineId] = 1;
-        showToast(lang === "tr" ? "Makine filoya eklendi!" : "Machine added to fleet!");
+        showToast("İş makinesi filoya eklendi!");
       }
     }
 
     async function transferFieldToDepot() {
       const res = await callApi("transfer_depot");
       if (res) {
-        showToast(lang === "tr" ? "Toprak depoya aktarıldı." : "Soil moved to depot.");
+        showToast("Sahadaki toprak depoya aktarıldı.");
       }
     }
 
     async function sellSoilBatch() {
       const res = await callApi("sell_soil");
       if (res) {
-        showToast(lang === "tr" ? "Toprak satışı tamamlandı." : "Soil sold.");
+        showToast("Toprak satışı tamamlandı.");
       }
     }
 
     async function upgradeDepotCapacity() {
       const res = await callApi("upgrade_depot");
       if (res) {
-        showToast(lang === "tr" ? "Depo kapasitesi artırıldı." : "Depot capacity upgraded.");
+        showToast("Depo kapasitesi yükseltildi.");
       }
     }
 
     async function claimTask(taskId) {
       const res = await callApi("claim_task", { taskId });
       if (res) {
-        showToast(lang === "tr" ? "Görev ödülü alındı!" : "Task reward claimed!");
+        showToast("Görev ödülü alındı!");
       }
+    }
+
+    function claimSpecialChest() {
+      const claimedList = Array.isArray(serverState.user.claimed_tasks) ? serverState.user.claimed_tasks : [];
+      if (claimedList.length < TASKS.length || chestClaimed) return;
+      chestClaimed = true;
+      showToast("Özel Sandık açıldı!");
+      render();
     }
 
     function copyText(text, label) {
       if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
         navigator.clipboard.writeText(text).then(() => {
-          showToast(`${label} ${t.copiedToast}`);
+          showToast(`${label} kopyalandı.`);
         }).catch(() => {});
       }
     }
@@ -1433,12 +1456,12 @@
       const silverEl = document.getElementById("topup-silver-preview");
       if (!silverEl) return;
       const silver = selectedUsdAmount > 0 ? Math.floor(selectedUsdAmount * USD_TO_SILVER_RATE) : 0;
-      silverEl.textContent = `${formatNum(silver)} ${lang === "tr" ? "Gümüş" : "Silver"}`;
+      silverEl.textContent = `🥈 ${formatNum(silver)} Gümüş`;
     }
 
     function goToCoinStep() {
       if (!Number.isFinite(selectedUsdAmount) || selectedUsdAmount <= 0) {
-        showToast(lang === "tr" ? "Geçerli bir USD tutarı gir." : "Enter a valid USD amount.");
+        showToast("Geçerli bir USD tutarı gir.");
         return;
       }
       shopStep = "coin";
@@ -1471,11 +1494,11 @@
       const coin = getSelectedCrypto();
 
       if (!Number.isFinite(selectedUsdAmount) || selectedUsdAmount <= 0) {
-        showToast(lang === "tr" ? "Geçerli bir USD tutarı gir." : "Enter a valid USD amount.");
+        showToast("Geçerli bir USD tutarı gir.");
         return;
       }
       if (txid.length < 6) {
-        showToast(lang === "tr" ? "Geçerli bir İşlem Hash / TXID gir." : "Enter a valid Transaction Hash / TXID.");
+        showToast("Geçerli bir İşlem Hash / TXID gir.");
         return;
       }
 
@@ -1486,7 +1509,7 @@
       });
       if (res) {
         shopStep = "amount";
-        showToast(lang === "tr" ? "Yatırım bildirimi kaydedildi." : "Deposit notice submitted.");
+        showToast("Yatırım bildirimi kaydedildi.");
       }
     }
 
@@ -1500,21 +1523,21 @@
       const walletAddress = walEl ? walEl.value.trim() : "";
 
       if (!Number.isFinite(goldAmount) || goldAmount < MIN_WITHDRAW_GOLD) {
-        showToast(lang === "tr" ? "En az 2 Altın çekebilirsin." : "Minimum withdrawal is 2 Gold.");
+        showToast("En az 2 Altın çekebilirsin.");
         return;
       }
       if (Number(serverState.user.gold || 0) < goldAmount) {
-        showToast(lang === "tr" ? "Yetersiz Altın bakiyesi." : "Insufficient Gold balance.");
+        showToast("Yetersiz Altın bakiyesi.");
         return;
       }
       if (walletAddress.length < 15) {
-        showToast(lang === "tr" ? "Geçerli bir cüzdan adresi gir." : "Enter a valid wallet address.");
+        showToast("Geçerli bir cüzdan adresi gir.");
         return;
       }
 
       const res = await callApi("request_withdrawal", { goldAmount, network, walletAddress });
       if (res) {
-        showToast(lang === "tr" ? "Çekim talebi oluşturuldu." : "Withdrawal request submitted.");
+        showToast("Çekim talebi oluşturuldu.");
       }
     }
 
@@ -1545,7 +1568,7 @@
       const shareTargetUrl = `${APP_URL}?startapp=ref_${userId}`;
       const shareUrl =
         `https://t.me/share/url?url=${encodeURIComponent(shareTargetUrl)}` +
-        `&text=${encodeURIComponent(t.inviteText)}`;
+        `&text=${encodeURIComponent("DirtRush'a gel, iş makineleriyle toprak kazıp birlikte büyütelim!")}`;
 
       if (tg && typeof tg.openTelegramLink === "function") {
         tg.openTelegramLink(shareUrl);
@@ -1555,167 +1578,217 @@
     }
 
     function getWithdrawStatusLabel(status) {
-      if (status === "paid") return t.paidStatus;
-      if (status === "approved") return t.approvedStatus;
-      if (status === "rejected") return t.rejectedStatus;
-      return t.pendingStatus;
+      if (status === "paid") return "Ödendi";
+      if (status === "approved") return "Onaylandı";
+      if (status === "rejected") return "Reddedildi (İade Edildi)";
+      return "Onay Bekliyor";
     }
 
     function renderHeader() {
-      const hourly = getHourlySoil();
-      document.getElementById("gold-balance").textContent = formatNum(serverState.user.gold);
+      const totalMachines = getTotalMachines();
+      const level = Math.max(1, 1 + totalMachines);
+      const xpPct = Math.min(100, 20 + ((Math.floor(getLiveFieldSoil()) % 100) * 0.8));
+
+      document.getElementById("user-name").textContent = serverState.user.first_name || "Operatör";
+      document.getElementById("lvl-badge").textContent = `Lv.${level}`;
+      document.getElementById("xp-fill").style.width = `${xpPct}%`;
       document.getElementById("silver-balance").textContent = formatNum(serverState.user.silver);
-      document.getElementById("top-hourly").textContent = `${formatNum(hourly)}${t.perHour}`;
+      document.getElementById("gold-balance").textContent = formatNum(serverState.user.gold);
 
-      const name = serverState.user.first_name || "DirtRush";
-      document.getElementById("user-greeting").textContent = name;
+      const mBadge = document.getElementById("nav-machines-badge");
+      mBadge.style.display = totalMachines === 0 ? "inline-block" : "none";
 
-      document.getElementById("nav-machines").textContent = t.navMachines;
-      document.getElementById("nav-add-machine").textContent = t.navAddMachine;
-      document.getElementById("nav-depot").textContent = t.navDepot;
-      document.getElementById("nav-tasks").textContent = t.navTasks;
-      document.getElementById("nav-shop").textContent = t.navShop;
-      document.getElementById("nav-menu").textContent = t.navMenu;
+      const tBadge = document.getElementById("nav-tasks-badge");
+      const claimable = getClaimableTaskCount();
+      tBadge.textContent = String(claimable || TASKS.length);
+      tBadge.style.display = "inline-block";
     }
 
-    function renderMachinesView() {
+    function renderHomeView() {
       const hourly = getHourlySoil();
-      const totalCount = getTotalMachines();
       const liveField = getLiveFieldSoil();
       const rem4h = get4hRemainingMs();
       const isDigging = hourly > 0;
+      const zoneLevel = Math.max(1, Math.floor(getTotalMachines() / 2) + 1);
 
       return `
-        <div class="hero-card ${isDigging ? "active" : ""}">
-          <div class="hero-top-row">
-            <div class="logo-block">
-              <div class="dirtrush-logo">DIRT<span>RUSH</span></div>
-              <div class="logo-tagline">${t.tagline}</div>
-            </div>
-            <div class="side-events">
-              <button type="button" class="event-chip" onclick="claim4hBonus()">
-                <span>🎁</span>
-                <div>
-                  <b>${t.dailyGift}</b>
-                  <span>${rem4h > 0 ? formatDuration(rem4h) : t.quickBonus}</span>
-                </div>
-              </button>
-              <button type="button" class="event-chip" onclick="switchTab('tasks')">
-                <span>🏆</span>
-                <div>
-                  <b>${t.navTasks}</b>
-                  <span>+🥈 / +🪙</span>
-                </div>
-              </button>
-            </div>
-          </div>
+        <div class="home-scene ${isDigging ? "active" : ""}">
+          <svg class="scene-bg-svg" viewBox="0 0 360 365" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <!-- Arka Plan Vinçler & Şehir Silüeti -->
+            <rect x="25" y="130" width="24" height="90" fill="#60a5fa" opacity="0.65" />
+            <rect x="54" y="105" width="28" height="115" fill="#3b82f6" opacity="0.6" />
+            <line x1="95" y1="68" x2="95" y2="215" stroke="#1e40af" stroke-width="3" opacity="0.55" />
+            <line x1="65" y1="80" x2="145" y2="80" stroke="#1e40af" stroke-width="2.5" opacity="0.55" />
 
-          <div class="hero-stage-wrap">
-            <svg class="hero-svg" viewBox="0 0 360 156" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <!-- Kanyon & Gözetleme Kulesi -->
-              <polygon points="0,115 65,68 128,115" fill="#4c234d" opacity="0.85" />
-              <polygon points="232,115 302,62 360,115" fill="#5e2739" opacity="0.85" />
-              <rect x="252" y="54" width="6" height="52" fill="#312e81" />
-              <rect x="272" y="54" width="6" height="52" fill="#312e81" />
-              <line x1="250" y1="68" x2="280" y2="68" stroke="#312e81" stroke-width="2.5" />
-              <line x1="250" y1="84" x2="280" y2="84" stroke="#312e81" stroke-width="2.5" />
-              <rect x="246" y="46" width="38" height="10" rx="2" fill="#f59e0b" />
+            <line x1="292" y1="76" x2="292" y2="215" stroke="#1e40af" stroke-width="3" opacity="0.55" />
+            <line x1="240" y1="88" x2="325" y2="88" stroke="#1e40af" stroke-width="2.5" opacity="0.55" />
 
-              <!-- Toprak Zemin & Kazı Yığını -->
-              <path d="M 0 112 Q 95 96 185 112 Q 275 98 360 112 L 360 156 L 0 156 Z" fill="#9a4215" />
-              <path d="M 0 120 Q 110 108 210 120 Q 295 110 360 120 L 360 156 L 0 156 Z" fill="#5c240a" />
-              <ellipse cx="118" cy="118" rx="46" ry="11" fill="#b45309" />
-              <ellipse cx="146" cy="120" rx="26" ry="7" fill="#d97706" />
+            <!-- Toprak Zemin & Kazı Yığını -->
+            <path d="M 0 212 Q 110 198 220 212 T 360 208 L 360 365 L 0 365 Z" fill="#c26d1f" />
+            <path d="M 0 232 Q 140 218 270 232 T 360 228 L 360 365 L 0 365 Z" fill="#854412" />
+            <ellipse cx="145" cy="224" rx="54" ry="13" fill="#a15316" />
+            <ellipse cx="176" cy="227" rx="30" ry="8" fill="#d97706" />
 
-              <!-- Şantiye Dubası -->
-              <polygon points="218,112 224,96 230,112" fill="#fb923c" />
-              <rect x="217" y="111" width="14" height="3" rx="1" fill="#f8fafc" />
+            <!-- Çıkan Toprak Parçacıkları -->
+            <circle class="soil-clod clod-1" cx="136" cy="212" r="5" fill="#fbbf24" />
+            <circle class="soil-clod clod-2" cx="156" cy="209" r="4.2" fill="#f59e0b" />
+            <circle class="soil-clod clod-3" cx="146" cy="205" r="3.6" fill="#fef08a" />
 
-              <!-- Çıkan Toprak Parçacıkları -->
-              <circle class="soil-clod clod-1" cx="112" cy="106" r="4.6" fill="#fbbf24" />
-              <circle class="soil-clod clod-2" cx="130" cy="104" r="3.8" fill="#f59e0b" />
-              <circle class="soil-clod clod-3" cx="121" cy="101" r="3.2" fill="#fde047" />
+            <!-- Sarı Paletli Ekskavatör -->
+            <g class="excavator-body">
+              <rect x="198" y="162" width="76" height="28" rx="7" fill="#f59e0b" stroke="#7c2d12" stroke-width="2" />
+              <rect x="218" y="148" width="38" height="15" rx="4" fill="#bae6fd" stroke="#1e293b" stroke-width="1.5" />
+              <rect x="192" y="190" width="88" height="17" rx="8.5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" />
+              <circle cx="204" cy="198.5" r="5" fill="#cbd5e1" />
+              <circle cx="236" cy="198.5" r="5" fill="#cbd5e1" />
+              <circle cx="268" cy="198.5" r="5" fill="#cbd5e1" />
+            </g>
 
-              <!-- Ekskavatör Gövdesi & Palet -->
-              <g class="excavator-body">
-                <rect x="180" y="74" width="68" height="24" rx="6" fill="#f59e0b" stroke="#92400e" stroke-width="1.5" />
-                <rect x="198" y="63" width="33" height="12" rx="4" fill="#7dd3fc" stroke="#1e293b" stroke-width="1.2" />
-                <rect x="174" y="98" width="80" height="15" rx="7.5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" />
-                <circle cx="185" cy="105.5" r="4.5" fill="#cbd5e1" />
-                <circle cx="214" cy="105.5" r="4.5" fill="#cbd5e1" />
-                <circle cx="243" cy="105.5" r="4.5" fill="#cbd5e1" />
+            <!-- Animasyonlu Bom, Kol ve Kepçe -->
+            <g class="excavator-arm">
+              <line x1="204" y1="168" x2="156" y2="136" stroke="#fde047" stroke-width="8" stroke-linecap="round" />
+              <line x1="156" y1="136" x2="146" y2="184" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="round" />
+              <line x1="194" y1="178" x2="154" y2="152" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+
+              <g class="bucket-assembly">
+                <path d="M 146 184 L 118 187 L 114 204 L 143 206 L 152 192 Z" fill="#475569" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M 118 187 L 109 194 L 114 204" fill="none" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round" />
+                <path class="bucket-soil" d="M 121 185 Q 134 174 146 183 L 142 189 L 121 189 Z" fill="#b45309" />
               </g>
+            </g>
+          </svg>
 
-              <!-- Hareketli Bom, Kol ve Kepçe -->
-              <g class="excavator-arm">
-                <line x1="185" y1="78" x2="142" y2="52" stroke="#fde047" stroke-width="7" stroke-linecap="round" />
-                <line x1="142" y1="52" x2="122" y2="90" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round" />
-                <line x1="175" y1="86" x2="140" y2="66" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round" />
+          <div class="scene-overlay-top">
+            <div class="logo-center-wrap">
+              <div class="main-logo">DIRT<span class="rush">RUSH</span></div><br />
+              <div class="logo-subtitle-pill">Kaz, İnşa Et, Zirveye Çık!</div>
+            </div>
 
-                <g class="bucket-assembly">
-                  <path d="M 122 90 L 98 92 L 94 107 L 119 109 L 127 97 Z" fill="#475569" stroke="#e2e8f0" stroke-width="1.5" stroke-linejoin="round" />
-                  <path d="M 98 92 L 90 98 L 94 107" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round" />
-                  <path class="bucket-soil" d="M 100 91 Q 111 81 122 89 L 118 94 L 100 94 Z" fill="#b45309" />
-                </g>
-              </g>
-            </svg>
-          </div>
+            <div class="side-widgets-row">
+              <div class="left-stack">
+                <button type="button" class="widget-card" onclick="claim4hBonus()">
+                  <div class="widget-icon">🎁</div>
+                  <div class="widget-title">Günlük Hediye</div>
+                  <div class="widget-sub">${rem4h > 0 ? formatDuration(rem4h) : "Hazır! +150"}</div>
+                </button>
+                <button type="button" class="widget-card" onclick="switchTab('upgrades')">
+                  <div class="widget-icon">👑</div>
+                  <div class="widget-title">Etkinlik</div>
+                  <div class="widget-sub">⚡ ${formatNum(hourly)}/sa</div>
+                </button>
+                <button type="button" class="widget-card" onclick="switchTab('tasks')">
+                  <div class="widget-icon">📅</div>
+                  <div class="widget-title">Günlük Görevler</div>
+                  <div class="widget-sub">${TASKS.length} Görev</div>
+                </button>
+              </div>
 
-          <div class="play-cta-box">
-            <button
-              type="button"
-              class="play-cta-btn"
-              ${isBusy ? "disabled" : ""}
-              onclick="onPlayAction()"
-            >
-              ${t.playBtn}
-            </button>
-            <div class="play-sub-pill">
-              ${t.zoneLabel} • ${isDigging ? t.diggingActive : t.diggingIdle}
+              <button type="button" class="zone-signboard" onclick="switchTab('machines')">
+                <div class="zone-sign-title">Seviye ${zoneLevel}<br />Yeni Bölge<br />Açıldı!</div>
+              </button>
             </div>
           </div>
-        </div>
 
-        <div class="league-banner" onclick="switchTab('depot')" style="cursor:pointer;">
-          <div>
-            <div class="league-title">🏆 ${t.leagueTitle}</div>
-            <div class="league-sub">${t.leagueSub}</div>
-          </div>
-          <div class="hud-pill gold">${t.leagueRank}</div>
-        </div>
+          <div class="scene-overlay-bottom">
+            <div class="bottom-corner-row">
+              <div class="mini-stat-tag">🪨 Saha: ${formatNum(liveField)}</div>
+              <button type="button" class="chest-timer-box" onclick="switchTab('tasks')">
+                <span class="widget-icon">🧰</span>
+                <span class="chest-timer-txt">${isDigging ? "Kazım Aktif" : "Makine Ekle"}</span>
+              </button>
+            </div>
 
-        <div class="card">
-          <div class="section-title">
-            <span>${t.fieldStatus}</span>
-            <span class="muted">${t.totalMachines}: ${totalCount}</span>
-          </div>
-          <div class="field-stats">
-            <div class="stat-box">
-              <div class="stat-label">${t.fieldSoil}</div>
-              <div class="stat-value">🪨 ${formatNum(liveField)}</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">${t.hourlyRate}</div>
-              <div class="stat-value">⚡ ${formatNum(hourly)}${t.perHour}</div>
-            </div>
-          </div>
-          <div class="btn-row">
-            <button class="amber" type="button" style="flex:1" ${isBusy ? "disabled" : ""} onclick="transferFieldToDepot()">
-              ${t.transferBtn}
-            </button>
-            <button type="button" style="flex:1" ${isBusy ? "disabled" : ""} onclick="switchTab('add_machine')">
-              ➕ ${t.goAddMachineBtn}
+            <button type="button" class="oyna-btn" ${isBusy ? "disabled" : ""} onclick="onPlayAction()">
+              Oyna »
             </button>
           </div>
         </div>
       `;
     }
 
-    function renderAddMachineView() {
-      const totalCount = getTotalMachines();
-      const hourly = getHourlySoil();
-      const counts = serverState.user.machine_counts || {};
+    function renderTasksView() {
+      const claimedList = Array.isArray(serverState.user.claimed_tasks) ? serverState.user.claimed_tasks : [];
+      const filtered = TASKS.filter((tk) => tk.tab === taskSubTab);
+      const listToShow = filtered.length ? filtered : TASKS;
 
+      const rowsHtml = listToShow.map((task) => {
+        const prog = getTaskProgress(task);
+        const done = isTaskCompleted(task);
+        const claimed = claimedList.includes(task.id);
+
+        return `
+          <div class="quest-row">
+            <div class="quest-left">
+              <div class="quest-icon-box">${task.icon}</div>
+              <div>
+                <div class="quest-title">${task.title}</div>
+                <div class="quest-prog">(${formatNum(prog)} / ${formatNum(task.target)})</div>
+              </div>
+            </div>
+
+            <div class="quest-rewards">
+              ${task.rewardSilver ? `<span class="gold">🪙 ${formatNum(task.rewardSilver)}</span>` : ""}
+              ${task.rewardGold ? `<span style="color:#d8b4fe;">💎 ${formatNum(task.rewardGold)}</span>` : ""}
+            </div>
+
+            <button
+              type="button"
+              class="git-btn ${done && !claimed ? "claim-ready" : ""}"
+              ${(claimed || isBusy) ? "disabled" : ""}
+              onclick="${done ? `claimTask('${task.id}')` : `switchTab('${task.id === "first_machine" ? "machines" : task.id === "invite_friend" ? "withdraw" : "upgrades"}')`}"
+            >
+              ${claimed ? "Alındı" : done ? "Ödülü Al" : "Git »"}
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      const completedCount = claimedList.length;
+      const chestPct = Math.min(100, (completedCount / TASKS.length) * 100);
+      const canOpenChest = completedCount >= TASKS.length && !chestClaimed;
+
+      return `
+        <div class="blue-panel">
+          <div class="panel-header-title"><span>🏆</span><span>Görevler</span></div>
+
+          <div class="subtabs-3">
+            <button type="button" class="subtab-btn ${taskSubTab === "daily" ? "active" : ""}" onclick="taskSubTab='daily';render();">
+              Günlük
+              <span class="badge-count">${TASKS.filter(x => x.tab === "daily").length}</span>
+            </button>
+            <button type="button" class="subtab-btn ${taskSubTab === "weekly" ? "active" : ""}" onclick="taskSubTab='weekly';render();">
+              Haftalık
+            </button>
+            <button type="button" class="subtab-btn ${taskSubTab === "special" ? "active" : ""}" onclick="taskSubTab='special';render();">
+              Özel
+            </button>
+          </div>
+
+          ${rowsHtml}
+
+          <div class="chest-footer-bar">
+            <div class="widget-icon">🎁</div>
+            <div class="chest-mid">
+              <div class="chest-bar-title">Tüm görevleri tamamla Özel Sandık kazan!</div>
+              <div class="chest-prog-track">
+                <div class="chest-prog-fill" style="width:${chestPct}%"></div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="chest-claim-btn ${canOpenChest ? "ready" : ""}"
+              ${!canOpenChest ? "disabled" : ""}
+              onclick="claimSpecialChest()"
+            >
+              ${chestClaimed ? "Açıldı" : `${completedCount}/${TASKS.length}`}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMachinesView() {
+      const counts = serverState.user.machine_counts || {};
       const rowsHtml = MACHINES.map((m) => {
         const owned = Number(counts[m.id] || 0);
         const qty = quantities[m.id] || 1;
@@ -1727,22 +1800,21 @@
             <div class="machine-left">
               <div class="machine-icon">${m.icon}</div>
               <div>
-                <div class="machine-name">${m.name[lang]}</div>
+                <div class="machine-name">${m.name}</div>
                 <div class="machine-meta">
-                  ${t.hourlyLabel}: <b>${formatNum(m.hourlySoil)}</b> ${t.soilUnit}<br />
-                  ${t.unitCost}: 🥈 <b>${formatNum(m.cost)}</b>
+                  Saatlik: <b>${formatNum(m.hourlySoil)}</b> toprak • Birim: 🥈 <b>${formatNum(m.cost)}</b>
                 </div>
-                <div class="machine-owned">${t.ownedLabel}: ${owned}</div>
+                <div class="machine-owned">Sahip olunan: ${owned}</div>
               </div>
             </div>
             <div class="machine-right">
               <div class="qty-row">
                 <button class="secondary qty-btn" type="button" ${isBusy ? "disabled" : ""} onclick="changeQty('${m.id}', -1)">-</button>
-                <span class="qty-val">${qty} ${t.qtySuffix}</span>
+                <span class="qty-val">${qty} adet</span>
                 <button class="secondary qty-btn" type="button" ${isBusy ? "disabled" : ""} onclick="changeQty('${m.id}', 1)">+</button>
               </div>
               <button type="button" ${!canAfford ? "disabled" : ""} onclick="buyMachine('${m.id}')">
-                ${t.buyBtn} (🥈 ${formatNum(totalCost)})
+                Al (🥈 ${formatNum(totalCost)})
               </button>
             </div>
           </div>
@@ -1750,72 +1822,55 @@
       }).join("");
 
       return `
-        <div class="card">
-          <div class="section-title">
-            <span>${t.addMachineTitle}</span>
-            <span class="muted">${totalCount === 0 ? t.startedZero : t.fleetActive}</span>
-          </div>
-          <p class="muted" style="margin-bottom:10px;">${t.addMachineDesc}</p>
-          <div class="fleet-summary-row">
-            <span class="muted">${t.totalMachines}: <b>${totalCount}</b></span>
-            <span class="muted">${t.hourlyRate}: <b>⚡ ${formatNum(hourly)}${t.perHour}</b></span>
-          </div>
-        </div>
-        <div class="machines-list">
+        <div class="blue-panel">
+          <div class="panel-header-title"><span>🚜</span><span>Makineler</span></div>
           ${rowsHtml}
         </div>
       `;
     }
 
-    function renderDepotView() {
+    function renderUpgradesView() {
       const depotSoil = Number(serverState.user.depot_soil || 0);
       const depotCap = Number(serverState.user.depot_capacity || 1000);
       const pct = Math.min(100, (depotSoil / depotCap) * 100);
       const sellable = Math.floor(depotSoil / 100) * 100;
-      const rem4h = get4hRemainingMs();
+      const liveField = getLiveFieldSoil();
 
       return `
-        <div class="card">
-          <div class="section-title">
-            <span>${t.depotTitle}</span>
-            <span class="muted">${formatNum(depotSoil)} / ${formatNum(depotCap)}</span>
+        <div class="blue-panel">
+          <div class="panel-header-title"><span>⬆️</span><span>Geliştirmeler & Depo</span></div>
+          <div class="field-stats">
+            <div class="stat-box">
+              <div class="stat-label">Sahadaki Toprak</div>
+              <div class="stat-value">🪨 ${formatNum(liveField)}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Depo Doluluğu</div>
+              <div class="stat-value">${formatNum(depotSoil)} / ${formatNum(depotCap)}</div>
+            </div>
           </div>
           <div class="progress-wrap">
             <div class="progress-bar" style="width:${pct}%"></div>
           </div>
-          <p class="muted" style="margin-bottom:12px;">${t.sellRateInfo}</p>
-          <div class="btn-row">
+          <p class="muted" style="margin-bottom:10px;">Satış oranı: <b>100 Toprak = 1 Altın + 1 Gümüş</b> (yalnızca 100'lük katlar satılır).</p>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button class="amber" type="button" style="flex:1" ${isBusy ? "disabled" : ""} onclick="transferFieldToDepot()">
+              Depoya Aktar
+            </button>
             <button type="button" style="flex:1" ${(sellable < 100 || isBusy) ? "disabled" : ""} onclick="sellSoilBatch()">
-              ${t.sellBtn} (${formatNum(sellable)} ${t.soilWord})
-            </button>
-            <button class="secondary" type="button" ${isBusy ? "disabled" : ""} onclick="upgradeDepotCapacity()">
-              ${t.upgradeBtn}
+              Sat (${formatNum(sellable)})
             </button>
           </div>
-        </div>
-
-        <div class="card">
-          <div class="section-title">
-            <span>${t.bonus4hTitle}</span>
-            <span class="silver"><b>🥈 150</b></span>
-          </div>
-          <p class="muted" style="margin-bottom:10px;">${t.bonus4hDesc}</p>
-          <button
-            type="button"
-            style="width:100%"
-            ${(rem4h > 0 || isBusy) ? "disabled" : ""}
-            onclick="claim4hBonus()"
-          >
-            ${rem4h > 0 ? `${t.claim4hWait}: ${formatDuration(rem4h)}` : t.claim4hReady}
+          <button class="secondary" type="button" style="width:100%" ${isBusy ? "disabled" : ""} onclick="upgradeDepotCapacity()">
+            +500 Depo Kapasitesi (🥈 500)
           </button>
         </div>
       `;
     }
 
-    function renderShopView() {
+    function renderMarketView() {
       const silverPreview = selectedUsdAmount > 0 ? Math.floor(selectedUsdAmount * USD_TO_SILVER_RATE) : 0;
       const activeCoin = getSelectedCrypto();
-
       let flowHtml = "";
 
       if (shopStep === "amount") {
@@ -1830,121 +1885,71 @@
         `).join("");
 
         flowHtml = `
-          <div class="card">
-            <div class="section-title">
-              <span>${t.topupTitle}</span>
-              <span class="muted">$1 = 10,000 🥈</span>
-            </div>
-
-            <div class="stat-label">${t.selectAmountLabel}</div>
-            <input
-              id="topup-usd-input"
-              type="number"
-              step="any"
-              min="0.01"
-              value="${selectedUsdAmount || ""}"
-              placeholder="${t.customUsdPlaceholder}"
-              oninput="onTopupUsdInput()"
-            />
-
-            <div class="preset-grid">
-              ${presetsHtml}
-            </div>
-
-            <div class="summary-panel">
-              <div class="summary-label">${t.youWillGetLabel}</div>
-              <div id="topup-silver-preview" class="summary-big">🥈 ${formatNum(silverPreview)} ${lang === "tr" ? "Gümüş" : "Silver"}</div>
-            </div>
-
-            <button
-              type="button"
-              class="pay-btn"
-              style="width:100%"
-              ${isBusy ? "disabled" : ""}
-              onclick="goToCoinStep()"
-            >
-              ${t.payBtn} (${formatUsd(selectedUsdAmount)})
-            </button>
+          <div class="section-title">
+            <span>BAKİYE YÜKLEME</span>
+            <span class="muted">$1 = 10,000 🥈</span>
           </div>
+          <div class="stat-label">TUTAR SEÇ (USD):</div>
+          <input
+            id="topup-usd-input"
+            type="number"
+            step="any"
+            min="0.01"
+            value="${selectedUsdAmount || ""}"
+            placeholder="Özel USD tutarı (ör. 3)"
+            oninput="onTopupUsdInput()"
+          />
+          <div class="preset-grid">${presetsHtml}</div>
+          <div class="summary-panel">
+            <div class="stat-label">ALACAĞIN:</div>
+            <div id="topup-silver-preview" class="summary-big">🥈 ${formatNum(silverPreview)} Gümüş</div>
+          </div>
+          <button type="button" class="pay-btn" style="width:100%" ${isBusy ? "disabled" : ""} onclick="goToCoinStep()">
+            ÖDE (${formatUsd(selectedUsdAmount)})
+          </button>
         `;
       } else if (shopStep === "coin") {
         const coinsHtml = CRYPTO_OPTIONS.map((c) => `
-          <button
-            type="button"
-            class="coin-card ${c.id === selectedCryptoId ? "selected" : ""}"
-            onclick="selectCryptoAndGoSend('${c.id}')"
-          >
+          <button type="button" class="coin-card" onclick="selectCryptoAndGoSend('${c.id}')">
             <div class="coin-badge">${c.badge}</div>
             <div>
-              <div class="coin-title">${c.coinName}</div>
-              <div class="coin-sub">${c.networkShort}</div>
+              <div style="font-size:12px;font-weight:800;">${c.coinName}</div>
+              <div class="muted" style="font-size:10px;">${c.networkShort}</div>
             </div>
           </button>
         `).join("");
 
         flowHtml = `
-          <div class="card">
-            <div class="section-title">
-              <span>${t.selectCoinTitle}</span>
-              <button type="button" class="secondary small-btn" onclick="setShopStep('amount')">← ${formatUsd(selectedUsdAmount)}</button>
-            </div>
-            <div class="coin-grid">
-              ${coinsHtml}
-            </div>
+          <div class="section-title">
+            <span>KRİPTO PARA SEÇ</span>
+            <button type="button" class="secondary small-btn" onclick="setShopStep('amount')">← ${formatUsd(selectedUsdAmount)}</button>
           </div>
+          <div class="coin-grid">${coinsHtml}</div>
         `;
       } else {
         flowHtml = `
-          <div class="card">
-            <div class="section-title">
-              <span>${t.sendCryptoTitle}</span>
-              <span class="muted">${activeCoin.coinName} • ${activeCoin.networkShort}</span>
+          <div class="section-title">
+            <span>KRİPTO PARAYI GÖNDER</span>
+            <span class="muted">${activeCoin.coinName} • ${activeCoin.networkShort}</span>
+          </div>
+          <div class="wallet-box">
+            <div class="stat-label">CÜZDAN ADRESİ • ${activeCoin.network}</div>
+            <div class="copy-field">
+              <span class="copy-code">${activeCoin.address}</span>
+              <button type="button" class="secondary small-btn" onclick="copyText('${activeCoin.address}', '${activeCoin.network}')">Kopyala</button>
             </div>
-
-            <div class="wallet-box">
-              <div class="stat-label">${t.walletAddressLabel} • ${activeCoin.network}</div>
-              <div class="copy-field">
-                <span class="copy-code">${activeCoin.address}</span>
-                <button
-                  type="button"
-                  class="secondary small-btn"
-                  onclick="copyText('${activeCoin.address}', '${activeCoin.network}')"
-                >
-                  ${t.copyBtn}
-                </button>
-              </div>
+          </div>
+          <div class="wallet-box">
+            <div class="stat-label">TUTAR (USD) • ${activeCoin.networkShort}</div>
+            <div class="copy-field">
+              <span class="copy-code"><b>${selectedUsdAmount} USD</b> (🥈 ${formatNum(silverPreview)})</span>
+              <button type="button" class="secondary small-btn" onclick="copyText('${selectedUsdAmount}', 'USD')">Kopyala</button>
             </div>
-
-            <div class="wallet-box">
-              <div class="stat-label">${t.amountUsdLabel} • ${activeCoin.networkShort}</div>
-              <div class="copy-field">
-                <span class="copy-code"><b>${selectedUsdAmount} USD</b> (🥈 ${formatNum(silverPreview)})</span>
-                <button
-                  type="button"
-                  class="secondary small-btn"
-                  onclick="copyText('${selectedUsdAmount}', 'USD')"
-                >
-                  ${t.copyBtn}
-                </button>
-              </div>
-            </div>
-
-            <div class="status-row">
-              <span class="status-pill">${t.paymentWaiting}</span>
-              <span class="muted" style="text-align:right">${t.addedAfterApproval}</span>
-            </div>
-
-            <p class="muted">${t.sendCryptoNote}</p>
-
-            <div class="input-group">
-              <input id="deposit-txid" type="text" placeholder="${t.txidPlaceholder}" />
-              <button type="button" ${isBusy ? "disabled" : ""} onclick="submitDepositRequest()">
-                ${t.submitDeposit}
-              </button>
-              <button type="button" class="secondary" onclick="setShopStep('coin')">
-                ${t.changeCoinBtn}
-              </button>
-            </div>
+          </div>
+          <div class="input-group">
+            <input id="deposit-txid" type="text" placeholder="İşlem Hash / TXID" />
+            <button type="button" ${isBusy ? "disabled" : ""} onclick="submitDepositRequest()">Yatırım Bildirimi Gönder</button>
+            <button type="button" class="secondary" onclick="setShopStep('coin')">Başka ağ / coin seç</button>
           </div>
         `;
       }
@@ -1956,64 +1961,27 @@
                 <b>$${r.usd_amount} → 🥈 ${formatNum(r.estimated_silver)}</b>
                 <div class="muted">${r.network}</div>
                 <div class="muted">TXID: ${r.txid}</div>
-                <div class="muted"><b>${r.status === "approved" ? t.approvedStatus : t.pendingStatus}</b></div>
+                <div class="muted"><b>${r.status === "approved" ? "Onaylandı" : "Onay Bekliyor"}</b></div>
               </div>
-              <button class="secondary small-btn" type="button" onclick="sendDepositReceiptToAdmin(${idx})">
-                ${t.sendToAdmin}
-              </button>
+              <button class="secondary small-btn" type="button" onclick="sendDepositReceiptToAdmin(${idx})">İlet</button>
             </div>
           `).join("")
-        : `<p class="muted">${t.noDeposits}</p>`;
+        : `<p class="muted">Henüz yatırım bildirimi göndermedin.</p>`;
 
       return `
-        ${flowHtml}
-        <div class="card">
-          <div class="section-title"><span>${t.myDeposits}</span></div>
+        <div class="blue-panel">
+          <div class="panel-header-title"><span>🏪</span><span>Market</span></div>
+          ${flowHtml}
+        </div>
+        <div class="blue-panel">
+          <div class="section-title"><span>Yatırım Bildirimlerim</span></div>
           ${requestsHtml}
         </div>
       `;
     }
 
-    function renderTasksView() {
-      const claimedList = Array.isArray(serverState.user.claimed_tasks) ? serverState.user.claimed_tasks : [];
-      const html = TASKS.map((task) => {
-        const done = isTaskCompleted(task);
-        const claimed = claimedList.includes(task.id);
-        const rewardText = [
-          task.rewardSilver ? `🥈 ${task.rewardSilver}` : "",
-          task.rewardGold ? `🪙 ${task.rewardGold}` : ""
-        ].filter(Boolean).join(" + ");
-
-        return `
-          <div class="list-item">
-            <div>
-              <b>${task.title[lang]}</b>
-              <div class="muted">${t.rewardLabel}: ${rewardText}</div>
-            </div>
-            <button
-              type="button"
-              ${(!done || claimed || isBusy) ? "disabled" : ""}
-              onclick="claimTask('${task.id}')"
-            >
-              ${claimed ? t.claimedBtn : done ? t.claimBtn : t.inProgressBtn}
-            </button>
-          </div>
-        `;
-      }).join("");
-
-      return `
-        <div class="card">
-          <div class="section-title"><span>${t.tasksTitle}</span></div>
-          ${html}
-        </div>
-      `;
-    }
-
-    function renderMenuView() {
-      const networkOptionsHtml = CRYPTO_OPTIONS.map((w) => `
-        <option value="${w.network}">${w.network}</option>
-      `).join("");
-
+    function renderWithdrawView() {
+      const networkOptionsHtml = CRYPTO_OPTIONS.map((w) => `<option value="${w.network}">${w.network}</option>`).join("");
       const wdListHtml = serverState.withdrawals.length
         ? serverState.withdrawals.map((w) => `
             <div class="list-item">
@@ -2025,41 +1993,33 @@
               </div>
             </div>
           `).join("")
-        : `<p class="muted">${t.noWithdrawals}</p>`;
+        : `<p class="muted">Henüz çekim talebi oluşturmadın.</p>`;
 
       return `
-        <div class="card">
-          <div class="section-title"><span>${t.inviteTitle}</span></div>
-          <p class="muted" style="margin-bottom:8px;">${t.inviteDesc}</p>
-          <p class="muted" style="margin-bottom:12px;">${t.invitedCountLabel}: <b>${formatNum(serverState.referralCount)}</b></p>
-          <div class="btn-row">
-            <button id="invite-friend-btn" type="button" style="width:100%" onclick="inviteFriend()">
-              ${t.inviteBtn}
-            </button>
-          </div>
+        <div class="blue-panel">
+          <div class="section-title"><span>Arkadaş Daveti</span></div>
+          <p class="muted" style="margin-bottom:8px;">Davet ettiğin her arkadaş kayıt olduğunda sana sabit <b>🥈 250 + 🪙 1</b> ödül verilir.</p>
+          <p class="muted" style="margin-bottom:10px;">Davet edilen arkadaş: <b>${formatNum(serverState.referralCount)}</b></p>
+          <button type="button" style="width:100%" onclick="inviteFriend()">Arkadaşını Davet Et</button>
         </div>
 
-        <div class="card">
-          <div class="section-title"><span>${t.withdrawTitle}</span></div>
+        <div class="blue-panel">
+          <div class="section-title"><span>Bakiye Çekimi (Altın → USD)</span></div>
           <div class="rate-banner">
-            <span>${t.withdrawRateLabel}</span>
+            <span>Çekim Kuru: <b>10.000 Altın = $1</b></span>
             <span id="withdraw-usd-preview" class="gold">$0</span>
           </div>
-          <p class="muted" style="margin-bottom:10px;">${t.withdrawDesc}</p>
+          <p class="muted" style="margin-bottom:8px;">Minimum çekim <b>2 Altın</b>. Talep açıldığında Altın bakiyen düşülür; reddedilirse otomatik iade edilir.</p>
           <div class="input-group">
-            <select id="withdraw-network">
-              ${networkOptionsHtml}
-            </select>
-            <input id="withdraw-gold" type="number" step="1" min="${MIN_WITHDRAW_GOLD}" placeholder="${t.withdrawGoldPlaceholder}" oninput="updateWithdrawPreview()" />
-            <input id="withdraw-wallet" type="text" placeholder="${t.withdrawWalletPlaceholder}" />
-            <button type="button" ${isBusy ? "disabled" : ""} onclick="submitWithdrawRequest()">
-              ${t.submitWithdrawBtn}
-            </button>
+            <select id="withdraw-network">${networkOptionsHtml}</select>
+            <input id="withdraw-gold" type="number" step="1" min="${MIN_WITHDRAW_GOLD}" placeholder="Çekilecek Altın (min. 2)" oninput="updateWithdrawPreview()" />
+            <input id="withdraw-wallet" type="text" placeholder="Cüzdan Adresin" />
+            <button type="button" ${isBusy ? "disabled" : ""} onclick="submitWithdrawRequest()">Çekim Talebi Oluştur</button>
           </div>
         </div>
 
-        <div class="card">
-          <div class="section-title"><span>${t.myWithdrawals}</span></div>
+        <div class="blue-panel">
+          <div class="section-title"><span>Çekim Taleplerim</span></div>
           ${wdListHtml}
         </div>
       `;
@@ -2068,15 +2028,15 @@
     function render() {
       renderHeader();
       const container = document.getElementById("view-container");
-      if (activeTab === "machines") container.innerHTML = renderMachinesView();
-      else if (activeTab === "add_machine") container.innerHTML = renderAddMachineView();
-      else if (activeTab === "depot") container.innerHTML = renderDepotView();
-      else if (activeTab === "shop") {
-        container.innerHTML = renderShopView();
+      if (activeTab === "home") container.innerHTML = renderHomeView();
+      else if (activeTab === "machines") container.innerHTML = renderMachinesView();
+      else if (activeTab === "upgrades") container.innerHTML = renderUpgradesView();
+      else if (activeTab === "tasks") container.innerHTML = renderTasksView();
+      else if (activeTab === "market") {
+        container.innerHTML = renderMarketView();
         updateTopupPreview();
-      } else if (activeTab === "tasks") container.innerHTML = renderTasksView();
-      else if (activeTab === "menu") {
-        container.innerHTML = renderMenuView();
+      } else if (activeTab === "withdraw") {
+        container.innerHTML = renderWithdrawView();
         updateWithdrawPreview();
       }
 
@@ -2100,7 +2060,7 @@
     callApi("sync");
 
     setInterval(() => {
-      if (activeTab === "machines" && (getHourlySoil() > 0 || get4hRemainingMs() > 0)) {
+      if (activeTab === "home" && (getHourlySoil() > 0 || get4hRemainingMs() > 0)) {
         render();
       }
     }, 1000);
