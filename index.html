@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DirtRush v2.2</title>
+  <title>DirtRush</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -432,19 +432,12 @@
     }
 
     .logo-center-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
       text-align: center;
       margin-top: 2px;
     }
 
     .main-logo {
-      display: block;
-      width: 100%;
-      text-align: center;
+      display: inline-block;
       font-size: 36px;
       font-weight: 900;
       font-style: italic;
@@ -461,17 +454,9 @@
       color: #fb923c;
     }
 
-    .logo-sub-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 5px;
-      flex-wrap: wrap;
-    }
-
     .logo-subtitle-pill {
       display: inline-block;
+      margin-top: 4px;
       background: linear-gradient(90deg, #1e3a8a, #2563eb, #1e3a8a);
       border: 1.5px solid #fde047;
       border-radius: 999px;
@@ -480,17 +465,6 @@
       font-weight: 800;
       color: #fef08a;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
-    }
-
-    .version-tag {
-      display: inline-block;
-      background: rgba(15, 23, 62, 0.85);
-      border: 1px solid #93c5fd;
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 10px;
-      font-weight: 800;
-      color: #e0f2fe;
     }
 
     .side-widgets-row {
@@ -643,18 +617,6 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-    }
-
-    .quick-dig-btn {
-      width: 100%;
-      background: linear-gradient(180deg, #f59e0b, #d97706);
-      border: 1.5px solid #fde68a;
-      color: #fff;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 900;
-      cursor: pointer;
     }
 
     .depot-action-grid {
@@ -1308,8 +1270,7 @@
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fWo_1xxqUEOehKS2HCb8Vg_vgE53_oW";
     const APP_URL = "https://t.me/dirtrush_bot/DirtRush";
     const ADMIN_CONTACT_URL = "https://t.me/kullanici_adin";
-    const ONBOARDING_DONE_KEY = "dirtrush_first_start_completed_v2_2";
-    const QUICK_SOIL_KEY = "dirtrush_quick_soil_v2_2";
+    const ONBOARDING_DONE_KEY = "dirtrush_first_start_completed_v1";
     const USD_TO_SILVER_RATE = 10000;
     const GOLD_TO_USD_RATE = 10000;
     const MIN_WITHDRAW_GOLD = 2;
@@ -1371,13 +1332,7 @@
     let isBusy = false;
     let lastSaleSummary = null;
 
-    let quickBonusSoil = 0;
-    try {
-      quickBonusSoil = Number(localStorage.getItem(QUICK_SOIL_KEY) || 0);
-    } catch {
-      quickBonusSoil = 0;
-    }
-
+    // İlk kez başlatan kullanıcı popup aşaması: 1 = hoşgeldin (ana sayfa), 2 = makine tanıtımı (makineler ekranı), 0 = bitti
     let welcomePopupStage = 1;
     try {
       if (localStorage.getItem(ONBOARDING_DONE_KEY) === "1") {
@@ -1473,7 +1428,7 @@
     }
 
     function getLiveFieldSoil() {
-      const base = Number(serverState.user.field_soil || 0) + Number(quickBonusSoil || 0);
+      const base = Number(serverState.user.field_soil || 0);
       const hourly = getHourlySoil();
       const lastTickMs = new Date(serverState.user.last_tick || Date.now()).getTime();
       const elapsedSec = Math.max(0, (Date.now() - lastTickMs) / 1000);
@@ -1510,16 +1465,7 @@
     function handleStartGameFromMachinesPopup() {
       markOnboardingCompleted();
       render();
-      showToast("Dirt Rush v2.2'ye hoş geldin! İlk iş makineni seçip kazıma başlayabilirsin.");
-    }
-
-    function quickDigSoil() {
-      quickBonusSoil += 5;
-      try {
-        localStorage.setItem(QUICK_SOIL_KEY, String(quickBonusSoil));
-      } catch {}
-      showToast("⛏️ Sahaya +5 toprak eklendi!");
-      render();
+      showToast("Dirt Rush'a hoş geldin! İlk iş makineni seçip kazıma başlayabilirsin.");
     }
 
     function getTaskProgress(task) {
@@ -1546,7 +1492,7 @@
       render();
     }
 
-    async function callApi(action, payload = {}, options = { showLoadingRender: true }) {
+    async function callApi(action, payload = {}) {
       const tg = window.Telegram && window.Telegram.WebApp;
       const initData = tg && tg.initData ? tg.initData : "";
       const startParam = tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param
@@ -1559,11 +1505,8 @@
       }
 
       isBusy = true;
-      if (options.showLoadingRender) render();
+      render();
       try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 12000);
-
         const res = await fetch(API_URL, {
           method: "POST",
           headers: {
@@ -1571,15 +1514,12 @@
             "apikey": SUPABASE_PUBLISHABLE_KEY,
             "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
           },
-          signal: controller.signal,
           body: JSON.stringify({
             action,
             initData,
             payload: { startParam, ...payload }
           })
         });
-        clearTimeout(timeoutId);
-
         const data = await res.json();
         if (!res.ok) {
           showToast(data.error || "Sunucu ile bağlantı kurulamadı.");
@@ -1600,12 +1540,8 @@
         if (Array.isArray(data.withdrawals)) serverState.withdrawals = data.withdrawals;
         if (typeof data.referralCount === "number") serverState.referralCount = data.referralCount;
         return data;
-      } catch (err) {
-        if (err && err.name === "AbortError") {
-          showToast("Sunucu yanıtı gecikti, tekrar dene.");
-        } else {
-          showToast("Sunucu ile bağlantı kurulamadı.");
-        }
+      } catch {
+        showToast("Sunucu ile bağlantı kurulamadı.");
         return null;
       } finally {
         isBusy = false;
@@ -1614,18 +1550,13 @@
     }
 
     async function dumpAndSellDepot() {
-      if (isBusy) return;
       const prevGold = Number(serverState.user.gold || 0);
       const prevSilver = Number(serverState.user.silver || 0);
       const prevDepot = Number(serverState.user.depot_soil || 0);
       const liveFieldFloor = Math.floor(getLiveFieldSoil());
 
-      showToast("Depo boşaltılıyor ve satış işleniyor...");
-
       if (liveFieldFloor >= 1) {
-        const trRes = await callApi("transfer_depot", {}, { showLoadingRender: false });
-        quickBonusSoil = 0;
-        try { localStorage.setItem(QUICK_SOIL_KEY, "0"); } catch {}
+        const trRes = await callApi("transfer_depot");
         if (!trRes) return;
       }
 
@@ -1640,12 +1571,12 @@
           earnedSilver: 0,
           movedSoil: addedSoil
         };
+        showToast(`Depoya ${formatNum(addedSoil)} toprak aktarıldı. Satış için en az 100 toprak gerekli.`);
         render();
-        showToast(`Depoya ${formatNum(addedSoil)} toprak aktarıldı (en az 100 toprak gerekli).`);
         return;
       }
 
-      const sellRes = await callApi("sell_soil", {}, { showLoadingRender: false });
+      const sellRes = await callApi("sell_soil");
       if (!sellRes) return;
 
       const earnedGold = Math.max(0, Number(serverState.user.gold || 0) - prevGold);
@@ -1658,8 +1589,8 @@
         movedSoil: liveFieldFloor
       };
 
+      showToast(`Satıldı! +🪙 ${formatNum(earnedGold)} Altın ve +🥈 ${formatNum(earnedSilver)} Gümüş kazandın.`);
       render();
-      showToast(`Satıldı! +🪙 ${formatNum(earnedGold)} Altın ve +🥈 ${formatNum(earnedSilver)} Gümüş!`);
     }
 
     async function claim4hBonus() {
@@ -1869,7 +1800,7 @@
         root.innerHTML = `
           <div class="welcome-modal-backdrop" role="dialog" aria-modal="true">
             <div class="welcome-modal-card">
-              <div class="welcome-modal-badge">BAŞLANGIÇ REHBERİ • ADIM 1/2</div>
+              <div class="welcome-modal-badge">BAŞLANGIÇ REHBERİ • 1/2</div>
               <div class="welcome-modal-icon">🏗️</div>
               <div class="welcome-modal-title">Dirt Rush</div>
               <p class="welcome-modal-text">
@@ -1888,7 +1819,7 @@
         root.innerHTML = `
           <div class="welcome-modal-backdrop" role="dialog" aria-modal="true">
             <div class="welcome-modal-card">
-              <div class="welcome-modal-badge">BAŞLANGIÇ REHBERİ • ADIM 2/2</div>
+              <div class="welcome-modal-badge">BAŞLANGIÇ REHBERİ • 2/2</div>
               <div class="welcome-modal-icon">🚜</div>
               <div class="welcome-modal-title">İş Makineleri & Kazım</div>
               <p class="welcome-modal-text">
@@ -1957,7 +1888,7 @@
       const hourly = getHourlySoil();
       const totalMachines = getTotalMachines();
       const rem4h = get4hRemainingMs();
-      const isDigging = hourly > 0 || quickBonusSoil > 0;
+      const isDigging = hourly > 0;
       const zoneLevel = Math.max(1, Math.floor(totalMachines / 2) + 1);
       const m = getLiveDepotMetrics();
       const canUpgrade = Number(serverState.user.silver || 0) >= 500 && !isBusy;
@@ -2024,11 +1955,8 @@
 
           <div class="scene-overlay-top">
             <div class="logo-center-wrap">
-              <div class="main-logo">DIRT<span class="rush">RUSH</span></div>
-              <div class="logo-sub-row">
-                <div class="logo-subtitle-pill">Kaz, İnşa Et, Zirveye Çık!</div>
-                <span class="version-tag">v2.2</span>
-              </div>
+              <div class="main-logo">DIRT<span class="rush">RUSH</span></div><br />
+              <div class="logo-subtitle-pill">Kaz, İnşa Et, Zirveye Çık!</div>
             </div>
 
             <div class="side-widgets-row">
@@ -2074,15 +2002,6 @@
             <span>📦 Depo & Satış Kontrolü</span>
             <span class="muted">Kapasite: <b>${formatNum(m.depotCap)}</b></span>
           </div>
-
-          <button
-            type="button"
-            class="quick-dig-btn"
-            ${isBusy ? "disabled" : ""}
-            onclick="quickDigSoil()"
-          >
-            ⛏️ Hızlı Kazım (+5 Toprak)
-          </button>
 
           <div class="depot-action-grid">
             <button
@@ -2434,7 +2353,7 @@
     }
 
     render();
-    callApi("sync", {}, { showLoadingRender: false });
+    callApi("sync");
 
     setInterval(() => {
       if (activeTab === "home") {
