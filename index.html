@@ -48,7 +48,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(15, 23, 62, 0.82);
+      background: rgba(15, 23, 62, 0.85);
       border: 1.5px solid rgba(147, 197, 253, 0.55);
       border-radius: 14px;
       padding: 6px 8px;
@@ -137,6 +137,7 @@
       font-weight: 900;
       color: #fff;
       white-space: nowrap;
+      cursor: pointer;
     }
 
     .res-coin {
@@ -179,19 +180,6 @@
       justify-content: center;
     }
 
-    .gear-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: rgba(30, 58, 138, 0.9);
-      border: 1px solid rgba(147, 197, 253, 0.5);
-      font-size: 13px;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
     /* Ana Sayfa Şantiye & Ekskavatör Sahnesi */
     .home-scene {
       position: relative;
@@ -200,8 +188,8 @@
       border: 2px solid rgba(147, 197, 253, 0.7);
       background: linear-gradient(180deg, #60a5fa 0%, #93c5fd 42%, #fde68a 74%, #c26d1f 74%, #7c3f12 100%);
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
-      margin-bottom: 8px;
-      min-height: 365px;
+      margin-bottom: 10px;
+      min-height: 360px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -365,14 +353,14 @@
       border: 1.5px solid #93c5fd;
       border-radius: 10px;
       padding: 5px 7px;
-      min-width: 72px;
+      min-width: 74px;
       text-align: center;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.32);
       cursor: pointer;
     }
 
     .widget-icon {
-      font-size: 18px;
+      font-size: 17px;
       line-height: 1.1;
     }
 
@@ -412,59 +400,82 @@
     .scene-overlay-bottom {
       position: relative;
       z-index: 2;
-      padding: 0 12px 10px;
+      padding: 0 10px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      gap: 7px;
     }
 
-    .bottom-corner-row {
+    /* Kepçe Altındaki Canlı Depo Doluluk Kartı */
+    .live-depot-box {
       width: 100%;
+      background: rgba(15, 23, 62, 0.9);
+      border: 1.5px solid #fbbf24;
+      border-radius: 12px;
+      padding: 8px 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .live-depot-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 8px;
-    }
-
-    .mini-stat-tag {
-      background: rgba(15, 23, 42, 0.82);
-      border: 1px solid rgba(253, 224, 71, 0.55);
-      border-radius: 9px;
-      padding: 4px 8px;
-      font-size: 10px;
+      align-items: center;
+      font-size: 11px;
       font-weight: 800;
-      color: #fef08a;
+      color: #fff;
+      margin-bottom: 5px;
+      gap: 6px;
     }
 
-    .chest-timer-box {
-      background: rgba(23, 37, 84, 0.9);
-      border: 1.5px solid #fde047;
-      border-radius: 10px;
-      padding: 4px 8px;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .chest-timer-txt {
-      font-size: 9px;
-      font-weight: 800;
+    .live-depot-pct {
+      background: rgba(245, 158, 11, 0.25);
+      border: 1px solid #fbbf24;
       color: #fde047;
-      display: block;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .live-depot-track {
+      width: 100%;
+      height: 12px;
+      background: #0f172a;
+      border: 1px solid rgba(147, 197, 253, 0.5);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .live-depot-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #fde047, #4ade80);
+      transition: width 0.35s linear;
+    }
+
+    .live-depot-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #dbeafe;
     }
 
     .oyna-btn {
-      margin-top: 6px;
-      width: 78%;
-      max-width: 260px;
-      padding: 11px 18px;
+      width: 82%;
+      max-width: 270px;
+      padding: 10px 18px;
       border-radius: 999px;
       background: linear-gradient(180deg, #fef08a 0%, #f59e0b 52%, #d97706 100%);
       border: 2.5px solid #fffbeb;
       color: #271204;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 900;
       font-style: italic;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       box-shadow: 0 5px 0 #92400e, 0 10px 20px rgba(0, 0, 0, 0.45);
       cursor: pointer;
     }
@@ -474,7 +485,7 @@
       box-shadow: 0 3px 0 #92400e;
     }
 
-    /* Mavi Oyun Paneli (Görevler / Makineler / Geliştirmeler / Market) */
+    /* Mavi Oyun Paneli */
     .blue-panel {
       background: linear-gradient(180deg, var(--panel-blue-2) 0%, var(--panel-blue) 100%);
       border: 2px solid var(--panel-border);
@@ -486,7 +497,7 @@
 
     .panel-header-title {
       text-align: center;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 900;
       color: #fff;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
@@ -530,7 +541,7 @@
     .badge-count {
       position: absolute;
       top: -6px;
-      right: 4px;
+      right: 3px;
       background: #ef4444;
       color: #fff;
       border: 1.5px solid #fff;
@@ -597,6 +608,8 @@
       font-size: 11px;
       font-weight: 900;
     }
+
+    .gold { color: var(--gold-text); }
 
     .git-btn {
       background: linear-gradient(180deg, #38bdf8, #0284c7);
@@ -678,7 +691,6 @@
       border-color: #bbf7d0;
     }
 
-    /* Ortak Form & Kart Stilleri */
     .section-title {
       font-size: 14px;
       font-weight: 800;
@@ -1027,7 +1039,7 @@
       opacity: 1;
     }
 
-    /* Alt 5 Sekmeli Menü (Görseldeki Ana Sayfa / Makineler / Geliştirmeler / Görevler / Market) */
+    /* Alt 6 Sekmeli Menü (Ana Sayfa / Makineler / Geliştirmeler / Görevler / Market / Çekim) */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -1037,7 +1049,7 @@
       border-top: 2px solid #60a5fa;
       display: flex;
       justify-content: space-around;
-      padding: 5px 4px calc(6px + env(safe-area-inset-bottom));
+      padding: 5px 2px calc(6px + env(safe-area-inset-bottom));
       z-index: 100;
     }
 
@@ -1046,13 +1058,13 @@
       background: transparent;
       color: #cbd5e1;
       flex: 1;
-      padding: 4px 2px;
-      border-radius: 10px;
+      padding: 4px 1px;
+      border-radius: 9px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       line-height: 1.1;
     }
@@ -1064,7 +1076,7 @@
     }
 
     .nav-icon {
-      font-size: 18px;
+      font-size: 17px;
       line-height: 1;
     }
   </style>
@@ -1084,17 +1096,16 @@
       </div>
 
       <div class="hud-right">
-        <div class="res-pill" title="Silver">
+        <div class="res-pill" title="Gümüş (Yükle)" onclick="switchTab('market')">
           <span class="res-coin">S</span>
           <span id="silver-balance">0</span>
-          <button type="button" class="plus-mini" onclick="switchTab('market')">+</button>
+          <span class="plus-mini">+</span>
         </div>
-        <div class="res-pill" title="Gold">
+        <div class="res-pill" title="Altın (Para Çek)" onclick="switchTab('withdraw')">
           <span class="res-gem">G</span>
           <span id="gold-balance">0</span>
-          <button type="button" class="plus-mini" onclick="switchTab('market')">+</button>
+          <span class="plus-mini">💸</span>
         </div>
-        <button type="button" class="gear-btn" title="Çekim & Davet" onclick="switchTab('withdraw')">⚙️</button>
       </div>
     </div>
 
@@ -1115,7 +1126,7 @@
     </button>
     <button class="nav-btn" data-tab="upgrades" type="button">
       <span class="nav-icon">⬆️</span>
-      <span id="nav-upgrades">Geliştirmeler</span>
+      <span id="nav-upgrades">Geliştirme</span>
     </button>
     <button class="nav-btn" data-tab="tasks" type="button">
       <span class="nav-icon">🏆</span>
@@ -1125,6 +1136,10 @@
     <button class="nav-btn" data-tab="market" type="button">
       <span class="nav-icon">🏪</span>
       <span id="nav-market">Market</span>
+    </button>
+    <button class="nav-btn" data-tab="withdraw" type="button">
+      <span class="nav-icon">💸</span>
+      <span id="nav-withdraw">Çekim</span>
     </button>
   </nav>
 
@@ -1241,6 +1256,10 @@
       return Math.floor(Number(n || 0)).toLocaleString("tr-TR");
     }
 
+    function formatDecimal(n) {
+      return Number(n || 0).toLocaleString("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    }
+
     function formatUsd(n) {
       const val = Number(n || 0);
       if (!Number.isFinite(val) || val <= 0) return "$0";
@@ -1280,6 +1299,15 @@
       const lastTickMs = new Date(serverState.user.last_tick || Date.now()).getTime();
       const elapsedSec = Math.max(0, (Date.now() - lastTickMs) / 1000);
       return base + (hourly / 3600) * elapsedSec;
+    }
+
+    function getLiveDepotMetrics() {
+      const depotSoil = Number(serverState.user.depot_soil || 0);
+      const depotCap = Math.max(1, Number(serverState.user.depot_capacity || 1000));
+      const liveField = getLiveFieldSoil();
+      const combinedSoil = depotSoil + liveField;
+      const fillPct = Math.min(100, (combinedSoil / depotCap) * 100);
+      return { depotSoil, depotCap, liveField, combinedSoil, fillPct };
     }
 
     function getTotalMachines() {
@@ -1604,56 +1632,83 @@
       tBadge.style.display = "inline-block";
     }
 
+    function updateLiveDepotDom() {
+      const m = getLiveDepotMetrics();
+      const hourly = getHourlySoil();
+      const countEl = document.getElementById("live-depot-count");
+      const pctEl = document.getElementById("live-depot-pct");
+      const fillEl = document.getElementById("live-depot-fill");
+      const fieldEl = document.getElementById("live-field-added");
+      const timerEl = document.getElementById("gift-timer-sub");
+
+      if (countEl) {
+        countEl.textContent = `${formatDecimal(m.combinedSoil)} / ${formatNum(m.depotCap)}`;
+      }
+      if (pctEl) {
+        pctEl.textContent = `%${m.fillPct.toFixed(1)}`;
+      }
+      if (fillEl) {
+        fillEl.style.width = `${m.fillPct.toFixed(2)}%`;
+      }
+      if (fieldEl) {
+        fieldEl.textContent = `🪨 Saha: +${formatDecimal(m.liveField)} (⚡ ${formatNum(hourly)}/sa)`;
+      }
+      if (timerEl) {
+        const rem4h = get4hRemainingMs();
+        timerEl.textContent = rem4h > 0 ? formatDuration(rem4h) : "Hazır! +150";
+      }
+    }
+
     function renderHomeView() {
       const hourly = getHourlySoil();
-      const liveField = getLiveFieldSoil();
       const rem4h = get4hRemainingMs();
       const isDigging = hourly > 0;
       const zoneLevel = Math.max(1, Math.floor(getTotalMachines() / 2) + 1);
+      const m = getLiveDepotMetrics();
 
       return `
         <div class="home-scene ${isDigging ? "active" : ""}">
           <svg class="scene-bg-svg" viewBox="0 0 360 365" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <!-- Arka Plan Vinçler & Şehir Silüeti -->
-            <rect x="25" y="130" width="24" height="90" fill="#60a5fa" opacity="0.65" />
-            <rect x="54" y="105" width="28" height="115" fill="#3b82f6" opacity="0.6" />
-            <line x1="95" y1="68" x2="95" y2="215" stroke="#1e40af" stroke-width="3" opacity="0.55" />
-            <line x1="65" y1="80" x2="145" y2="80" stroke="#1e40af" stroke-width="2.5" opacity="0.55" />
+            <rect x="25" y="120" width="24" height="90" fill="#60a5fa" opacity="0.65" />
+            <rect x="54" y="95" width="28" height="115" fill="#3b82f6" opacity="0.6" />
+            <line x1="95" y1="60" x2="95" y2="205" stroke="#1e40af" stroke-width="3" opacity="0.55" />
+            <line x1="65" y1="72" x2="145" y2="72" stroke="#1e40af" stroke-width="2.5" opacity="0.55" />
 
-            <line x1="292" y1="76" x2="292" y2="215" stroke="#1e40af" stroke-width="3" opacity="0.55" />
-            <line x1="240" y1="88" x2="325" y2="88" stroke="#1e40af" stroke-width="2.5" opacity="0.55" />
+            <line x1="292" y1="68" x2="292" y2="205" stroke="#1e40af" stroke-width="3" opacity="0.55" />
+            <line x1="240" y1="80" x2="325" y2="80" stroke="#1e40af" stroke-width="2.5" opacity="0.55" />
 
             <!-- Toprak Zemin & Kazı Yığını -->
-            <path d="M 0 212 Q 110 198 220 212 T 360 208 L 360 365 L 0 365 Z" fill="#c26d1f" />
-            <path d="M 0 232 Q 140 218 270 232 T 360 228 L 360 365 L 0 365 Z" fill="#854412" />
-            <ellipse cx="145" cy="224" rx="54" ry="13" fill="#a15316" />
-            <ellipse cx="176" cy="227" rx="30" ry="8" fill="#d97706" />
+            <path d="M 0 198 Q 110 184 220 198 T 360 194 L 360 365 L 0 365 Z" fill="#c26d1f" />
+            <path d="M 0 218 Q 140 204 270 218 T 360 214 L 360 365 L 0 365 Z" fill="#854412" />
+            <ellipse cx="145" cy="210" rx="54" ry="13" fill="#a15316" />
+            <ellipse cx="176" cy="213" rx="30" ry="8" fill="#d97706" />
 
             <!-- Çıkan Toprak Parçacıkları -->
-            <circle class="soil-clod clod-1" cx="136" cy="212" r="5" fill="#fbbf24" />
-            <circle class="soil-clod clod-2" cx="156" cy="209" r="4.2" fill="#f59e0b" />
-            <circle class="soil-clod clod-3" cx="146" cy="205" r="3.6" fill="#fef08a" />
+            <circle class="soil-clod clod-1" cx="136" cy="198" r="5" fill="#fbbf24" />
+            <circle class="soil-clod clod-2" cx="156" cy="195" r="4.2" fill="#f59e0b" />
+            <circle class="soil-clod clod-3" cx="146" cy="191" r="3.6" fill="#fef08a" />
 
             <!-- Sarı Paletli Ekskavatör -->
             <g class="excavator-body">
-              <rect x="198" y="162" width="76" height="28" rx="7" fill="#f59e0b" stroke="#7c2d12" stroke-width="2" />
-              <rect x="218" y="148" width="38" height="15" rx="4" fill="#bae6fd" stroke="#1e293b" stroke-width="1.5" />
-              <rect x="192" y="190" width="88" height="17" rx="8.5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" />
-              <circle cx="204" cy="198.5" r="5" fill="#cbd5e1" />
-              <circle cx="236" cy="198.5" r="5" fill="#cbd5e1" />
-              <circle cx="268" cy="198.5" r="5" fill="#cbd5e1" />
+              <rect x="198" y="148" width="76" height="28" rx="7" fill="#f59e0b" stroke="#7c2d12" stroke-width="2" />
+              <rect x="218" y="134" width="38" height="15" rx="4" fill="#bae6fd" stroke="#1e293b" stroke-width="1.5" />
+              <rect x="192" y="176" width="88" height="17" rx="8.5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" />
+              <circle cx="204" cy="184.5" r="5" fill="#cbd5e1" />
+              <circle cx="236" cy="184.5" r="5" fill="#cbd5e1" />
+              <circle cx="268" cy="184.5" r="5" fill="#cbd5e1" />
             </g>
 
             <!-- Animasyonlu Bom, Kol ve Kepçe -->
-            <g class="excavator-arm">
-              <line x1="204" y1="168" x2="156" y2="136" stroke="#fde047" stroke-width="8" stroke-linecap="round" />
-              <line x1="156" y1="136" x2="146" y2="184" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="round" />
-              <line x1="194" y1="178" x2="154" y2="152" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+            <g class="excavator-arm" style="transform-origin: 204px 154px;">
+              <line x1="204" y1="154" x2="156" y2="122" stroke="#fde047" stroke-width="8" stroke-linecap="round" />
+              <line x1="156" y1="122" x2="146" y2="170" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="round" />
+              <line x1="194" y1="164" x2="154" y2="138" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
 
-              <g class="bucket-assembly">
-                <path d="M 146 184 L 118 187 L 114 204 L 143 206 L 152 192 Z" fill="#475569" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
-                <path d="M 118 187 L 109 194 L 114 204" fill="none" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round" />
-                <path class="bucket-soil" d="M 121 185 Q 134 174 146 183 L 142 189 L 121 189 Z" fill="#b45309" />
+              <g class="bucket-assembly" style="transform-origin: 146px 176px;">
+                <path d="M 146 170 L 118 173 L 114 190 L 143 192 L 152 178 Z" fill="#475569" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M 118 173 L 109 180 L 114 190" fill="none" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round" />
+                <path class="bucket-soil" d="M 121 171 Q 134 160 146 169 L 142 175 L 121 175 Z" fill="#b45309" />
               </g>
             </g>
           </svg>
@@ -1669,16 +1724,11 @@
                 <button type="button" class="widget-card" onclick="claim4hBonus()">
                   <div class="widget-icon">🎁</div>
                   <div class="widget-title">Günlük Hediye</div>
-                  <div class="widget-sub">${rem4h > 0 ? formatDuration(rem4h) : "Hazır! +150"}</div>
-                </button>
-                <button type="button" class="widget-card" onclick="switchTab('upgrades')">
-                  <div class="widget-icon">👑</div>
-                  <div class="widget-title">Etkinlik</div>
-                  <div class="widget-sub">⚡ ${formatNum(hourly)}/sa</div>
+                  <div id="gift-timer-sub" class="widget-sub">${rem4h > 0 ? formatDuration(rem4h) : "Hazır! +150"}</div>
                 </button>
                 <button type="button" class="widget-card" onclick="switchTab('tasks')">
                   <div class="widget-icon">📅</div>
-                  <div class="widget-title">Günlük Görevler</div>
+                  <div class="widget-title">Görevler</div>
                   <div class="widget-sub">${TASKS.length} Görev</div>
                 </button>
               </div>
@@ -1690,12 +1740,20 @@
           </div>
 
           <div class="scene-overlay-bottom">
-            <div class="bottom-corner-row">
-              <div class="mini-stat-tag">🪨 Saha: ${formatNum(liveField)}</div>
-              <button type="button" class="chest-timer-box" onclick="switchTab('tasks')">
-                <span class="widget-icon">🧰</span>
-                <span class="chest-timer-txt">${isDigging ? "Kazım Aktif" : "Makine Ekle"}</span>
-              </button>
+            <!-- Kepçe Altında Canlı Depo Doluluk Göstergesi -->
+            <div class="live-depot-box">
+              <div class="live-depot-top">
+                <span>📦 Depo Doluluğu</span>
+                <span id="live-depot-count">${formatDecimal(m.combinedSoil)} / ${formatNum(m.depotCap)}</span>
+                <span id="live-depot-pct" class="live-depot-pct">%${m.fillPct.toFixed(1)}</span>
+              </div>
+              <div class="live-depot-track">
+                <div id="live-depot-fill" class="live-depot-fill" style="width:${m.fillPct.toFixed(2)}%"></div>
+              </div>
+              <div class="live-depot-sub">
+                <span id="live-field-added">🪨 Saha: +${formatDecimal(m.liveField)} (⚡ ${formatNum(hourly)}/sa)</span>
+                <span style="color:#fde047;cursor:pointer;" onclick="switchTab('upgrades')">Depoya Aktar ›</span>
+              </div>
             </div>
 
             <button type="button" class="oyna-btn" ${isBusy ? "disabled" : ""} onclick="onPlayAction()">
@@ -1997,24 +2055,17 @@
 
       return `
         <div class="blue-panel">
-          <div class="section-title"><span>Arkadaş Daveti</span></div>
-          <p class="muted" style="margin-bottom:8px;">Davet ettiğin her arkadaş kayıt olduğunda sana sabit <b>🥈 250 + 🪙 1</b> ödül verilir.</p>
-          <p class="muted" style="margin-bottom:10px;">Davet edilen arkadaş: <b>${formatNum(serverState.referralCount)}</b></p>
-          <button type="button" style="width:100%" onclick="inviteFriend()">Arkadaşını Davet Et</button>
-        </div>
-
-        <div class="blue-panel">
-          <div class="section-title"><span>Bakiye Çekimi (Altın → USD)</span></div>
+          <div class="panel-header-title"><span>💸</span><span>Para Çekme</span></div>
           <div class="rate-banner">
             <span>Çekim Kuru: <b>10.000 Altın = $1</b></span>
             <span id="withdraw-usd-preview" class="gold">$0</span>
           </div>
-          <p class="muted" style="margin-bottom:8px;">Minimum çekim <b>2 Altın</b>. Talep açıldığında Altın bakiyen düşülür; reddedilirse otomatik iade edilir.</p>
+          <p class="muted" style="margin-bottom:8px;">Mevcut Altın Bakiyen: <b>🪙 ${formatNum(serverState.user.gold)}</b> • Minimum çekim <b>2 Altın</b>. Talep açıldığında Altın bakiyen düşülür; reddedilirse otomatik iade edilir.</p>
           <div class="input-group">
             <select id="withdraw-network">${networkOptionsHtml}</select>
             <input id="withdraw-gold" type="number" step="1" min="${MIN_WITHDRAW_GOLD}" placeholder="Çekilecek Altın (min. 2)" oninput="updateWithdrawPreview()" />
-            <input id="withdraw-wallet" type="text" placeholder="Cüzdan Adresin" />
-            <button type="button" ${isBusy ? "disabled" : ""} onclick="submitWithdrawRequest()">Çekim Talebi Oluştur</button>
+            <input id="withdraw-wallet" type="text" placeholder="Kripto Cüzdan Adresin (TRC20 / BEP20 / TON)" />
+            <button type="button" class="pay-btn" ${isBusy ? "disabled" : ""} onclick="submitWithdrawRequest()">Para Çekme Talebi Oluştur</button>
           </div>
         </div>
 
@@ -2022,14 +2073,23 @@
           <div class="section-title"><span>Çekim Taleplerim</span></div>
           ${wdListHtml}
         </div>
+
+        <div class="blue-panel">
+          <div class="section-title"><span>Arkadaş Daveti</span></div>
+          <p class="muted" style="margin-bottom:8px;">Davet ettiğin her arkadaş kayıt olduğunda sana sabit <b>🥈 250 + 🪙 1</b> ödül verilir.</p>
+          <p class="muted" style="margin-bottom:10px;">Davet edilen arkadaş: <b>${formatNum(serverState.referralCount)}</b></p>
+          <button type="button" style="width:100%" onclick="inviteFriend()">Arkadaşını Davet Et</button>
+        </div>
       `;
     }
 
     function render() {
       renderHeader();
       const container = document.getElementById("view-container");
-      if (activeTab === "home") container.innerHTML = renderHomeView();
-      else if (activeTab === "machines") container.innerHTML = renderMachinesView();
+      if (activeTab === "home") {
+        container.innerHTML = renderHomeView();
+        updateLiveDepotDom();
+      } else if (activeTab === "machines") container.innerHTML = renderMachinesView();
       else if (activeTab === "upgrades") container.innerHTML = renderUpgradesView();
       else if (activeTab === "tasks") container.innerHTML = renderTasksView();
       else if (activeTab === "market") {
@@ -2060,10 +2120,10 @@
     callApi("sync");
 
     setInterval(() => {
-      if (activeTab === "home" && (getHourlySoil() > 0 || get4hRemainingMs() > 0)) {
-        render();
+      if (activeTab === "home") {
+        updateLiveDepotDom();
       }
-    }, 1000);
+    }, 500);
   </script>
 </body>
 </html>
