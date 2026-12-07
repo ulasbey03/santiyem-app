@@ -180,6 +180,82 @@
       justify-content: center;
     }
 
+    /* İlk Kullanıcı Popup Katmanı */
+    .welcome-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 12, 34, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 250;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .welcome-modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(180deg, #24398e 0%, #142157 100%);
+      border: 2px solid #fbbf24;
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+
+    .welcome-modal-badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid #fbbf24;
+      color: #fde047;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    .welcome-modal-icon {
+      font-size: 40px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .welcome-modal-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: #fde047;
+      margin-bottom: 8px;
+    }
+
+    .welcome-modal-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f1f5f9;
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .welcome-modal-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 55%, #d97706 100%);
+      border: 2px solid #fffbeb;
+      color: #271204;
+      font-size: 14px;
+      font-weight: 900;
+      box-shadow: 0 4px 0 #92400e;
+      cursor: pointer;
+    }
+
+    .welcome-modal-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #92400e;
+    }
+
     /* Ana Sayfa Şantiye & Gerçekçi Kepçe Sahnesi */
     .home-scene {
       position: relative;
@@ -189,7 +265,7 @@
       background: linear-gradient(180deg, #60a5fa 0%, #93c5fd 42%, #fde68a 74%, #c26d1f 74%, #7c3f12 100%);
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
       margin-bottom: 10px;
-      min-height: 365px;
+      min-height: 350px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -436,13 +512,6 @@
       margin-top: 1px;
     }
 
-    .right-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-    }
-
     .zone-signboard {
       background: linear-gradient(180deg, #b45309, #78350f);
       border: 2px solid #fde68a;
@@ -461,17 +530,6 @@
       line-height: 1.2;
     }
 
-    .guide-reopen-pill {
-      background: rgba(15, 23, 62, 0.88);
-      border: 1px solid #93c5fd;
-      color: #e0f2fe;
-      border-radius: 999px;
-      padding: 3px 8px;
-      font-size: 9.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
     .scene-overlay-bottom {
       position: relative;
       z-index: 2;
@@ -479,7 +537,6 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 7px;
     }
 
     /* Kepçe Altındaki Canlı Depo Doluluk Kartı */
@@ -537,104 +594,6 @@
       font-size: 10px;
       font-weight: 700;
       color: #dbeafe;
-    }
-
-    .oyna-btn {
-      width: 82%;
-      max-width: 270px;
-      padding: 9px 18px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 52%, #d97706 100%);
-      border: 2.5px solid #fffbeb;
-      color: #271204;
-      font-size: 19px;
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: 0.4px;
-      box-shadow: 0 5px 0 #92400e, 0 10px 20px rgba(0, 0, 0, 0.45);
-      cursor: pointer;
-    }
-
-    .oyna-btn:active:not(:disabled) {
-      transform: translateY(2px);
-      box-shadow: 0 3px 0 #92400e;
-    }
-
-    /* Yeni Üye Tanıtım Rehberi Kartı */
-    .onboarding-card {
-      background: linear-gradient(135deg, rgba(15, 23, 62, 0.94), rgba(30, 58, 138, 0.94));
-      border: 2px solid #fbbf24;
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 10px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    .onboarding-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .onboarding-step-pill {
-      background: rgba(251, 191, 36, 0.2);
-      border: 1px solid #fbbf24;
-      color: #fde047;
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 10px;
-      font-weight: 900;
-    }
-
-    .onboarding-skip {
-      background: transparent;
-      border: none;
-      color: #93c5fd;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 4px;
-      cursor: pointer;
-    }
-
-    .onboarding-title {
-      font-size: 14px;
-      font-weight: 900;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .onboarding-desc {
-      font-size: 12px;
-      color: #dbeafe;
-      line-height: 1.45;
-      margin-bottom: 10px;
-    }
-
-    .onboarding-dots {
-      display: flex;
-      gap: 5px;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .onboarding-dot {
-      height: 6px;
-      flex: 1;
-      border-radius: 999px;
-      background: rgba(147, 197, 253, 0.3);
-    }
-
-    .onboarding-dot.active {
-      background: #fde047;
-    }
-
-    .onboarding-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
     }
 
     /* Mavi Oyun Paneli */
@@ -1278,6 +1237,7 @@
     <div id="view-container"></div>
   </div>
 
+  <div id="welcome-popup-root"></div>
   <div id="toast" class="toast"></div>
 
   <nav class="bottom-nav">
@@ -1310,38 +1270,11 @@
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fWo_1xxqUEOehKS2HCb8Vg_vgE53_oW";
     const APP_URL = "https://t.me/dirtrush_bot/DirtRush";
     const ADMIN_CONTACT_URL = "https://t.me/kullanici_adin";
-    const GUIDE_STORAGE_KEY = "dirtrush_guide_dismissed_v1";
+    const ONBOARDING_DONE_KEY = "dirtrush_first_start_completed_v1";
     const USD_TO_SILVER_RATE = 10000;
     const GOLD_TO_USD_RATE = 10000;
     const MIN_WITHDRAW_GOLD = 2;
     const CLAIM_COOLDOWN_MS = 4 * 60 * 60 * 1000;
-
-    const GUIDE_STEPS = [
-      {
-        title: "1. Kepçe / İş Makinesi Al ve Üretime Başla",
-        desc: "Makineler sekmesinden ilk iş makineni (örneğin Mini Ekskavatör) alarak sahada otomatik toprak kazımına başla.",
-        actionLabel: "Makinelere Git",
-        actionTab: "machines"
-      },
-      {
-        title: "2. Kazım Hızını ve Depo Doluluğunu Takip Et",
-        desc: "Makinelerin çalıştıkça sahada toprak birikir ve kepçenin altındaki depo çubuğu anlık doluluk oranını gösterir.",
-        actionLabel: null,
-        actionTab: null
-      },
-      {
-        title: "3. Depoyu Boşalt, Sat ve Kapasiteyi Artır",
-        desc: "Depoyu Boşalt & Sat butonuyla biriken toprakları satıp Altın ve Gümüş kazan; Depoyu Yükselt ile kapasiteyi +500 artır.",
-        actionLabel: null,
-        actionTab: null
-      },
-      {
-        title: "4. Görevler, Market ve Para Çekim",
-        desc: "Görevlerden ve arkadaş davetlerinden ekstra ödül topla, Market'ten bakiye yükle ve biriken Altınlarını Çekim sekmesinden çek.",
-        actionLabel: "Çekim Ekranına Bak",
-        actionTab: "withdraw"
-      }
-    ];
 
     const CRYPTO_OPTIONS = [
       {
@@ -1399,12 +1332,14 @@
     let isBusy = false;
     let lastSaleSummary = null;
 
-    let guideStepIndex = 0;
-    let guideDismissed = false;
+    // İlk kez başlatan kullanıcı popup aşaması: 1 = hoşgeldin (ana sayfa), 2 = makine tanıtımı (makineler ekranı), 0 = bitti
+    let welcomePopupStage = 1;
     try {
-      guideDismissed = localStorage.getItem(GUIDE_STORAGE_KEY) === "1";
+      if (localStorage.getItem(ONBOARDING_DONE_KEY) === "1") {
+        welcomePopupStage = 0;
+      }
     } catch {
-      guideDismissed = false;
+      welcomePopupStage = 1;
     }
 
     let quantities = {
@@ -1514,47 +1449,23 @@
       return Object.values(counts).reduce((acc, v) => acc + Number(v || 0), 0);
     }
 
-    function isNewMember() {
-      return getTotalMachines() === 0;
-    }
-
-    function shouldShowGuide() {
-      if (!guideDismissed) return true;
-      return false;
-    }
-
-    function dismissGuide() {
-      guideDismissed = true;
+    function markOnboardingCompleted() {
+      welcomePopupStage = 0;
       try {
-        localStorage.setItem(GUIDE_STORAGE_KEY, "1");
+        localStorage.setItem(ONBOARDING_DONE_KEY, "1");
       } catch {}
+    }
+
+    function handleWelcomeContinue() {
+      activeTab = "machines";
+      welcomePopupStage = 2;
       render();
     }
 
-    function openGuide() {
-      guideDismissed = false;
-      guideStepIndex = 0;
-      try {
-        localStorage.removeItem(GUIDE_STORAGE_KEY);
-      } catch {}
+    function handleStartGameFromMachinesPopup() {
+      markOnboardingCompleted();
       render();
-    }
-
-    function nextGuideStep() {
-      if (guideStepIndex < GUIDE_STEPS.length - 1) {
-        guideStepIndex += 1;
-        render();
-      } else {
-        dismissGuide();
-        showToast("Tanıtım tamamlandı! İyi kazançlar.");
-      }
-    }
-
-    function prevGuideStep() {
-      if (guideStepIndex > 0) {
-        guideStepIndex -= 1;
-        render();
-      }
+      showToast("Dirt Rush'a hoş geldin! İlk iş makineni seçip kazıma başlayabilirsin.");
     }
 
     function getTaskProgress(task) {
@@ -1614,7 +1525,17 @@
           showToast(data.error || "Sunucu ile bağlantı kurulamadı.");
           return null;
         }
-        if (data.user) serverState.user = data.user;
+        if (data.user) {
+          serverState.user = data.user;
+          const hasExistingProgress =
+            getTotalMachines() > 0 ||
+            Number(data.user.total_transferred_soil || 0) > 0 ||
+            Number(data.user.total_sold_soil || 0) > 0 ||
+            (Array.isArray(data.user.claimed_tasks) && data.user.claimed_tasks.length > 0);
+          if (hasExistingProgress) {
+            markOnboardingCompleted();
+          }
+        }
         if (Array.isArray(data.deposits)) serverState.deposits = data.deposits;
         if (Array.isArray(data.withdrawals)) serverState.withdrawals = data.withdrawals;
         if (typeof data.referralCount === "number") serverState.referralCount = data.referralCount;
@@ -1626,11 +1547,6 @@
         isBusy = false;
         render();
       }
-    }
-
-    async function onPlayAction() {
-      switchTab("machines");
-      showToast("İlk kepçe / iş makineni seçip üretime başla!");
     }
 
     async function dumpAndSellDepot() {
@@ -1694,7 +1610,7 @@
       const res = await callApi("buy_machine", { machineId, qty });
       if (res) {
         quantities[machineId] = 1;
-        dismissGuide();
+        markOnboardingCompleted();
         showToast("İş makinesi filoya eklendi!");
       }
     }
@@ -1876,6 +1792,51 @@
       return "Onay Bekliyor";
     }
 
+    function renderWelcomePopup() {
+      const root = document.getElementById("welcome-popup-root");
+      if (!root) return;
+
+      if (welcomePopupStage === 1 && activeTab === "home") {
+        root.innerHTML = `
+          <div class="welcome-modal-backdrop" role="dialog" aria-modal="true">
+            <div class="welcome-modal-card">
+              <div class="welcome-modal-badge">BAŞLANGIÇ REHBERİ • 1/2</div>
+              <div class="welcome-modal-icon">🏗️</div>
+              <div class="welcome-modal-title">Dirt Rush</div>
+              <p class="welcome-modal-text">
+                Dirt Rush oyununa hoşgeldin bu oyunda gerçek para kazanmak için öncelikle bir iş makinesi almalıyız.
+              </p>
+              <button type="button" class="welcome-modal-btn" onclick="handleWelcomeContinue()">
+                Devam Et ›
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (welcomePopupStage === 2 && activeTab === "machines") {
+        root.innerHTML = `
+          <div class="welcome-modal-backdrop" role="dialog" aria-modal="true">
+            <div class="welcome-modal-card">
+              <div class="welcome-modal-badge">BAŞLANGIÇ REHBERİ • 2/2</div>
+              <div class="welcome-modal-icon">🚜</div>
+              <div class="welcome-modal-title">İş Makineleri & Kazım</div>
+              <p class="welcome-modal-text">
+                buradan iş makinesi alarak toprak kazma gücünü geliştirmelisin her kazılan toprak sana oyun içi para ve gerçek para kazandırır.
+              </p>
+              <button type="button" class="welcome-modal-btn" onclick="handleStartGameFromMachinesPopup()">
+                Oyuna Başla ✓
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      root.innerHTML = "";
+    }
+
     function renderHeader() {
       const totalMachines = getTotalMachines();
       const level = Math.max(1, 1 + totalMachines);
@@ -1923,51 +1884,9 @@
       }
     }
 
-    function renderGuideCard() {
-      if (!shouldShowGuide()) return "";
-      const step = GUIDE_STEPS[guideStepIndex] || GUIDE_STEPS[0];
-      const isLast = guideStepIndex === GUIDE_STEPS.length - 1;
-
-      const dotsHtml = GUIDE_STEPS.map((_, idx) => `
-        <div class="onboarding-dot ${idx <= guideStepIndex ? "active" : ""}"></div>
-      `).join("");
-
-      return `
-        <div class="onboarding-card">
-          <div class="onboarding-top">
-            <span class="onboarding-step-pill">OYUN REHBERİ • ${guideStepIndex + 1}/${GUIDE_STEPS.length}</span>
-            <button type="button" class="onboarding-skip" onclick="dismissGuide()">Kapat ✕</button>
-          </div>
-          <div class="onboarding-title">${step.title}</div>
-          <div class="onboarding-desc">${step.desc}</div>
-          <div class="onboarding-dots">${dotsHtml}</div>
-          <div class="onboarding-actions">
-            <div style="display:flex;gap:6px;">
-              <button
-                type="button"
-                class="secondary small-btn"
-                ${guideStepIndex === 0 ? "disabled" : ""}
-                onclick="prevGuideStep()"
-              >
-                ‹ Geri
-              </button>
-              ${step.actionTab
-                ? `<button type="button" class="secondary small-btn" onclick="switchTab('${step.actionTab}')">${step.actionLabel}</button>`
-                : ""
-              }
-            </div>
-            <button type="button" class="small-btn" onclick="nextGuideStep()">
-              ${isLast ? "Tamam ✓" : "İleri ›"}
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
     function renderHomeView() {
       const hourly = getHourlySoil();
       const totalMachines = getTotalMachines();
-      const showPlayCta = isNewMember();
       const rem4h = get4hRemainingMs();
       const isDigging = hourly > 0;
       const zoneLevel = Math.max(1, Math.floor(totalMachines / 2) + 1);
@@ -1986,8 +1905,6 @@
         : "";
 
       return `
-        ${renderGuideCard()}
-
         <div class="home-scene ${isDigging ? "active" : ""}">
           <svg class="scene-bg-svg" viewBox="0 0 360 365" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <rect x="20" y="118" width="24" height="90" fill="#60a5fa" opacity="0.65" />
@@ -2056,15 +1973,9 @@
                 </button>
               </div>
 
-              <div class="right-stack">
-                <button type="button" class="zone-signboard" onclick="switchTab('machines')">
-                  <div class="zone-sign-title">Seviye ${zoneLevel}<br />Yeni Bölge<br />Açıldı!</div>
-                </button>
-                ${guideDismissed
-                  ? `<button type="button" class="guide-reopen-pill" onclick="openGuide()">📖 Rehber</button>`
-                  : ""
-                }
-              </div>
+              <button type="button" class="zone-signboard" onclick="switchTab('machines')">
+                <div class="zone-sign-title">Seviye ${zoneLevel}<br />Yeni Bölge<br />Açıldı!</div>
+              </button>
             </div>
           </div>
 
@@ -2083,11 +1994,6 @@
                 <span>100 Toprak = 🪙 1 + 🥈 1</span>
               </div>
             </div>
-
-            ${showPlayCta
-              ? `<button type="button" class="oyna-btn" ${isBusy ? "disabled" : ""} onclick="onPlayAction()">Oyna »</button>`
-              : ""
-            }
           </div>
         </div>
 
@@ -2427,6 +2333,8 @@
         container.innerHTML = renderWithdrawView();
         updateWithdrawPreview();
       }
+
+      renderWelcomePopup();
 
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.tab === activeTab);
