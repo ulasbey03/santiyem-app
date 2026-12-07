@@ -172,7 +172,7 @@
       border-radius: 50%;
       background: linear-gradient(180deg, #4ade80, #16a34a);
       color: #fff;
-      font-size: 11px;
+      font-size: 10px;
       line-height: 1;
       padding: 0;
       display: inline-flex;
@@ -180,16 +180,16 @@
       justify-content: center;
     }
 
-    /* Ana Sayfa Şantiye & Ekskavatör Sahnesi */
+    /* Ana Sayfa Şantiye & Gerçekçi Kepçe Sahnesi */
     .home-scene {
       position: relative;
       border-radius: 16px;
       overflow: hidden;
-      border: 2px solid rgba(147, 197, 253, 0.7);
+      border: 2px solid rgba(147, 197, 253, 0.75);
       background: linear-gradient(180deg, #60a5fa 0%, #93c5fd 42%, #fde68a 74%, #c26d1f 74%, #7c3f12 100%);
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
       margin-bottom: 10px;
-      min-height: 360px;
+      min-height: 365px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -203,92 +203,149 @@
       z-index: 1;
     }
 
-    .excavator-arm {
-      transform-origin: 204px 168px;
+    .excavator-chassis {
+      transform-origin: 230px 186px;
+    }
+
+    .boom-assembly {
+      transform-origin: 204px 158px;
+    }
+
+    .stick-assembly {
+      transform-origin: 156px 124px;
     }
 
     .bucket-assembly {
-      transform-origin: 146px 190px;
+      transform-origin: 144px 176px;
     }
 
     .bucket-soil,
-    .soil-clod {
+    .soil-clod,
+    .dust-puff {
       opacity: 0;
     }
 
-    .home-scene.active .excavator-arm {
-      animation: armDig 2.0s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    .home-scene.active .excavator-chassis {
+      animation: chassisRecoil 2.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+    }
+
+    .home-scene.active .boom-assembly {
+      animation: boomCycle 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    .home-scene.active .stick-assembly {
+      animation: stickCycle 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
 
     .home-scene.active .bucket-assembly {
-      animation: bucketScoop 2.0s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      animation: bucketCycle 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
 
     .home-scene.active .bucket-soil {
-      animation: soilLoad 2.0s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      animation: bucketFill 2.6s ease-in-out infinite;
     }
 
-    .home-scene.active .clod-1 {
-      animation: clodPop1 2.0s ease-out infinite;
+    .home-scene.active .clod-a {
+      animation: clodFlyA 2.6s ease-out infinite;
     }
 
-    .home-scene.active .clod-2 {
-      animation: clodPop2 2.0s ease-out infinite;
+    .home-scene.active .clod-b {
+      animation: clodFlyB 2.6s ease-out infinite;
     }
 
-    .home-scene.active .clod-3 {
-      animation: clodPop3 2.0s ease-out infinite;
+    .home-scene.active .clod-c {
+      animation: clodFlyC 2.6s ease-out infinite;
     }
 
-    .home-scene:not(.active) .excavator-arm {
-      animation: armIdle 3.2s ease-in-out infinite;
+    .home-scene.active .dust-a {
+      animation: dustRiseA 2.6s ease-out infinite;
     }
 
-    @keyframes armIdle {
+    .home-scene.active .dust-b {
+      animation: dustRiseB 2.6s ease-out infinite;
+    }
+
+    .home-scene:not(.active) .boom-assembly {
+      animation: boomIdle 3.6s ease-in-out infinite;
+    }
+
+    @keyframes boomIdle {
       0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-3deg); }
+      50% { transform: rotate(-2.5deg); }
     }
 
-    @keyframes armDig {
+    @keyframes chassisRecoil {
+      0%, 24% { transform: translate(0px, 0px) rotate(0deg); }
+      38% { transform: translate(-2px, 1.5px) rotate(-1.6deg); }
+      52% { transform: translate(1px, -1px) rotate(0.8deg); }
+      75%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+    }
+
+    @keyframes boomCycle {
       0% { transform: rotate(0deg); }
-      35% { transform: rotate(15deg); }
-      60% { transform: rotate(-10deg); }
-      85% { transform: rotate(-4deg); }
+      22% { transform: rotate(9deg); }
+      40% { transform: rotate(13deg); }
+      62% { transform: rotate(-14deg); }
+      82% { transform: rotate(-6deg); }
       100% { transform: rotate(0deg); }
     }
 
-    @keyframes bucketScoop {
+    @keyframes stickCycle {
       0% { transform: rotate(0deg); }
-      35% { transform: rotate(18deg); }
-      60% { transform: rotate(-16deg); }
-      85% { transform: rotate(-8deg); }
+      22% { transform: rotate(12deg); }
+      42% { transform: rotate(-16deg); }
+      64% { transform: rotate(8deg); }
+      84% { transform: rotate(2deg); }
       100% { transform: rotate(0deg); }
     }
 
-    @keyframes soilLoad {
-      0%, 34% { opacity: 0; }
-      45%, 82% { opacity: 1; }
-      95%, 100% { opacity: 0; }
+    @keyframes bucketCycle {
+      0% { transform: rotate(0deg); }
+      22% { transform: rotate(14deg); }
+      42% { transform: rotate(-22deg); }
+      64% { transform: rotate(-12deg); }
+      84% { transform: rotate(-5deg); }
+      100% { transform: rotate(0deg); }
     }
 
-    @keyframes clodPop1 {
-      0%, 32% { opacity: 0; transform: translate(0px, 0px) scale(0.6); }
-      45% { opacity: 1; transform: translate(-11px, -18px) scale(1); }
-      65% { opacity: 0; transform: translate(-22px, -4px) scale(0.7); }
+    @keyframes bucketFill {
+      0%, 33% { opacity: 0; }
+      44%, 80% { opacity: 1; }
+      92%, 100% { opacity: 0; }
+    }
+
+    @keyframes clodFlyA {
+      0%, 34% { opacity: 0; transform: translate(0px, 0px) scale(0.5); }
+      46% { opacity: 1; transform: translate(-14px, -24px) scale(1.05); }
+      68% { opacity: 0; transform: translate(-28px, -4px) scale(0.65); }
       100% { opacity: 0; }
     }
 
-    @keyframes clodPop2 {
+    @keyframes clodFlyB {
+      0%, 36% { opacity: 0; transform: translate(0px, 0px) scale(0.5); }
+      50% { opacity: 1; transform: translate(8px, -27px) scale(1.1); }
+      72% { opacity: 0; transform: translate(22px, -6px) scale(0.6); }
+      100% { opacity: 0; }
+    }
+
+    @keyframes clodFlyC {
+      0%, 39% { opacity: 0; transform: translate(0px, 0px) scale(0.5); }
+      53% { opacity: 1; transform: translate(-4px, -31px) scale(0.95); }
+      75% { opacity: 0; transform: translate(-12px, -10px) scale(0.55); }
+      100% { opacity: 0; }
+    }
+
+    @keyframes dustRiseA {
       0%, 35% { opacity: 0; transform: translate(0px, 0px) scale(0.6); }
-      50% { opacity: 1; transform: translate(10px, -20px) scale(1.05); }
-      70% { opacity: 0; transform: translate(20px, -3px) scale(0.65); }
+      52% { opacity: 0.65; transform: translate(-16px, -18px) scale(1.35); }
+      75% { opacity: 0; transform: translate(-28px, -28px) scale(1.7); }
       100% { opacity: 0; }
     }
 
-    @keyframes clodPop3 {
-      0%, 38% { opacity: 0; transform: translate(0px, 0px) scale(0.5); }
-      53% { opacity: 1; transform: translate(-2px, -24px) scale(0.95); }
-      74% { opacity: 0; transform: translate(-9px, -6px) scale(0.6); }
+    @keyframes dustRiseB {
+      0%, 38% { opacity: 0; transform: translate(0px, 0px) scale(0.6); }
+      55% { opacity: 0.6; transform: translate(12px, -16px) scale(1.3); }
+      78% { opacity: 0; transform: translate(24px, -26px) scale(1.65); }
       100% { opacity: 0; }
     }
 
@@ -305,7 +362,7 @@
 
     .main-logo {
       display: inline-block;
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 900;
       font-style: italic;
       letter-spacing: 0.5px;
@@ -360,7 +417,7 @@
     }
 
     .widget-icon {
-      font-size: 17px;
+      font-size: 16px;
       line-height: 1.1;
     }
 
@@ -410,7 +467,7 @@
     /* Kepçe Altındaki Canlı Depo Doluluk Kartı */
     .live-depot-box {
       width: 100%;
-      background: rgba(15, 23, 62, 0.9);
+      background: rgba(15, 23, 62, 0.92);
       border: 1.5px solid #fbbf24;
       border-radius: 12px;
       padding: 8px 10px;
@@ -467,12 +524,12 @@
     .oyna-btn {
       width: 82%;
       max-width: 270px;
-      padding: 10px 18px;
+      padding: 9px 18px;
       border-radius: 999px;
       background: linear-gradient(180deg, #fef08a 0%, #f59e0b 52%, #d97706 100%);
       border: 2.5px solid #fffbeb;
       color: #271204;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 900;
       font-style: italic;
       letter-spacing: 0.4px;
@@ -497,7 +554,7 @@
 
     .panel-header-title {
       text-align: center;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 900;
       color: #fff;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
@@ -506,6 +563,71 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+    }
+
+    .depot-action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .dump-btn {
+      background: linear-gradient(180deg, #34d399, #059669);
+      border: 1.5px solid #a7f3d0;
+      color: #fff;
+      padding: 10px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .upgrade-cap-btn {
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      border: 1.5px solid #bae6fd;
+      color: #fff;
+      padding: 10px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .sale-result-banner {
+      margin-top: 10px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1.5px solid #34d399;
+      border-radius: 12px;
+      padding: 9px 12px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fef08a;
+    }
+
+    .home-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .home-mini-card {
+      background: rgba(15, 23, 62, 0.78);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: left;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .home-mini-card b {
+      display: block;
+      font-size: 12px;
+      color: var(--gold-text);
+      margin-top: 3px;
     }
 
     .subtabs-3 {
@@ -712,30 +834,25 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .stat-box {
       background: rgba(15, 23, 62, 0.78);
       border: 1px solid rgba(147, 197, 253, 0.35);
       border-radius: 11px;
-      padding: 9px 10px;
+      padding: 8px 10px;
     }
 
     .stat-label {
       font-size: 11px;
       color: var(--muted);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .stat-value {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 8px;
     }
 
     button {
@@ -762,11 +879,6 @@
       background: rgba(15, 23, 62, 0.85);
       color: #fff;
       border: 1px solid rgba(147, 197, 253, 0.45);
-    }
-
-    button.amber {
-      background: linear-gradient(180deg, #fbbf24, #d97706);
-      color: #271204;
     }
 
     button.pay-btn {
@@ -859,22 +971,6 @@
       font-weight: 800;
       min-width: 30px;
       text-align: center;
-    }
-
-    .progress-wrap {
-      width: 100%;
-      height: 10px;
-      background: rgba(15, 23, 42, 0.9);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 8px 0 10px;
-      border: 1px solid rgba(147, 197, 253, 0.35);
-    }
-
-    .progress-bar {
-      height: 100%;
-      background: linear-gradient(90deg, #fbbf24, #f59e0b);
-      width: 0%;
     }
 
     .list-item {
@@ -1039,7 +1135,7 @@
       opacity: 1;
     }
 
-    /* Alt 6 Sekmeli Menü (Ana Sayfa / Makineler / Geliştirmeler / Görevler / Market / Çekim) */
+    /* Alt 5 Sekmeli Menü */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -1058,13 +1154,13 @@
       background: transparent;
       color: #cbd5e1;
       flex: 1;
-      padding: 4px 1px;
+      padding: 4px 2px;
       border-radius: 9px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 800;
       line-height: 1.1;
     }
@@ -1076,7 +1172,7 @@
     }
 
     .nav-icon {
-      font-size: 17px;
+      font-size: 18px;
       line-height: 1;
     }
   </style>
@@ -1123,10 +1219,6 @@
       <span class="nav-icon">🚜</span>
       <span id="nav-machines">Makineler</span>
       <span id="nav-machines-badge" class="badge-count" style="display:none;">!</span>
-    </button>
-    <button class="nav-btn" data-tab="upgrades" type="button">
-      <span class="nav-icon">⬆️</span>
-      <span id="nav-upgrades">Geliştirme</span>
     </button>
     <button class="nav-btn" data-tab="tasks" type="button">
       <span class="nav-icon">🏆</span>
@@ -1207,6 +1299,7 @@
     let selectedUsdAmount = 3;
     let selectedCryptoId = CRYPTO_OPTIONS[0].id;
     let isBusy = false;
+    let lastSaleSummary = null;
 
     let quantities = {
       mini_excavator: 1,
@@ -1249,7 +1342,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => el.classList.remove("show"), 2300);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
     function formatNum(n) {
@@ -1392,12 +1485,52 @@
         showToast("Kazıma başlamak için önce bir iş makinesi ekle!");
         return;
       }
-      if (Math.floor(getLiveFieldSoil()) >= 1) {
-        await transferFieldToDepot();
-      } else {
-        await callApi("sync");
-        showToast("Saha senkronize edildi, kepçe toprak çıkarıyor!");
+      await callApi("sync");
+      showToast("Kepçe sahada toprak çıkarmaya devam ediyor!");
+    }
+
+    async function dumpAndSellDepot() {
+      const prevGold = Number(serverState.user.gold || 0);
+      const prevSilver = Number(serverState.user.silver || 0);
+      const prevDepot = Number(serverState.user.depot_soil || 0);
+      const liveFieldFloor = Math.floor(getLiveFieldSoil());
+
+      if (liveFieldFloor >= 1) {
+        const trRes = await callApi("transfer_depot");
+        if (!trRes) return;
       }
+
+      const afterTransferDepot = Number(serverState.user.depot_soil || 0);
+      const sellableBatch = Math.floor(afterTransferDepot / 100) * 100;
+
+      if (sellableBatch < 100) {
+        const addedSoil = Math.max(0, afterTransferDepot - prevDepot);
+        lastSaleSummary = {
+          soldSoil: 0,
+          earnedGold: 0,
+          earnedSilver: 0,
+          movedSoil: addedSoil
+        };
+        showToast(`Depoya ${formatNum(addedSoil)} toprak aktarıldı. Satış için en az 100 toprak gerekli.`);
+        render();
+        return;
+      }
+
+      const sellRes = await callApi("sell_soil");
+      if (!sellRes) return;
+
+      const earnedGold = Math.max(0, Number(serverState.user.gold || 0) - prevGold);
+      const earnedSilver = Math.max(0, Number(serverState.user.silver || 0) - prevSilver);
+
+      lastSaleSummary = {
+        soldSoil: sellableBatch,
+        earnedGold,
+        earnedSilver,
+        movedSoil: liveFieldFloor
+      };
+
+      showToast(`Satıldı! +🪙 ${formatNum(earnedGold)} Altın ve +🥈 ${formatNum(earnedSilver)} Gümüş kazandın.`);
+      render();
     }
 
     async function claim4hBonus() {
@@ -1421,24 +1554,10 @@
       }
     }
 
-    async function transferFieldToDepot() {
-      const res = await callApi("transfer_depot");
-      if (res) {
-        showToast("Sahadaki toprak depoya aktarıldı.");
-      }
-    }
-
-    async function sellSoilBatch() {
-      const res = await callApi("sell_soil");
-      if (res) {
-        showToast("Toprak satışı tamamlandı.");
-      }
-    }
-
     async function upgradeDepotCapacity() {
       const res = await callApi("upgrade_depot");
       if (res) {
-        showToast("Depo kapasitesi yükseltildi.");
+        showToast("Depo kapasitesi +500 artırıldı!");
       }
     }
 
@@ -1661,36 +1780,52 @@
 
     function renderHomeView() {
       const hourly = getHourlySoil();
+      const totalMachines = getTotalMachines();
       const rem4h = get4hRemainingMs();
       const isDigging = hourly > 0;
-      const zoneLevel = Math.max(1, Math.floor(getTotalMachines() / 2) + 1);
+      const zoneLevel = Math.max(1, Math.floor(totalMachines / 2) + 1);
       const m = getLiveDepotMetrics();
+      const canUpgrade = Number(serverState.user.silver || 0) >= 500 && !isBusy;
+
+      const saleBannerHtml = lastSaleSummary
+        ? `
+          <div class="sale-result-banner">
+            ${lastSaleSummary.soldSoil > 0
+              ? `✅ ${formatNum(lastSaleSummary.soldSoil)} Toprak Satıldı → Kazandığın: <b>🪙 +${formatNum(lastSaleSummary.earnedGold)} Altın</b> ve <b>🥈 +${formatNum(lastSaleSummary.earnedSilver)} Gümüş</b>`
+              : `📦 Depoya ${formatNum(lastSaleSummary.movedSoil)} Toprak aktarıldı (100 toprak birikince satışta Altın + Gümüş kazandırır).`
+            }
+          </div>
+        `
+        : "";
 
       return `
         <div class="home-scene ${isDigging ? "active" : ""}">
           <svg class="scene-bg-svg" viewBox="0 0 360 365" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <!-- Arka Plan Vinçler & Şehir Silüeti -->
-            <rect x="25" y="120" width="24" height="90" fill="#60a5fa" opacity="0.65" />
-            <rect x="54" y="95" width="28" height="115" fill="#3b82f6" opacity="0.6" />
-            <line x1="95" y1="60" x2="95" y2="205" stroke="#1e40af" stroke-width="3" opacity="0.55" />
-            <line x1="65" y1="72" x2="145" y2="72" stroke="#1e40af" stroke-width="2.5" opacity="0.55" />
-
-            <line x1="292" y1="68" x2="292" y2="205" stroke="#1e40af" stroke-width="3" opacity="0.55" />
-            <line x1="240" y1="80" x2="325" y2="80" stroke="#1e40af" stroke-width="2.5" opacity="0.55" />
+            <!-- Uzak Şehir & Vinçler -->
+            <rect x="20" y="118" width="24" height="90" fill="#60a5fa" opacity="0.65" />
+            <rect x="48" y="92" width="28" height="116" fill="#3b82f6" opacity="0.6" />
+            <line x1="92" y1="56" x2="92" y2="205" stroke="#1e40af" stroke-width="3" opacity="0.55" />
+            <line x1="62" y1="68" x2="142" y2="68" stroke="#1e40af" stroke-width="2.5" opacity="0.55" />
+            <line x1="292" y1="64" x2="292" y2="205" stroke="#1e40af" stroke-width="3" opacity="0.55" />
+            <line x1="240" y1="76" x2="325" y2="76" stroke="#1e40af" stroke-width="2.5" opacity="0.55" />
 
             <!-- Toprak Zemin & Kazı Yığını -->
             <path d="M 0 198 Q 110 184 220 198 T 360 194 L 360 365 L 0 365 Z" fill="#c26d1f" />
             <path d="M 0 218 Q 140 204 270 218 T 360 214 L 360 365 L 0 365 Z" fill="#854412" />
-            <ellipse cx="145" cy="210" rx="54" ry="13" fill="#a15316" />
-            <ellipse cx="176" cy="213" rx="30" ry="8" fill="#d97706" />
+            <ellipse cx="142" cy="210" rx="56" ry="13" fill="#a15316" />
+            <ellipse cx="174" cy="213" rx="30" ry="8" fill="#d97706" />
 
-            <!-- Çıkan Toprak Parçacıkları -->
-            <circle class="soil-clod clod-1" cx="136" cy="198" r="5" fill="#fbbf24" />
-            <circle class="soil-clod clod-2" cx="156" cy="195" r="4.2" fill="#f59e0b" />
-            <circle class="soil-clod clod-3" cx="146" cy="191" r="3.6" fill="#fef08a" />
+            <!-- Kalkan Toz Bulutları -->
+            <circle class="dust-puff dust-a" cx="132" cy="202" r="9" fill="#fef3c7" />
+            <circle class="dust-puff dust-b" cx="158" cy="204" r="8" fill="#fde68a" />
 
-            <!-- Sarı Paletli Ekskavatör -->
-            <g class="excavator-body">
+            <!-- Uçan Toprak & Taş Parçacıkları -->
+            <circle class="soil-clod clod-a" cx="134" cy="196" r="5" fill="#fbbf24" />
+            <circle class="soil-clod clod-b" cx="154" cy="194" r="4.2" fill="#f59e0b" />
+            <circle class="soil-clod clod-c" cx="144" cy="190" r="3.6" fill="#fef08a" />
+
+            <!-- Ekskavatör Gövde & Paletler -->
+            <g class="excavator-chassis">
               <rect x="198" y="148" width="76" height="28" rx="7" fill="#f59e0b" stroke="#7c2d12" stroke-width="2" />
               <rect x="218" y="134" width="38" height="15" rx="4" fill="#bae6fd" stroke="#1e293b" stroke-width="1.5" />
               <rect x="192" y="176" width="88" height="17" rx="8.5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" />
@@ -1699,16 +1834,21 @@
               <circle cx="268" cy="184.5" r="5" fill="#cbd5e1" />
             </g>
 
-            <!-- Animasyonlu Bom, Kol ve Kepçe -->
-            <g class="excavator-arm" style="transform-origin: 204px 154px;">
-              <line x1="204" y1="154" x2="156" y2="122" stroke="#fde047" stroke-width="8" stroke-linecap="round" />
-              <line x1="156" y1="122" x2="146" y2="170" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="round" />
-              <line x1="194" y1="164" x2="154" y2="138" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Çok Eklemli Gerçekçi Bom + Kol + Kepçe -->
+            <g class="boom-assembly">
+              <line x1="204" y1="158" x2="156" y2="124" stroke="#fde047" stroke-width="8.5" stroke-linecap="round" />
+              <line x1="196" y1="168" x2="154" y2="142" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="204" cy="158" r="4" fill="#475569" />
 
-              <g class="bucket-assembly" style="transform-origin: 146px 176px;">
-                <path d="M 146 170 L 118 173 L 114 190 L 143 192 L 152 178 Z" fill="#475569" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
-                <path d="M 118 173 L 109 180 L 114 190" fill="none" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round" />
-                <path class="bucket-soil" d="M 121 171 Q 134 160 146 169 L 142 175 L 121 175 Z" fill="#b45309" />
+              <g class="stick-assembly">
+                <line x1="156" y1="124" x2="144" y2="176" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="156" cy="124" r="3.8" fill="#475569" />
+
+                <g class="bucket-assembly">
+                  <path d="M 144 176 L 116 179 L 112 197 L 142 199 L 150 185 Z" fill="#475569" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+                  <path d="M 116 179 L 107 186 L 112 197" fill="none" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round" />
+                  <path class="bucket-soil" d="M 118 177 Q 132 165 144 175 L 140 181 L 118 181 Z" fill="#b45309" />
+                </g>
               </g>
             </g>
           </svg>
@@ -1740,7 +1880,6 @@
           </div>
 
           <div class="scene-overlay-bottom">
-            <!-- Kepçe Altında Canlı Depo Doluluk Göstergesi -->
             <div class="live-depot-box">
               <div class="live-depot-top">
                 <span>📦 Depo Doluluğu</span>
@@ -1752,12 +1891,51 @@
               </div>
               <div class="live-depot-sub">
                 <span id="live-field-added">🪨 Saha: +${formatDecimal(m.liveField)} (⚡ ${formatNum(hourly)}/sa)</span>
-                <span style="color:#fde047;cursor:pointer;" onclick="switchTab('upgrades')">Depoya Aktar ›</span>
+                <span>100 Toprak = 🪙 1 + 🥈 1</span>
               </div>
             </div>
 
             <button type="button" class="oyna-btn" ${isBusy ? "disabled" : ""} onclick="onPlayAction()">
               Oyna »
+            </button>
+          </div>
+        </div>
+
+        <div class="blue-panel">
+          <div class="section-title">
+            <span>📦 Depo & Satış Kontrolü</span>
+            <span class="muted">Kapasite: <b>${formatNum(m.depotCap)}</b></span>
+          </div>
+
+          <div class="depot-action-grid">
+            <button
+              type="button"
+              class="dump-btn"
+              ${isBusy ? "disabled" : ""}
+              onclick="dumpAndSellDepot()"
+            >
+              💰 Depoyu Boşalt & Sat
+            </button>
+            <button
+              type="button"
+              class="upgrade-cap-btn"
+              ${!canUpgrade ? "disabled" : ""}
+              onclick="upgradeDepotCapacity()"
+            >
+              ⬆️ Depoyu Yükselt (+500 • 🥈 500)
+            </button>
+          </div>
+
+          ${saleBannerHtml}
+
+          <div class="home-mini-grid">
+            <button type="button" class="home-mini-card" onclick="switchTab('machines')">
+              <span class="muted">Aktif Filo</span>
+              <b>🚜 ${formatNum(totalMachines)} Makine</b>
+            </button>
+            <button type="button" class="home-mini-card" onclick="switchTab('withdraw')">
+              <span class="muted">Altın Çekimi</span>
+              <b>💸 ${formatNum(serverState.user.gold)} Altın</b>
             </button>
           </div>
         </div>
@@ -1793,7 +1971,7 @@
               type="button"
               class="git-btn ${done && !claimed ? "claim-ready" : ""}"
               ${(claimed || isBusy) ? "disabled" : ""}
-              onclick="${done ? `claimTask('${task.id}')` : `switchTab('${task.id === "first_machine" ? "machines" : task.id === "invite_friend" ? "withdraw" : "upgrades"}')`}"
+              onclick="${done ? `claimTask('${task.id}')` : `switchTab('${task.id === "first_machine" ? "machines" : task.id === "invite_friend" ? "withdraw" : "home"}')`}"
             >
               ${claimed ? "Alındı" : done ? "Ödülü Al" : "Git »"}
             </button>
@@ -1883,45 +2061,6 @@
         <div class="blue-panel">
           <div class="panel-header-title"><span>🚜</span><span>Makineler</span></div>
           ${rowsHtml}
-        </div>
-      `;
-    }
-
-    function renderUpgradesView() {
-      const depotSoil = Number(serverState.user.depot_soil || 0);
-      const depotCap = Number(serverState.user.depot_capacity || 1000);
-      const pct = Math.min(100, (depotSoil / depotCap) * 100);
-      const sellable = Math.floor(depotSoil / 100) * 100;
-      const liveField = getLiveFieldSoil();
-
-      return `
-        <div class="blue-panel">
-          <div class="panel-header-title"><span>⬆️</span><span>Geliştirmeler & Depo</span></div>
-          <div class="field-stats">
-            <div class="stat-box">
-              <div class="stat-label">Sahadaki Toprak</div>
-              <div class="stat-value">🪨 ${formatNum(liveField)}</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Depo Doluluğu</div>
-              <div class="stat-value">${formatNum(depotSoil)} / ${formatNum(depotCap)}</div>
-            </div>
-          </div>
-          <div class="progress-wrap">
-            <div class="progress-bar" style="width:${pct}%"></div>
-          </div>
-          <p class="muted" style="margin-bottom:10px;">Satış oranı: <b>100 Toprak = 1 Altın + 1 Gümüş</b> (yalnızca 100'lük katlar satılır).</p>
-          <div class="btn-row" style="margin-bottom:8px;">
-            <button class="amber" type="button" style="flex:1" ${isBusy ? "disabled" : ""} onclick="transferFieldToDepot()">
-              Depoya Aktar
-            </button>
-            <button type="button" style="flex:1" ${(sellable < 100 || isBusy) ? "disabled" : ""} onclick="sellSoilBatch()">
-              Sat (${formatNum(sellable)})
-            </button>
-          </div>
-          <button class="secondary" type="button" style="width:100%" ${isBusy ? "disabled" : ""} onclick="upgradeDepotCapacity()">
-            +500 Depo Kapasitesi (🥈 500)
-          </button>
         </div>
       `;
     }
@@ -2090,7 +2229,6 @@
         container.innerHTML = renderHomeView();
         updateLiveDepotDom();
       } else if (activeTab === "machines") container.innerHTML = renderMachinesView();
-      else if (activeTab === "upgrades") container.innerHTML = renderUpgradesView();
       else if (activeTab === "tasks") container.innerHTML = renderTasksView();
       else if (activeTab === "market") {
         container.innerHTML = renderMarketView();
