@@ -16,6 +16,8 @@
       --muted: #dbeafe;
       --accent: #38bdf8;
       --accent-hover: #0284c7;
+      --success: #10b981;
+      --success-hover: #059669;
     }
 
     * {
@@ -27,8 +29,9 @@
 
     body {
       background:
-        radial-gradient(circle at 50% 18%, rgba(251, 191, 36, 0.24), transparent 48%),
-        linear-gradient(180deg, #1d4ed8 0%, #172554 42%, #0c1430 80%, #060a18 100%);
+        radial-gradient(circle at 50% 20%, rgba(251, 191, 36, 0.28), transparent 48%),
+        radial-gradient(circle at 80% 70%, rgba(56, 189, 248, 0.22), transparent 45%),
+        linear-gradient(180deg, #2563eb 0%, #1d4ed8 38%, #172554 78%, #090f26 100%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
@@ -46,13 +49,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(15, 23, 62, 0.9);
-      border: 1.5px solid rgba(147, 197, 253, 0.62);
+      background: rgba(15, 23, 62, 0.88);
+      border: 1.5px solid rgba(147, 197, 253, 0.6);
       border-radius: 14px;
       padding: 6px 8px;
       margin-bottom: 8px;
       gap: 6px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
     }
 
     .hud-left {
@@ -66,8 +69,8 @@
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #fde047, #d97706);
-      border: 2px solid #fffbeb;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      border: 2px solid #fef08a;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -100,7 +103,7 @@
       font-size: 11px;
       font-weight: 900;
       color: var(--gold-text);
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
     }
 
     .xp-track {
@@ -115,7 +118,7 @@
     .xp-fill {
       height: 100%;
       width: 68%;
-      background: linear-gradient(90deg, #fbbf24, #4ade80);
+      background: linear-gradient(90deg, #4ade80, #10b981);
       transition: width 0.3s ease;
     }
 
@@ -138,6 +141,11 @@
       color: #fff;
       white-space: nowrap;
       cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .res-pill:active {
+      transform: scale(0.96);
     }
 
     .res-coin {
@@ -256,26 +264,27 @@
       box-shadow: 0 2px 0 #92400e;
     }
 
-    /* Yeni Ekskavatör / Kepçe Döngü Animasyon Sahnesi */
+    /* Ana Sayfa Şantiye & Dinamik Kepçe Sahnesi */
     .home-scene {
       position: relative;
       border-radius: 18px;
       overflow: hidden;
       border: 2px solid rgba(147, 197, 253, 0.85);
-      background: linear-gradient(180deg, #1d4ed8 0%, #60a5fa 44%, #f59e0b 56%, #92400e 68%, #451a03 100%);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52), inset 0 0 24px rgba(255, 255, 255, 0.14);
+      background:
+        radial-gradient(circle at 22% 18%, rgba(254, 240, 138, 0.55), transparent 36%),
+        linear-gradient(180deg, #38bdf8 0%, #60a5fa 38%, #fde68a 72%, #c26d1f 72%, #6b340e 100%);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48), inset 0 0 24px rgba(255, 255, 255, 0.14);
       margin-bottom: 10px;
-      min-height: 375px;
+      min-height: 360px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
-      user-select: none;
     }
 
     .home-scene.active {
       border-color: #fde047;
-      box-shadow: 0 0 24px rgba(251, 191, 36, 0.28), 0 14px 34px rgba(0, 0, 0, 0.56);
+      box-shadow: 0 12px 32px rgba(245, 158, 11, 0.25), 0 10px 26px rgba(0, 0, 0, 0.5);
     }
 
     .scene-bg-svg {
@@ -286,147 +295,226 @@
       z-index: 1;
     }
 
-    /* Eklem Merkezleri:
-       - Ana Boom (Gövde -> Ön Kol eklemi): (158, 178)
-       - Stick (Ön Kol -> Kepçe eklemi): (228, 152)
-       - Bucket (Kepçe kovası): (256, 206)
-    */
+    /* Ekskavatör koordinatlarıyla birebir hizalı pivot noktaları */
     .excavator-chassis {
-      transform-box: fill-box;
-      transform-origin: 118px 236px;
+      transform-origin: 236px 175px;
     }
 
-    .excavator-boom {
-      transform-box: fill-box;
-      transform-origin: 158px 178px;
+    .boom-assembly {
+      transform-origin: 204px 158px;
     }
 
-    .excavator-stick {
-      transform-box: fill-box;
-      transform-origin: 228px 152px;
+    .stick-assembly {
+      transform-origin: 156px 124px;
     }
 
-    .excavator-bucket {
-      transform-box: fill-box;
-      transform-origin: 256px 206px;
+    .bucket-assembly {
+      transform-origin: 144px 176px;
     }
 
-    .bucket-soil-load,
-    .spilled-dirt,
-    .spilled-gold {
+    .bucket-soil,
+    .soil-clod,
+    .dust-puff,
+    .spark-dot,
+    .beacon-glow,
+    .exhaust-puff {
       opacity: 0;
     }
 
+    .beacon-ring {
+      transform-origin: 242px 131px;
+    }
+
     .home-scene.active .excavator-chassis {
-      animation: chassisCycle var(--exc-speed, 2.2s) ease-in-out infinite;
+      animation: chassisRecoil var(--dig-speed, 1.85s) cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
     }
 
-    .home-scene.active .excavator-boom {
-      animation: boomCycle var(--exc-speed, 2.2s) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    .home-scene.active .boom-assembly {
+      animation: boomCycle var(--dig-speed, 1.85s) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
 
-    .home-scene.active .excavator-stick {
-      animation: stickCycle var(--exc-speed, 2.2s) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    .home-scene.active .stick-assembly {
+      animation: stickCycle var(--dig-speed, 1.85s) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
 
-    .home-scene.active .excavator-bucket {
-      animation: bucketCycle var(--exc-speed, 2.2s) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    .home-scene.active .bucket-assembly {
+      animation: bucketCycle var(--dig-speed, 1.85s) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
 
-    .home-scene.active .bucket-soil-load {
-      animation: loadCycle var(--exc-speed, 2.2s) ease-in-out infinite;
+    .home-scene.active .bucket-soil {
+      animation: bucketFill var(--dig-speed, 1.85s) ease-in-out infinite;
     }
 
-    .home-scene.active .spilled-dirt.d1 {
-      animation: spillD1 var(--exc-speed, 2.2s) ease-out infinite;
+    .home-scene.active .clod-a {
+      animation: clodFlyA var(--dig-speed, 1.85s) cubic-bezier(0.2, 0.8, 0.3, 1) infinite;
     }
 
-    .home-scene.active .spilled-dirt.d2 {
-      animation: spillD2 var(--exc-speed, 2.2s) ease-out infinite;
+    .home-scene.active .clod-b {
+      animation: clodFlyB var(--dig-speed, 1.85s) cubic-bezier(0.2, 0.8, 0.3, 1) infinite;
     }
 
-    .home-scene.active .spilled-dirt.d3 {
-      animation: spillD3 var(--exc-speed, 2.2s) ease-out infinite;
+    .home-scene.active .clod-c {
+      animation: clodFlyC var(--dig-speed, 1.85s) cubic-bezier(0.2, 0.8, 0.3, 1) infinite;
     }
 
-    .home-scene.active .spilled-gold.g1 {
-      animation: spillG1 var(--exc-speed, 2.2s) ease-out infinite;
+    .home-scene.active .clod-d {
+      animation: clodFlyD var(--dig-speed, 1.85s) cubic-bezier(0.2, 0.8, 0.3, 1) infinite;
     }
 
-    .home-scene.active .spilled-gold.g2 {
-      animation: spillG2 var(--exc-speed, 2.2s) ease-out infinite;
+    .home-scene.active .dust-a {
+      animation: dustRiseA var(--dig-speed, 1.85s) ease-out infinite;
     }
 
-    /* Fazlar:
-       0% - 28% : Kepçeyi toprağa daldırıp kazıma
-       28% - 55%: Dolu kepçeyi yukarı kaldırma
-       55% - 78%: Sol/ileri boşaltma pozisyonuna çevirip toprak dökme
-       78% - 100%: Yeni kazıma turuna geri dönüş
-    */
-    @keyframes chassisCycle {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      25% { transform: translateY(2px) rotate(1.5deg); }
-      62% { transform: translateY(-2px) rotate(-1.5deg); }
+    .home-scene.active .dust-b {
+      animation: dustRiseB var(--dig-speed, 1.85s) ease-out infinite;
+    }
+
+    .home-scene.active .spark-a {
+      animation: sparkBurstA var(--dig-speed, 1.85s) ease-out infinite;
+    }
+
+    .home-scene.active .spark-b {
+      animation: sparkBurstB var(--dig-speed, 1.85s) ease-out infinite;
+    }
+
+    .home-scene.active .beacon-glow {
+      animation: beaconPulse 0.9s ease-in-out infinite;
+    }
+
+    .home-scene.active .beacon-ring {
+      animation: beaconWave 1.4s ease-out infinite;
+      transform-box: fill-box;
+    }
+
+    .home-scene.active .exhaust-a {
+      animation: exhaustRise var(--dig-speed, 1.85s) ease-out infinite;
+    }
+
+    .home-scene:not(.active) .boom-assembly {
+      animation: boomIdle 3.2s ease-in-out infinite;
+    }
+
+    .home-scene:not(.active) .beacon-glow {
+      opacity: 0.35;
+    }
+
+    @keyframes boomIdle {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-3deg); }
+    }
+
+    @keyframes chassisRecoil {
+      0%, 22% { transform: translate(0px, 0px) rotate(0deg); }
+      36% { transform: translate(-3.5px, 2.5px) rotate(-2.4deg); }
+      50% { transform: translate(2px, -1.8px) rotate(1.4deg); }
+      65% { transform: translate(-1px, 0.8px) rotate(-0.6deg); }
+      80%, 100% { transform: translate(0px, 0px) rotate(0deg); }
     }
 
     @keyframes boomCycle {
-      0% { transform: rotate(16deg); }
-      26% { transform: rotate(24deg); }
-      54% { transform: rotate(-16deg); }
-      74% { transform: rotate(-8deg); }
-      100% { transform: rotate(16deg); }
+      0% { transform: rotate(0deg); }
+      20% { transform: rotate(12deg); }
+      38% { transform: rotate(16deg); }
+      60% { transform: rotate(-18deg); }
+      80% { transform: rotate(-8deg); }
+      100% { transform: rotate(0deg); }
     }
 
     @keyframes stickCycle {
-      0% { transform: rotate(22deg); }
-      26% { transform: rotate(34deg); }
-      54% { transform: rotate(-18deg); }
-      74% { transform: rotate(-28deg); }
-      100% { transform: rotate(22deg); }
+      0% { transform: rotate(0deg); }
+      20% { transform: rotate(16deg); }
+      40% { transform: rotate(-22deg); }
+      62% { transform: rotate(11deg); }
+      82% { transform: rotate(3deg); }
+      100% { transform: rotate(0deg); }
     }
 
     @keyframes bucketCycle {
-      0% { transform: rotate(-14deg); }
-      26% { transform: rotate(12deg); }
-      54% { transform: rotate(8deg); }
-      70% { transform: rotate(46deg); }
-      100% { transform: rotate(-14deg); }
+      0% { transform: rotate(0deg); }
+      20% { transform: rotate(18deg); }
+      40% { transform: rotate(-28deg); }
+      62% { transform: rotate(-15deg); }
+      82% { transform: rotate(-6deg); }
+      100% { transform: rotate(0deg); }
     }
 
-    @keyframes loadCycle {
-      0%, 22% { opacity: 0; }
-      28%, 62% { opacity: 1; }
-      72%, 100% { opacity: 0; }
+    @keyframes bucketFill {
+      0%, 32% { opacity: 0; transform: scale(0.8); }
+      44%, 82% { opacity: 1; transform: scale(1.06); }
+      93%, 100% { opacity: 0; transform: scale(0.9); }
     }
 
-    @keyframes spillD1 {
-      0%, 62% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.5); }
-      70% { opacity: 1; }
-      100% { opacity: 0; transform: translate(-44px, 34px) rotate(130deg) scale(1.15); }
+    @keyframes clodFlyA {
+      0%, 33% { opacity: 0; transform: translate(0px, 0px) scale(0.4); }
+      46% { opacity: 1; transform: translate(-22px, -36px) scale(1.2); }
+      72% { opacity: 0; transform: translate(-42px, -8px) scale(0.6); }
+      100% { opacity: 0; }
     }
 
-    @keyframes spillD2 {
-      0%, 64% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.5); }
-      72% { opacity: 1; }
-      100% { opacity: 0; transform: translate(-18px, 42px) rotate(-110deg) scale(1.1); }
+    @keyframes clodFlyB {
+      0%, 35% { opacity: 0; transform: translate(0px, 0px) scale(0.4); }
+      49% { opacity: 1; transform: translate(14px, -40px) scale(1.25); }
+      74% { opacity: 0; transform: translate(34px, -10px) scale(0.55); }
+      100% { opacity: 0; }
     }
 
-    @keyframes spillD3 {
-      0%, 66% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.5); }
-      74% { opacity: 1; }
-      100% { opacity: 0; transform: translate(12px, 30px) rotate(160deg) scale(1); }
+    @keyframes clodFlyC {
+      0%, 38% { opacity: 0; transform: translate(0px, 0px) scale(0.4); }
+      52% { opacity: 1; transform: translate(-8px, -46px) scale(1.15); }
+      76% { opacity: 0; transform: translate(-20px, -14px) scale(0.5); }
+      100% { opacity: 0; }
     }
 
-    @keyframes spillG1 {
-      0%, 64% { opacity: 0; transform: translate(0, 0) scale(0.4); }
-      72% { opacity: 1; }
-      100% { opacity: 0; transform: translate(-32px, 28px) scale(1.25); }
+    @keyframes clodFlyD {
+      0%, 36% { opacity: 0; transform: translate(0px, 0px) scale(0.4); }
+      50% { opacity: 1; transform: translate(24px, -28px) scale(1.1); }
+      73% { opacity: 0; transform: translate(46px, -6px) scale(0.5); }
+      100% { opacity: 0; }
     }
 
-    @keyframes spillG2 {
-      0%, 66% { opacity: 0; transform: translate(0, 0) scale(0.4); }
-      74% { opacity: 1; }
-      100% { opacity: 0; transform: translate(-8px, 36px) scale(1.2); }
+    @keyframes dustRiseA {
+      0%, 34% { opacity: 0; transform: translate(0px, 0px) scale(0.5); }
+      52% { opacity: 0.78; transform: translate(-24px, -26px) scale(1.55); }
+      78% { opacity: 0; transform: translate(-40px, -40px) scale(2.0); }
+      100% { opacity: 0; }
+    }
+
+    @keyframes dustRiseB {
+      0%, 37% { opacity: 0; transform: translate(0px, 0px) scale(0.5); }
+      55% { opacity: 0.72; transform: translate(20px, -24px) scale(1.5); }
+      80% { opacity: 0; transform: translate(36px, -38px) scale(1.9); }
+      100% { opacity: 0; }
+    }
+
+    @keyframes sparkBurstA {
+      0%, 35% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+      45% { opacity: 1; transform: translate(-18px, -22px) scale(1.3); }
+      65% { opacity: 0; transform: translate(-30px, -34px) scale(0.4); }
+      100% { opacity: 0; }
+    }
+
+    @keyframes sparkBurstB {
+      0%, 38% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+      48% { opacity: 1; transform: translate(16px, -25px) scale(1.3); }
+      68% { opacity: 0; transform: translate(28px, -36px) scale(0.4); }
+      100% { opacity: 0; }
+    }
+
+    @keyframes beaconPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes beaconWave {
+      0% { opacity: 0.85; transform: scale(0.7); }
+      100% { opacity: 0; transform: scale(2.3); }
+    }
+
+    @keyframes exhaustRise {
+      0%, 15% { opacity: 0; transform: translate(0px, 0px) scale(0.5); }
+      45% { opacity: 0.55; transform: translate(8px, -16px) scale(1.3); }
+      80% { opacity: 0; transform: translate(18px, -30px) scale(1.8); }
+      100% { opacity: 0; }
     }
 
     .scene-overlay-top {
@@ -458,7 +546,7 @@
       -webkit-text-stroke: 2px #7c2d12;
       text-shadow:
         0 3px 0 #9a3412,
-        0 6px 16px rgba(0, 0, 0, 0.68);
+        0 6px 16px rgba(0, 0, 0, 0.65);
     }
 
     .main-logo .rush {
@@ -475,7 +563,7 @@
       font-size: 11px;
       font-weight: 800;
       color: #fef08a;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
     }
 
     .side-widgets-row {
@@ -493,14 +581,20 @@
     }
 
     .widget-card {
-      background: rgba(15, 23, 62, 0.9);
+      background: rgba(23, 37, 84, 0.9);
       border: 1.5px solid #93c5fd;
       border-radius: 10px;
       padding: 5px 7px;
       min-width: 74px;
       text-align: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
       cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .widget-card:hover {
+      border-color: #fde047;
+      transform: translateY(-1px);
     }
 
     .widget-icon {
@@ -530,8 +624,13 @@
       padding: 6px 9px;
       max-width: 118px;
       text-align: center;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.46);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
       cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .zone-signboard:hover {
+      transform: translateY(-1px);
     }
 
     .zone-sign-title {
@@ -550,14 +649,14 @@
       align-items: center;
     }
 
-    /* Canlı Depo Doluluk Kartı */
+    /* Kepçe Altındaki Canlı Depo Doluluk Kartı */
     .live-depot-box {
       width: 100%;
       background: rgba(15, 23, 62, 0.94);
       border: 1.5px solid #fbbf24;
       border-radius: 12px;
       padding: 8px 10px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.52);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
     }
 
     .live-depot-top {
@@ -594,7 +693,7 @@
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #f59e0b, #fde047, #4ade80);
-      transition: width 0.25s linear;
+      transition: width 0.35s linear;
     }
 
     .live-depot-sub {
@@ -646,6 +745,12 @@
       font-size: 12px;
       font-weight: 900;
       cursor: pointer;
+      box-shadow: 0 3px 0 #065f46;
+    }
+
+    .dump-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #065f46;
     }
 
     .upgrade-cap-btn {
@@ -657,6 +762,12 @@
       font-size: 12px;
       font-weight: 900;
       cursor: pointer;
+      box-shadow: 0 3px 0 #0369a1;
+    }
+
+    .upgrade-cap-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #0369a1;
     }
 
     .sale-result-banner {
@@ -686,6 +797,11 @@
       text-align: left;
       color: #fff;
       cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .home-mini-card:hover {
+      border-color: #fde047;
     }
 
     .home-mini-card b {
@@ -1221,7 +1337,7 @@
   <div class="app">
     <div class="top-hud">
       <div class="hud-left">
-        <div class="avatar-box">🚜</div>
+        <div class="avatar-box">👷</div>
         <div class="user-meta">
           <div id="user-name" class="user-name-line">Operatör</div>
           <div class="lvl-line">
@@ -1342,7 +1458,7 @@
     let selectedCryptoId = CRYPTO_OPTIONS[0].id;
     let isBusy = false;
     let lastSaleSummary = null;
-    let boostCycleUntilMs = 0;
+    let boostUntilMs = 0;
 
     let welcomePopupStage = 1;
     try {
@@ -1438,25 +1554,26 @@
       return MACHINES.reduce((sum, m) => sum + Number(counts[m.id] || 0) * m.hourlySoil, 0);
     }
 
-    function isBoostActive() {
-      return Date.now() < boostCycleUntilMs;
+    function isTurboMode() {
+      return Date.now() < boostUntilMs;
     }
 
-    function getExcavatorCycleSpeed() {
-      if (isBoostActive()) return "1.15s";
+    function getDigSpeedSeconds() {
+      if (isTurboMode()) return "0.95s";
       const hourly = getHourlySoil();
-      if (hourly >= 5000) return "1.4s";
-      if (hourly >= 1000) return "1.8s";
-      return "2.2s";
+      if (hourly >= 5000) return "1.25s";
+      if (hourly >= 1000) return "1.55s";
+      return "1.9s";
     }
 
-    function triggerExcavatorCycleBoost() {
-      boostCycleUntilMs = Date.now() + 3400;
+    function triggerSceneEnergy() {
+      boostUntilMs = Date.now() + 5000;
       const scene = document.getElementById("home-scene");
       if (scene) {
         scene.classList.add("active");
-        scene.style.setProperty("--exc-speed", getExcavatorCycleSpeed());
+        scene.style.setProperty("--dig-speed", getDigSpeedSeconds());
       }
+      showToast("⚡ Hidrolik Turbo Aktif! Kepçe maksimum tempoda!");
     }
 
     function getLiveFieldSoil() {
@@ -1844,7 +1961,7 @@
           <div class="welcome-modal-backdrop" role="dialog" aria-modal="true">
             <div class="welcome-modal-card">
               <div class="welcome-modal-badge">BAŞLANGIÇ REHBERİ • ADIM 1/2</div>
-              <div class="welcome-modal-icon">🚜</div>
+              <div class="welcome-modal-icon">🏗️</div>
               <div class="welcome-modal-title">Dirt Rush</div>
               <p class="welcome-modal-text">
                 Dirt Rush oyununa hoşgeldin bu oyunda gerçek para kazanmak için öncelikle bir iş makinesi almalıyız.
@@ -1911,9 +2028,9 @@
       const sceneEl = document.getElementById("home-scene");
 
       if (sceneEl) {
-        const active = hourly > 0 || isBoostActive();
-        sceneEl.classList.toggle("active", active);
-        sceneEl.style.setProperty("--exc-speed", getExcavatorCycleSpeed());
+        const shouldRun = hourly > 0 || isTurboMode();
+        sceneEl.classList.toggle("active", shouldRun);
+        sceneEl.style.setProperty("--dig-speed", getDigSpeedSeconds());
       }
       if (countEl) {
         countEl.textContent = `${formatDecimal(m.combinedSoil)} / ${formatNum(m.depotCap)}`;
@@ -1925,7 +2042,8 @@
         fillEl.style.width = `${m.fillPct.toFixed(2)}%`;
       }
       if (fieldEl) {
-        fieldEl.textContent = `🪨 Saha: +${formatDecimal(m.liveField)} (⚡ ${formatNum(hourly)}/sa)`;
+        const turboTag = isTurboMode() ? " 🔥TURBO" : "";
+        fieldEl.textContent = `🪨 Saha: +${formatDecimal(m.liveField)} (⚡ ${formatNum(hourly)}/sa${turboTag})`;
       }
       if (timerEl) {
         const rem4h = get4hRemainingMs();
@@ -1937,7 +2055,7 @@
       const hourly = getHourlySoil();
       const totalMachines = getTotalMachines();
       const rem4h = get4hRemainingMs();
-      const active = hourly > 0 || isBoostActive();
+      const isDigging = hourly > 0 || isTurboMode();
       const zoneLevel = Math.max(1, Math.floor(totalMachines / 2) + 1);
       const m = getLiveDepotMetrics();
       const canUpgrade = Number(serverState.user.silver || 0) >= 500 && !isBusy;
@@ -1954,70 +2072,118 @@
         : "";
 
       return `
-        <div id="home-scene" class="home-scene ${active ? "active" : ""}" style="--exc-speed:${getExcavatorCycleSpeed()}" onclick="triggerExcavatorCycleBoost()">
-          <svg class="scene-bg-svg" viewBox="0 0 360 375" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <div id="home-scene" class="home-scene ${isDigging ? "active" : ""}" style="--dig-speed:${getDigSpeedSeconds()}" onclick="triggerSceneEnergy()">
+          <svg class="scene-bg-svg" viewBox="0 0 360 365" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
-              <linearGradient id="pitGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#b45309" />
-                <stop offset="55%" stop-color="#78350f" />
-                <stop offset="100%" stop-color="#3b1504" />
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="55%" stop-color="#93c5fd" />
+                <stop offset="100%" stop-color="#fef08a" />
               </linearGradient>
-              <linearGradient id="boomGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#fde047" />
-                <stop offset="100%" stop-color="#eab308" />
+              <linearGradient id="earthTopGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d97706" />
+                <stop offset="100%" stop-color="#9a3412" />
               </linearGradient>
+              <linearGradient id="earthDeepGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#7c2d12" />
+                <stop offset="100%" stop-color="#451a03" />
+              </linearGradient>
+              <linearGradient id="boomMetal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="55%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+              <radialGradient id="beaconLight" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="45%" stop-color="#fde047" />
+                <stop offset="100%" stop-color="#f97316" stop-opacity="0" />
+              </radialGradient>
             </defs>
 
-            <!-- Kazı Ocağı Zemin ve Katmanlar -->
-            <path d="M 0 232 Q 180 222 360 232 L 360 375 L 0 375 Z" fill="url(#pitGrad)" />
-            <path d="M 195 236 Q 252 226 312 240 Q 260 256 195 236 Z" fill="#451a03" />
+            <rect x="0" y="0" width="360" height="205" fill="url(#skyGrad)" />
 
-            <!-- Eklem Noktalı Ekskavatör -->
+            <!-- Uzak Şantiye Silüeti ve Vinçler -->
+            <rect x="16" y="122" width="22" height="86" rx="2" fill="#60a5fa" opacity="0.58" />
+            <rect x="42" y="96" width="26" height="112" rx="2" fill="#3b82f6" opacity="0.52" />
+            <line x1="88" y1="50" x2="88" y2="205" stroke="#1e40af" stroke-width="3" opacity="0.55" />
+            <line x1="56" y1="64" x2="146" y2="64" stroke="#1e40af" stroke-width="2.5" opacity="0.55" />
+            <line x1="88" y1="50" x2="132" y2="64" stroke="#1e40af" stroke-width="1.5" opacity="0.45" />
+
+            <line x1="296" y1="58" x2="296" y2="205" stroke="#1e40af" stroke-width="3" opacity="0.55" />
+            <line x1="238" y1="72" x2="332" y2="72" stroke="#1e40af" stroke-width="2.5" opacity="0.55" />
+            <line x1="296" y1="58" x2="252" y2="72" stroke="#1e40af" stroke-width="1.5" opacity="0.45" />
+
+            <!-- Toprak Katmanları & Kazı Çukuru -->
+            <path d="M 0 198 Q 110 182 220 198 T 360 194 L 360 365 L 0 365 Z" fill="url(#earthTopGrad)" />
+            <path d="M 0 218 Q 140 202 270 218 T 360 214 L 360 365 L 0 365 Z" fill="url(#earthDeepGrad)" />
+            <ellipse cx="140" cy="210" rx="60" ry="14" fill="#78350f" />
+            <ellipse cx="174" cy="213" rx="34" ry="9" fill="#ea580c" opacity="0.7" />
+
+            <!-- Egzoz Dumanı -->
+            <circle class="exhaust-puff exhaust-a" cx="256" cy="134" r="6" fill="#e2e8f0" />
+
+            <!-- Toz Bulutları -->
+            <circle class="dust-puff dust-a" cx="130" cy="200" r="10" fill="#fef3c7" />
+            <circle class="dust-puff dust-b" cx="158" cy="202" r="9" fill="#fde68a" />
+
+            <!-- Uçuşan Toprak Parçaları -->
+            <circle class="soil-clod clod-a" cx="132" cy="194" r="5.5" fill="#fbbf24" />
+            <circle class="soil-clod clod-b" cx="154" cy="192" r="4.8" fill="#f59e0b" />
+            <circle class="soil-clod clod-c" cx="142" cy="188" r="4.2" fill="#fef08a" />
+            <circle class="soil-clod clod-d" cx="122" cy="196" r="4.5" fill="#ea580c" />
+
+            <!-- Kazı Kıvılcımları -->
+            <polygon class="spark-dot spark-a" points="116,192 119,185 122,192 129,195 122,198 119,205 116,198 109,195" fill="#fef08a" />
+            <polygon class="spark-dot spark-b" points="148,190 150,185 152,190 157,192 152,194 150,199 148,194 143,192" fill="#ffffff" />
+
+            <!-- Dinamik Ekskavatör Gövdesi + Hidrolik Pistonlar + Kepçe -->
             <g class="excavator-chassis">
-              <!-- Paletli Alt Takım -->
-              <rect x="64" y="226" width="108" height="24" rx="12" fill="#1e293b" stroke="#0f172a" stroke-width="3" />
-              <rect x="70" y="231" width="96" height="14" rx="7" fill="#334155" />
-              <circle cx="77" cy="238" r="5" fill="#94a3b8" />
-              <circle cx="103" cy="238" r="5" fill="#94a3b8" />
-              <circle cx="131" cy="238" r="5" fill="#94a3b8" />
-              <circle cx="159" cy="238" r="5" fill="#94a3b8" />
+              <!-- Egzoz Borusu -->
+              <rect x="253" y="135" width="6" height="15" rx="2" fill="#334155" stroke="#0f172a" stroke-width="1.2" />
 
-              <!-- Döner Gövde ve Kabin -->
-              <path d="M 72 224 L 78 182 L 136 182 L 154 202 L 154 224 Z" fill="#f59e0b" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round" />
-              <rect x="108" y="188" width="32" height="22" rx="4" fill="#bae6fd" stroke="#0f172a" stroke-width="2" />
-              <line x1="124" y1="188" x2="124" y2="210" stroke="#0f172a" stroke-width="1.5" />
-              <rect x="82" y="190" width="20" height="10" rx="2" fill="#d97706" />
+              <!-- Ana Gövde -->
+              <rect x="198" y="148" width="76" height="28" rx="8" fill="#f59e0b" stroke="#7c2d12" stroke-width="2" />
+              <path d="M 202 162 L 270 162" stroke="#7c2d12" stroke-width="2.5" opacity="0.55" />
 
-              <!-- Ana Boom Kol -->
-              <g class="excavator-boom">
-                <path d="M 152 184 L 224 146 L 234 158 L 164 194 Z" fill="url(#boomGrad)" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round" />
-                <circle cx="158" cy="178" r="6" fill="#475569" stroke="#0f172a" stroke-width="2" />
-                <!-- Hidrolik Piston -->
-                <line x1="146" y1="204" x2="196" y2="168" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round" />
-                <line x1="146" y1="204" x2="174" y2="184" stroke="#334155" stroke-width="7" stroke-linecap="round" />
+              <!-- Kabin -->
+              <rect x="218" y="132" width="38" height="17" rx="4" fill="#bae6fd" stroke="#1e293b" stroke-width="1.6" />
+              <line x1="225" y1="135" x2="221" y2="146" stroke="#ffffff" stroke-width="2" opacity="0.75" />
 
-                <!-- Stick Ön Kol -->
-                <g class="excavator-stick">
-                  <path d="M 224 148 L 260 202 L 248 208 L 216 156 Z" fill="#fbbf24" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round" />
-                  <circle cx="228" cy="152" r="5.5" fill="#475569" stroke="#0f172a" stroke-width="2" />
+              <!-- Tepe Çalışma Işığı (Beacon) -->
+              <circle class="beacon-ring" cx="242" cy="130" r="7" fill="none" stroke="#fde047" stroke-width="2" />
+              <circle class="beacon-glow" cx="242" cy="130" r="11" fill="url(#beaconLight)" />
+              <rect x="239" y="127" width="6" height="5" rx="1.5" fill="#f97316" stroke="#7c2d12" stroke-width="1" />
 
+              <!-- Palet Takımı -->
+              <rect x="190" y="176" width="92" height="18" rx="9" fill="#1e293b" stroke="#94a3b8" stroke-width="1.6" />
+              <circle cx="203" cy="185" r="5.5" fill="#cbd5e1" />
+              <circle cx="225" cy="185" r="4.5" fill="#94a3b8" />
+              <circle cx="247" cy="185" r="4.5" fill="#94a3b8" />
+              <circle cx="269" cy="185" r="5.5" fill="#cbd5e1" />
+            </g>
+
+            <g class="boom-assembly">
+              <!-- Ana Bom Kolu -->
+              <line x1="204" y1="158" x2="156" y2="124" stroke="url(#boomMetal)" stroke-width="9" stroke-linecap="round" />
+              <!-- Hidrolik Piston -->
+              <line x1="196" y1="169" x2="154" y2="142" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round" />
+              <circle cx="204" cy="158" r="4.5" fill="#334155" stroke="#fde047" stroke-width="1.2" />
+
+              <g class="stick-assembly">
+                <!-- Arm / Stick Kolu -->
+                <line x1="156" y1="124" x2="144" y2="176" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" />
+                <circle cx="156" cy="124" r="4" fill="#334155" stroke="#fde047" stroke-width="1.2" />
+
+                <g class="bucket-assembly">
                   <!-- Kepçe Kovası -->
-                  <g class="excavator-bucket">
-                    <path d="M 248 202 C 276 200 288 222 274 238 L 244 228 L 246 212 Z" fill="#475569" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
-                    <path d="M 274 238 L 281 242 M 266 240 L 272 245" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round" />
-                    <!-- Kepçe İçi Toprak Yükü -->
-                    <path class="bucket-soil-load" d="M 252 212 Q 264 202 273 216 Q 262 222 252 212 Z" fill="#b45309" />
-                  </g>
+                  <path d="M 144 176 L 116 179 L 112 197 L 142 199 L 150 185 Z" fill="#475569" stroke="#f8fafc" stroke-width="1.9" stroke-linejoin="round" />
+                  <!-- Kepçe Dişleri -->
+                  <path d="M 116 179 L 106 185 L 112 197" fill="none" stroke="#fde047" stroke-width="2.4" stroke-linecap="round" />
+                  <!-- Kovadaki Toprak Yığını -->
+                  <path class="bucket-soil" d="M 117 177 Q 132 162 145 175 L 140 181 L 117 181 Z" fill="#b45309" />
                 </g>
               </g>
             </g>
-
-            <!-- Boşaltılan Toprak & Altın Parçacıkları -->
-            <rect class="spilled-dirt d1" x="218" y="218" width="9" height="8" rx="2" fill="#d97706" />
-            <rect class="spilled-dirt d2" x="206" y="222" width="10" height="8" rx="2" fill="#b45309" />
-            <rect class="spilled-dirt d3" x="230" y="220" width="7" height="7" rx="2" fill="#78350f" />
-            <circle class="spilled-gold g1" cx="212" cy="216" r="4.5" fill="#fde047" />
-            <circle class="spilled-gold g2" cx="224" cy="220" r="4" fill="#facc15" />
           </svg>
 
           <div class="scene-overlay-top">
@@ -2057,7 +2223,7 @@
                 <div id="live-depot-fill" class="live-depot-fill" style="width:${m.fillPct.toFixed(2)}%"></div>
               </div>
               <div class="live-depot-sub">
-                <span id="live-field-added">🪨 Saha: +${formatDecimal(m.liveField)} (⚡ ${formatNum(hourly)}/sa)</span>
+                <span id="live-field-added">🪨 Saha: +${formatDecimal(m.liveField)} (⚡ ${formatNum(hourly)}/sa${isTurboMode() ? " 🔥TURBO" : ""})</span>
                 <span>100 Toprak = 🪙 1 + 🥈 1</span>
               </div>
             </div>
