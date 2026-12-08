@@ -107,7 +107,7 @@
     }
 
     .xp-track {
-      width: 68px;
+      width: 62px;
       height: 9px;
       background: rgba(15, 23, 42, 0.92);
       border-radius: 999px;
@@ -125,7 +125,25 @@
     .hud-right {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .lang-pill {
+      background: rgba(30, 58, 138, 0.92);
+      border: 1.5px solid #fde047;
+      border-radius: 999px;
+      padding: 3px 7px;
+      font-size: 10px;
+      font-weight: 900;
+      color: #fde047;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease;
+    }
+
+    .lang-pill:active {
+      transform: scale(0.95);
     }
 
     .res-pill {
@@ -295,7 +313,6 @@
       z-index: 1;
     }
 
-    /* Ekskavatör koordinatlarıyla birebir hizalı pivot noktaları */
     .excavator-chassis {
       transform-origin: 236px 175px;
     }
@@ -585,7 +602,7 @@
       border: 1.5px solid #93c5fd;
       border-radius: 10px;
       padding: 5px 7px;
-      min-width: 74px;
+      min-width: 78px;
       text-align: center;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
       cursor: pointer;
@@ -622,7 +639,7 @@
       border: 2px solid #fde68a;
       border-radius: 10px;
       padding: 6px 9px;
-      max-width: 118px;
+      max-width: 124px;
       text-align: center;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
       cursor: pointer;
@@ -649,7 +666,6 @@
       align-items: center;
     }
 
-    /* Kepçe Altındaki Canlı Depo Doluluk Kartı */
     .live-depot-box {
       width: 100%;
       background: rgba(15, 23, 62, 0.94);
@@ -704,9 +720,9 @@
       font-size: 10px;
       font-weight: 700;
       color: #dbeafe;
+      gap: 6px;
     }
 
-    /* Mavi Oyun Paneli */
     .blue-panel {
       background: linear-gradient(180deg, var(--panel-blue-2) 0%, var(--panel-blue) 100%);
       border: 2px solid var(--panel-border);
@@ -1011,6 +1027,13 @@
       line-height: 1.45;
     }
 
+    .stat-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
     button {
       border: none;
       border-radius: 10px;
@@ -1125,7 +1148,7 @@
     .qty-val {
       font-size: 11px;
       font-weight: 800;
-      min-width: 30px;
+      min-width: 38px;
       text-align: center;
     }
 
@@ -1348,12 +1371,15 @@
       </div>
 
       <div class="hud-right">
-        <div class="res-pill" title="Gümüş (Yükle)" onclick="switchTab('market')">
+        <button id="lang-toggle-btn" class="lang-pill" type="button" onclick="toggleLang()" title="Language / Dil">
+          🌐 EN
+        </button>
+        <div class="res-pill" id="silver-pill" onclick="switchTab('market')">
           <span class="res-coin">S</span>
           <span id="silver-balance">0</span>
           <span class="plus-mini">+</span>
         </div>
-        <div class="res-pill" title="Altın (Para Çek)" onclick="switchTab('withdraw')">
+        <div class="res-pill" id="gold-pill" onclick="switchTab('withdraw')">
           <span class="res-gem">G</span>
           <span id="gold-balance">0</span>
           <span class="plus-mini">💸</span>
@@ -1398,10 +1424,308 @@
     const APP_URL = "https://t.me/dirtrush_bot/DirtRush";
     const ADMIN_CONTACT_URL = "https://t.me/kullanici_adin";
     const ONBOARDING_DONE_KEY = "dirtrush_first_start_completed_v1_clean";
+    const LANG_STORAGE_KEY = "dirtrush_lang_v1";
     const USD_TO_SILVER_RATE = 10000;
     const GOLD_TO_USD_RATE = 10000;
     const MIN_WITHDRAW_GOLD = 2;
     const CLAIM_COOLDOWN_MS = 4 * 60 * 60 * 1000;
+
+    const I18N = {
+      tr: {
+        defaultUser: "Operatör",
+        silverTitle: "Gümüş (Yükle)",
+        goldTitle: "Altın (Para Çek)",
+        navTasks: "Görevler",
+        navMachines: "Makineler",
+        navHome: "Ana Sayfa",
+        navMarket: "Market",
+        navWithdraw: "Çekim",
+        step1Badge: "BAŞLANGIÇ REHBERİ • ADIM 1/2",
+        step1Title: "Dirt Rush",
+        step1Text: "Dirt Rush oyununa hoşgeldin bu oyunda gerçek para kazanmak için öncelikle bir iş makinesi almalıyız.",
+        step1Btn: "Devam Et ›",
+        step2Badge: "BAŞLANGIÇ REHBERİ • ADIM 2/2",
+        step2Title: "İş Makineleri & Kazım",
+        step2Text: "buradan iş makinesi alarak toprak kazma gücünü geliştirmelisin her kazılan toprak sana oyun içi para ve gerçek para kazandırır.",
+        step2Btn: "Oyuna Başla ✓",
+        toastWelcomeStart: "Dirt Rush'a hoş geldin! İlk iş makineni seçip kazıma başlayabilirsin.",
+        toastOpenTelegram: "Lütfen bu uygulamayı Telegram üzerinden aç.",
+        toastServerErr: "Sunucu ile bağlantı kurulamadı.",
+        toastTimeout: "Sunucu yanıtı gecikti, tekrar dene.",
+        toastTurbo: "⚡ Hidrolik Turbo Aktif! Kepçe maksimum tempoda!",
+        toastMovedOnly: "Depoya {soil} toprak aktarıldı (satış için en az 100 toprak gerekli).",
+        toastSold: "Satıldı! +🪙 {gold} Altın ve +🥈 {silver} Gümüş!",
+        toast4hClaimed: "4 saatlik hediye alındı (+150 Gümüş)!",
+        toastMachineBought: "İş makinesi filoya eklendi!",
+        toastDepotUpgraded: "Depo kapasitesi +500 artırıldı!",
+        toastTaskClaimed: "Görev ödülü alındı!",
+        toastChestOpened: "Özel Sandık açıldı!",
+        toastCopied: "{label} kopyalandı.",
+        toastInvalidUsd: "Geçerli bir USD tutarı gir.",
+        toastInvalidTxid: "Geçerli bir İşlem Hash / TXID gir.",
+        toastDepositSaved: "Yatırım bildirimi kaydedildi.",
+        toastMinWithdraw: "En az 2 Altın çekebilirsin.",
+        toastInsufficientGold: "Yetersiz Altın bakiyesi.",
+        toastInvalidWallet: "Geçerli bir cüzdan adresi gir.",
+        toastWithdrawCreated: "Çekim talebi oluşturuldu.",
+        subtitlePill: "Kaz, İnşa Et, Zirveye Çık!",
+        dailyGift: "Günlük Hediye",
+        readyGift: "Hazır! +150",
+        tasksCard: "Görevler",
+        tasksCount: "{n} Görev",
+        zoneSign: "Seviye {lvl}<br />Yeni Bölge<br />Açıldı!",
+        depotFullness: "📦 Depo Doluluğu",
+        fieldStatus: "🪨 Saha: +{field} (⚡ {hourly}/sa{turbo})",
+        exchangeRateShort: "100 Toprak = 🪙 1 + 🥈 1",
+        depotControlTitle: "📦 Depo & Satış Kontrolü",
+        capacityLabel: "Kapasite:",
+        dumpAndSellBtn: "💰 Depoyu Boşalt & Sat",
+        upgradeDepotBtn: "⬆️ Depoyu Yükselt (+500 • 🥈 500)",
+        saleBannerSold: "✅ {sold} Toprak Satıldı → Kazandığın: <b>🪙 +{gold} Altın</b> ve <b>🥈 +{silver} Gümüş</b>",
+        saleBannerMoved: "📦 Depoya {moved} Toprak aktarıldı (satış için en az 100 toprak gerekli).",
+        activeFleet: "Aktif Filo",
+        machinesUnit: "{n} Makine",
+        goldWithdrawCard: "Altın Çekimi",
+        goldUnit: "{n} Altın",
+        tasksTitle: "Görevler",
+        subDaily: "Günlük",
+        subWeekly: "Haftalık",
+        subSpecial: "Özel",
+        claimedBtn: "Alındı",
+        claimBtn: "Ödülü Al",
+        goBtn: "Git »",
+        chestTitle: "Tüm görevleri tamamla Özel Sandık kazan!",
+        chestOpened: "Açıldı",
+        machinesTitle: "Makineler",
+        hourlySoilLabel: "Saatlik:",
+        soilPerHour: "toprak",
+        unitCostLabel: "Birim:",
+        ownedLabel: "Sahip olunan:",
+        qtyUnit: "{n} adet",
+        buyBtn: "Al (🥈 {cost})",
+        topupTitle: "BAKİYE YÜKLEME",
+        selectUsdLabel: "TUTAR SEÇ (USD):",
+        customUsdPlaceholder: "Özel USD tutarı (ör. 3)",
+        youWillGetLabel: "ALACAĞIN:",
+        silverUnit: "{n} Gümüş",
+        payBtn: "ÖDE ({amount})",
+        selectCoinTitle: "KRİPTO PARA SEÇ",
+        sendCoinTitle: "KRİPTO PARAYI GÖNDER",
+        walletAddrLabel: "CÜZDAN ADRESİ • {network}",
+        copyBtn: "Kopyala",
+        amountUsdLabel: "TUTAR (USD) • {net}",
+        txidPlaceholder: "İşlem Hash / TXID",
+        submitDepositBtn: "Yatırım Bildirimi Gönder",
+        otherCoinBtn: "Başka ağ / coin seç",
+        myDepositsTitle: "Yatırım Bildirimlerim",
+        approvedStatus: "Onaylandı",
+        pendingStatus: "Onay Bekliyor",
+        forwardBtn: "İlet",
+        noDeposits: "Henüz yatırım bildirimi göndermedin.",
+        marketTitle: "Market",
+        withdrawTitle: "Para Çekme",
+        withdrawRateLabel: "Çekim Kuru: <b>10.000 Altın = $1</b>",
+        withdrawDesc: "Mevcut Altın Bakiyen: <b>🪙 {gold}</b> • Minimum çekim <b>2 Altın</b>. Talep açıldığında Altın bakiyen düşülür; reddedilirse otomatik iade edilir.",
+        withdrawGoldPlaceholder: "Çekilecek Altın (min. 2)",
+        withdrawWalletPlaceholder: "Kripto Cüzdan Adresin (TRC20 / BEP20 / TON)",
+        createWithdrawBtn: "Para Çekme Talebi Oluştur",
+        myWithdrawalsTitle: "Çekim Taleplerim",
+        noWithdrawals: "Henüz çekim talebi oluşturmadın.",
+        inviteTitle: "Arkadaş Daveti",
+        inviteDesc: "Davet ettiğin her arkadaş kayıt olduğunda sana sabit <b>🥈 250 + 🪙 1</b> ödül verilir.",
+        invitedCountLabel: "Davet edilen arkadaş:",
+        inviteBtn: "Arkadaşını Davet Et",
+        wdPaid: "Ödendi",
+        wdApproved: "Onaylandı",
+        wdRejected: "Reddedildi (İade Edildi)",
+        wdPending: "Onay Bekliyor",
+        shareInviteText: "DirtRush'a gel, iş makineleriyle toprak kazıp birlikte büyütelim!",
+        machines: {
+          mini_excavator: "Mini Ekskavatör",
+          loader: "Loder (Yükleyici)",
+          crawler: "Paletli Kazıcı",
+          dump_truck: "Kaya Kamionu",
+          mega_digger: "Dev Maden Ekskavatörü"
+        },
+        tasks: {
+          first_machine: "İlk İş Makineni Al",
+          collect_soil: "Depoya 200 Toprak Aktar",
+          sell_soil: "100 Toprak Satışı Yap",
+          invite_friend: "Arkadaşını Davet Et"
+        }
+      },
+      en: {
+        defaultUser: "Operator",
+        silverTitle: "Silver (Top Up)",
+        goldTitle: "Gold (Withdraw)",
+        navTasks: "Tasks",
+        navMachines: "Machines",
+        navHome: "Home",
+        navMarket: "Market",
+        navWithdraw: "Withdraw",
+        step1Badge: "STARTER GUIDE • STEP 1/2",
+        step1Title: "Dirt Rush",
+        step1Text: "Welcome to Dirt Rush! To earn real rewards in this game, you first need to buy a digging machine.",
+        step1Btn: "Continue ›",
+        step2Badge: "STARTER GUIDE • STEP 2/2",
+        step2Title: "Machines & Digging",
+        step2Text: "Buy machines here to boost your digging power—every scoop of dirt earns you in-game currency and real rewards.",
+        step2Btn: "Start Game ✓",
+        toastWelcomeStart: "Welcome to Dirt Rush! Pick your first machine and start digging.",
+        toastOpenTelegram: "Please open this app inside Telegram.",
+        toastServerErr: "Could not connect to the server.",
+        toastTimeout: "Server response timed out, please try again.",
+        toastTurbo: "⚡ Hydraulic Turbo Active! Bucket at max speed!",
+        toastMovedOnly: "{soil} dirt moved to depot (at least 100 dirt required to sell).",
+        toastSold: "Sold! +🪙 {gold} Gold and +🥈 {silver} Silver!",
+        toast4hClaimed: "4-hour gift claimed (+150 Silver)!",
+        toastMachineBought: "Machine added to your fleet!",
+        toastDepotUpgraded: "Depot capacity increased by +500!",
+        toastTaskClaimed: "Task reward claimed!",
+        toastChestOpened: "Special Chest opened!",
+        toastCopied: "{label} copied.",
+        toastInvalidUsd: "Enter a valid USD amount.",
+        toastInvalidTxid: "Enter a valid Transaction Hash / TXID.",
+        toastDepositSaved: "Deposit notice submitted.",
+        toastMinWithdraw: "Minimum withdrawal is 2 Gold.",
+        toastInsufficientGold: "Insufficient Gold balance.",
+        toastInvalidWallet: "Enter a valid wallet address.",
+        toastWithdrawCreated: "Withdrawal request created.",
+        subtitlePill: "Dig, Build, Reach the Top!",
+        dailyGift: "Daily Gift",
+        readyGift: "Ready! +150",
+        tasksCard: "Tasks",
+        tasksCount: "{n} Tasks",
+        zoneSign: "Level {lvl}<br />New Zone<br />Unlocked!",
+        depotFullness: "📦 Depot Fill",
+        fieldStatus: "🪨 Field: +{field} (⚡ {hourly}/h{turbo})",
+        exchangeRateShort: "100 Dirt = 🪙 1 + 🥈 1",
+        depotControlTitle: "📦 Depot & Sales Control",
+        capacityLabel: "Capacity:",
+        dumpAndSellBtn: "💰 Empty Depot & Sell",
+        upgradeDepotBtn: "⬆️ Upgrade Depot (+500 • 🥈 500)",
+        saleBannerSold: "✅ Sold {sold} Dirt → Earned: <b>🪙 +{gold} Gold</b> and <b>🥈 +{silver} Silver</b>",
+        saleBannerMoved: "📦 Moved {moved} Dirt to depot (at least 100 dirt required to sell).",
+        activeFleet: "Active Fleet",
+        machinesUnit: "{n} Machines",
+        goldWithdrawCard: "Gold Withdrawal",
+        goldUnit: "{n} Gold",
+        tasksTitle: "Tasks",
+        subDaily: "Daily",
+        subWeekly: "Weekly",
+        subSpecial: "Special",
+        claimedBtn: "Claimed",
+        claimBtn: "Claim",
+        goBtn: "Go »",
+        chestTitle: "Complete all tasks to unlock the Special Chest!",
+        chestOpened: "Opened",
+        machinesTitle: "Machines",
+        hourlySoilLabel: "Hourly:",
+        soilPerHour: "dirt",
+        unitCostLabel: "Unit:",
+        ownedLabel: "Owned:",
+        qtyUnit: "{n}x",
+        buyBtn: "Buy (🥈 {cost})",
+        topupTitle: "TOP UP BALANCE",
+        selectUsdLabel: "SELECT AMOUNT (USD):",
+        customUsdPlaceholder: "Custom USD amount (e.g. 3)",
+        youWillGetLabel: "YOU GET:",
+        silverUnit: "{n} Silver",
+        payBtn: "PAY ({amount})",
+        selectCoinTitle: "SELECT CRYPTO",
+        sendCoinTitle: "SEND CRYPTO",
+        walletAddrLabel: "WALLET ADDRESS • {network}",
+        copyBtn: "Copy",
+        amountUsdLabel: "AMOUNT (USD) • {net}",
+        txidPlaceholder: "Transaction Hash / TXID",
+        submitDepositBtn: "Submit Deposit Notice",
+        otherCoinBtn: "Choose another network / coin",
+        myDepositsTitle: "My Deposit Notices",
+        approvedStatus: "Approved",
+        pendingStatus: "Pending",
+        forwardBtn: "Send",
+        noDeposits: "No deposit notices submitted yet.",
+        marketTitle: "Market",
+        withdrawTitle: "Withdraw",
+        withdrawRateLabel: "Rate: <b>10,000 Gold = $1</b>",
+        withdrawDesc: "Current Gold Balance: <b>🪙 {gold}</b> • Minimum withdrawal is <b>2 Gold</b>. Gold is deducted upon request and refunded automatically if rejected.",
+        withdrawGoldPlaceholder: "Gold to withdraw (min. 2)",
+        withdrawWalletPlaceholder: "Your Crypto Wallet Address (TRC20 / BEP20 / TON)",
+        createWithdrawBtn: "Create Withdrawal Request",
+        myWithdrawalsTitle: "My Withdrawals",
+        noWithdrawals: "No withdrawal requests created yet.",
+        inviteTitle: "Invite Friends",
+        inviteDesc: "Earn a fixed <b>🥈 250 + 🪙 1</b> reward for every friend who signs up with your link.",
+        invitedCountLabel: "Invited friends:",
+        inviteBtn: "Invite a Friend",
+        wdPaid: "Paid",
+        wdApproved: "Approved",
+        wdRejected: "Rejected (Refunded)",
+        wdPending: "Pending",
+        shareInviteText: "Join DirtRush, dig with heavy machines, and grow together!",
+        machines: {
+          mini_excavator: "Mini Excavator",
+          loader: "Wheel Loader",
+          crawler: "Crawler Excavator",
+          dump_truck: "Mining Dump Truck",
+          mega_digger: "Mega Mining Excavator"
+        },
+        tasks: {
+          first_machine: "Buy Your First Machine",
+          collect_soil: "Transfer 200 Dirt to Depot",
+          sell_soil: "Sell 100 Dirt",
+          invite_friend: "Invite a Friend"
+        }
+      }
+    };
+
+    function detectInitialLang() {
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved === "tr" || saved === "en") return saved;
+      } catch {}
+
+      const tg = window.Telegram && window.Telegram.WebApp;
+      const tgLang = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code
+        ? String(tg.initDataUnsafe.user.language_code).toLowerCase()
+        : "";
+      if (tgLang) {
+        return tgLang.startsWith("tr") ? "tr" : "en";
+      }
+
+      const navLang = String(navigator.language || "").toLowerCase();
+      return navLang.startsWith("tr") ? "tr" : "en";
+    }
+
+    let currentLang = detectInitialLang();
+    document.documentElement.lang = currentLang;
+
+    function t(key, params = {}) {
+      const dict = I18N[currentLang] || I18N.en;
+      const parts = key.split(".");
+      let val = dict;
+      for (const p of parts) {
+        val = val && val[p] !== undefined ? val[p] : undefined;
+      }
+      if (val === undefined) {
+        let fb = I18N.en;
+        for (const p of parts) {
+          fb = fb && fb[p] !== undefined ? fb[p] : undefined;
+        }
+        val = fb !== undefined ? fb : key;
+      }
+      if (typeof val !== "string") return val;
+      return val.replace(/\{(\w+)\}/g, (_, k) => (params[k] !== undefined ? params[k] : `{${k}}`));
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === "tr" ? "en" : "tr";
+      document.documentElement.lang = currentLang;
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+      } catch {}
+      render();
+    }
 
     const CRYPTO_OPTIONS = [
       {
@@ -1436,18 +1760,18 @@
     const PRESET_USD_AMOUNTS = [3, 5, 10, 25];
 
     const MACHINES = [
-      { id: "mini_excavator", name: "Mini Ekskavatör", icon: "🚜", hourlySoil: 42, cost: 1000 },
-      { id: "loader", name: "Loder (Yükleyici)", icon: "🛞", hourlySoil: 221, cost: 5000 },
-      { id: "crawler", name: "Paletli Kazıcı", icon: "🏗️", hourlySoil: 1150, cost: 25000 },
-      { id: "dump_truck", name: "Kaya Kamionu", icon: "🚚", hourlySoil: 5900, cost: 100000 },
-      { id: "mega_digger", name: "Dev Maden Ekskavatörü", icon: "⚙️", hourlySoil: 30000, cost: 500000 }
+      { id: "mini_excavator", icon: "🚜", hourlySoil: 42, cost: 1000 },
+      { id: "loader", icon: "🛞", hourlySoil: 221, cost: 5000 },
+      { id: "crawler", icon: "🏗️", hourlySoil: 1150, cost: 25000 },
+      { id: "dump_truck", icon: "🚚", hourlySoil: 5900, cost: 100000 },
+      { id: "mega_digger", icon: "⚙️", hourlySoil: 30000, cost: 500000 }
     ];
 
     const TASKS = [
-      { id: "first_machine", tab: "daily", icon: "🚜", title: "İlk İş Makineni Al", target: 1, rewardSilver: 500, rewardGold: 0 },
-      { id: "collect_soil", tab: "daily", icon: "🪨", title: "Depoya 200 Toprak Aktar", target: 200, rewardSilver: 400, rewardGold: 0 },
-      { id: "sell_soil", tab: "weekly", icon: "💰", title: "100 Toprak Satışı Yap", target: 100, rewardSilver: 0, rewardGold: 2 },
-      { id: "invite_friend", tab: "special", icon: "👥", title: "Arkadaşını Davet Et", target: 1, rewardSilver: 250, rewardGold: 1 }
+      { id: "first_machine", tab: "daily", icon: "🚜", target: 1, rewardSilver: 500, rewardGold: 0 },
+      { id: "collect_soil", tab: "daily", icon: "🪨", target: 200, rewardSilver: 400, rewardGold: 0 },
+      { id: "sell_soil", tab: "weekly", icon: "💰", target: 100, rewardSilver: 0, rewardGold: 2 },
+      { id: "invite_friend", tab: "special", icon: "👥", target: 1, rewardSilver: 250, rewardGold: 1 }
     ];
 
     let activeTab = "home";
@@ -1481,7 +1805,7 @@
       user: {
         telegram_user_id: null,
         username: null,
-        first_name: "Operatör",
+        first_name: null,
         gold: 0,
         silver: 2000,
         field_soil: 0,
@@ -1505,6 +1829,10 @@
       referralCount: 0
     };
 
+    function getLocale() {
+      return currentLang === "tr" ? "tr-TR" : "en-US";
+    }
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
@@ -1514,11 +1842,11 @@
     }
 
     function formatNum(n) {
-      return Math.floor(Number(n || 0)).toLocaleString("tr-TR");
+      return Math.floor(Number(n || 0)).toLocaleString(getLocale());
     }
 
     function formatDecimal(n) {
-      return Number(n || 0).toLocaleString("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      return Number(n || 0).toLocaleString(getLocale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     }
 
     function formatUsd(n) {
@@ -1573,7 +1901,7 @@
         scene.classList.add("active");
         scene.style.setProperty("--dig-speed", getDigSpeedSeconds());
       }
-      showToast("⚡ Hidrolik Turbo Aktif! Kepçe maksimum tempoda!");
+      showToast(t("toastTurbo"));
     }
 
     function getLiveFieldSoil() {
@@ -1614,7 +1942,7 @@
     function handleStartGameFromMachinesPopup() {
       markOnboardingCompleted();
       render();
-      showToast("Dirt Rush'a hoş geldin! İlk iş makineni seçip kazıma başlayabilirsin.");
+      showToast(t("toastWelcomeStart"));
     }
 
     function getTaskProgress(task) {
@@ -1649,7 +1977,7 @@
         : "";
 
       if (!initData) {
-        showToast("Lütfen bu uygulamayı Telegram üzerinden aç.");
+        showToast(t("toastOpenTelegram"));
         return null;
       }
 
@@ -1670,14 +1998,14 @@
           body: JSON.stringify({
             action,
             initData,
-            payload: { startParam, ...payload }
+            payload: { startParam, lang: currentLang, ...payload }
           })
         });
         clearTimeout(timeoutId);
 
         const data = await res.json();
         if (!res.ok) {
-          showToast(data.error || "Sunucu ile bağlantı kurulamadı.");
+          showToast(data.error || t("toastServerErr"));
           return null;
         }
         if (data.user) {
@@ -1697,9 +2025,9 @@
         return data;
       } catch (err) {
         if (err && err.name === "AbortError") {
-          showToast("Sunucu yanıtı gecikti, tekrar dene.");
+          showToast(t("toastTimeout"));
         } else {
-          showToast("Sunucu ile bağlantı kurulamadı.");
+          showToast(t("toastServerErr"));
         }
         return null;
       } finally {
@@ -1732,7 +2060,7 @@
           movedSoil: addedSoil
         };
         render();
-        showToast(`Depoya ${formatNum(addedSoil)} toprak aktarıldı (satış için en az 100 toprak gerekli).`);
+        showToast(t("toastMovedOnly", { soil: formatNum(addedSoil) }));
         return;
       }
 
@@ -1750,13 +2078,13 @@
       };
 
       render();
-      showToast(`Satıldı! +🪙 ${formatNum(earnedGold)} Altın ve +🥈 ${formatNum(earnedSilver)} Gümüş!`);
+      showToast(t("toastSold", { gold: formatNum(earnedGold), silver: formatNum(earnedSilver) }));
     }
 
     async function claim4hBonus() {
       const res = await callApi("claim_4h_bonus");
       if (res) {
-        showToast("4 saatlik hediye alındı (+150 Gümüş)!");
+        showToast(t("toast4hClaimed"));
       }
     }
 
@@ -1771,21 +2099,21 @@
       if (res) {
         quantities[machineId] = 1;
         markOnboardingCompleted();
-        showToast("İş makinesi filoya eklendi!");
+        showToast(t("toastMachineBought"));
       }
     }
 
     async function upgradeDepotCapacity() {
       const res = await callApi("upgrade_depot");
       if (res) {
-        showToast("Depo kapasitesi +500 artırıldı!");
+        showToast(t("toastDepotUpgraded"));
       }
     }
 
     async function claimTask(taskId) {
       const res = await callApi("claim_task", { taskId });
       if (res) {
-        showToast("Görev ödülü alındı!");
+        showToast(t("toastTaskClaimed"));
       }
     }
 
@@ -1793,14 +2121,14 @@
       const claimedList = Array.isArray(serverState.user.claimed_tasks) ? serverState.user.claimed_tasks : [];
       if (claimedList.length < TASKS.length || chestClaimed) return;
       chestClaimed = true;
-      showToast("Özel Sandık açıldı!");
+      showToast(t("toastChestOpened"));
       render();
     }
 
     function copyText(text, label) {
       if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
         navigator.clipboard.writeText(text).then(() => {
-          showToast(`${label} kopyalandı.`);
+          showToast(t("toastCopied", { label }));
         }).catch(() => {});
       }
     }
@@ -1824,12 +2152,12 @@
       const silverEl = document.getElementById("topup-silver-preview");
       if (!silverEl) return;
       const silver = selectedUsdAmount > 0 ? Math.floor(selectedUsdAmount * USD_TO_SILVER_RATE) : 0;
-      silverEl.textContent = `🥈 ${formatNum(silver)} Gümüş`;
+      silverEl.textContent = `🥈 ${t("silverUnit", { n: formatNum(silver) })}`;
     }
 
     function goToCoinStep() {
       if (!Number.isFinite(selectedUsdAmount) || selectedUsdAmount <= 0) {
-        showToast("Geçerli bir USD tutarı gir.");
+        showToast(t("toastInvalidUsd"));
         return;
       }
       shopStep = "coin";
@@ -1862,11 +2190,11 @@
       const coin = getSelectedCrypto();
 
       if (!Number.isFinite(selectedUsdAmount) || selectedUsdAmount <= 0) {
-        showToast("Geçerli bir USD tutarı gir.");
+        showToast(t("toastInvalidUsd"));
         return;
       }
       if (txid.length < 6) {
-        showToast("Geçerli bir İşlem Hash / TXID gir.");
+        showToast(t("toastInvalidTxid"));
         return;
       }
 
@@ -1877,7 +2205,7 @@
       });
       if (res) {
         shopStep = "amount";
-        showToast("Yatırım bildirimi kaydedildi.");
+        showToast(t("toastDepositSaved"));
       }
     }
 
@@ -1891,21 +2219,21 @@
       const walletAddress = walEl ? walEl.value.trim() : "";
 
       if (!Number.isFinite(goldAmount) || goldAmount < MIN_WITHDRAW_GOLD) {
-        showToast("En az 2 Altın çekebilirsin.");
+        showToast(t("toastMinWithdraw"));
         return;
       }
       if (Number(serverState.user.gold || 0) < goldAmount) {
-        showToast("Yetersiz Altın bakiyesi.");
+        showToast(t("toastInsufficientGold"));
         return;
       }
       if (walletAddress.length < 15) {
-        showToast("Geçerli bir cüzdan adresi gir.");
+        showToast(t("toastInvalidWallet"));
         return;
       }
 
       const res = await callApi("request_withdrawal", { goldAmount, network, walletAddress });
       if (res) {
-        showToast("Çekim talebi oluşturuldu.");
+        showToast(t("toastWithdrawCreated"));
       }
     }
 
@@ -1936,7 +2264,7 @@
       const shareTargetUrl = `${APP_URL}?startapp=ref_${userId}`;
       const shareUrl =
         `https://t.me/share/url?url=${encodeURIComponent(shareTargetUrl)}` +
-        `&text=${encodeURIComponent("DirtRush'a gel, iş makineleriyle toprak kazıp birlikte büyütelim!")}`;
+        `&text=${encodeURIComponent(t("shareInviteText"))}`;
 
       if (tg && typeof tg.openTelegramLink === "function") {
         tg.openTelegramLink(shareUrl);
@@ -1946,10 +2274,10 @@
     }
 
     function getWithdrawStatusLabel(status) {
-      if (status === "paid") return "Ödendi";
-      if (status === "approved") return "Onaylandı";
-      if (status === "rejected") return "Reddedildi (İade Edildi)";
-      return "Onay Bekliyor";
+      if (status === "paid") return t("wdPaid");
+      if (status === "approved") return t("wdApproved");
+      if (status === "rejected") return t("wdRejected");
+      return t("wdPending");
     }
 
     function renderWelcomePopup() {
@@ -1960,14 +2288,12 @@
         root.innerHTML = `
           <div class="welcome-modal-backdrop" role="dialog" aria-modal="true">
             <div class="welcome-modal-card">
-              <div class="welcome-modal-badge">BAŞLANGIÇ REHBERİ • ADIM 1/2</div>
+              <div class="welcome-modal-badge">${t("step1Badge")}</div>
               <div class="welcome-modal-icon">🏗️</div>
-              <div class="welcome-modal-title">Dirt Rush</div>
-              <p class="welcome-modal-text">
-                Dirt Rush oyununa hoşgeldin bu oyunda gerçek para kazanmak için öncelikle bir iş makinesi almalıyız.
-              </p>
+              <div class="welcome-modal-title">${t("step1Title")}</div>
+              <p class="welcome-modal-text">${t("step1Text")}</p>
               <button type="button" class="welcome-modal-btn" onclick="handleWelcomeContinue()">
-                Devam Et ›
+                ${t("step1Btn")}
               </button>
             </div>
           </div>
@@ -1979,14 +2305,12 @@
         root.innerHTML = `
           <div class="welcome-modal-backdrop" role="dialog" aria-modal="true">
             <div class="welcome-modal-card">
-              <div class="welcome-modal-badge">BAŞLANGIÇ REHBERİ • ADIM 2/2</div>
+              <div class="welcome-modal-badge">${t("step2Badge")}</div>
               <div class="welcome-modal-icon">🚜</div>
-              <div class="welcome-modal-title">İş Makineleri & Kazım</div>
-              <p class="welcome-modal-text">
-                buradan iş makinesi alarak toprak kazma gücünü geliştirmelisin her kazılan toprak sana oyun içi para ve gerçek para kazandırır.
-              </p>
+              <div class="welcome-modal-title">${t("step2Title")}</div>
+              <p class="welcome-modal-text">${t("step2Text")}</p>
               <button type="button" class="welcome-modal-btn" onclick="handleStartGameFromMachinesPopup()">
-                Oyuna Başla ✓
+                ${t("step2Btn")}
               </button>
             </div>
           </div>
@@ -2002,11 +2326,24 @@
       const level = Math.max(1, 1 + totalMachines);
       const xpPct = Math.min(100, 20 + ((Math.floor(getLiveFieldSoil()) % 100) * 0.8));
 
-      document.getElementById("user-name").textContent = serverState.user.first_name || "Operatör";
+      document.getElementById("user-name").textContent = serverState.user.first_name || t("defaultUser");
       document.getElementById("lvl-badge").textContent = `Lv.${level}`;
       document.getElementById("xp-fill").style.width = `${xpPct}%`;
       document.getElementById("silver-balance").textContent = formatNum(serverState.user.silver);
       document.getElementById("gold-balance").textContent = formatNum(serverState.user.gold);
+      document.getElementById("silver-pill").title = t("silverTitle");
+      document.getElementById("gold-pill").title = t("goldTitle");
+
+      const langBtn = document.getElementById("lang-toggle-btn");
+      if (langBtn) {
+        langBtn.textContent = currentLang === "tr" ? "🌐 EN" : "🌐 TR";
+      }
+
+      document.getElementById("nav-tasks").textContent = t("navTasks");
+      document.getElementById("nav-machines").textContent = t("navMachines");
+      document.getElementById("nav-home").textContent = t("navHome");
+      document.getElementById("nav-market").textContent = t("navMarket");
+      document.getElementById("nav-withdraw").textContent = t("navWithdraw");
 
       const mBadge = document.getElementById("nav-machines-badge");
       mBadge.style.display = totalMachines === 0 ? "inline-block" : "none";
@@ -2043,11 +2380,15 @@
       }
       if (fieldEl) {
         const turboTag = isTurboMode() ? " 🔥TURBO" : "";
-        fieldEl.textContent = `🪨 Saha: +${formatDecimal(m.liveField)} (⚡ ${formatNum(hourly)}/sa${turboTag})`;
+        fieldEl.textContent = t("fieldStatus", {
+          field: formatDecimal(m.liveField),
+          hourly: formatNum(hourly),
+          turbo: turboTag
+        });
       }
       if (timerEl) {
         const rem4h = get4hRemainingMs();
-        timerEl.textContent = rem4h > 0 ? formatDuration(rem4h) : "Hazır! +150";
+        timerEl.textContent = rem4h > 0 ? formatDuration(rem4h) : t("readyGift");
       }
     }
 
@@ -2064,8 +2405,12 @@
         ? `
           <div class="sale-result-banner">
             ${lastSaleSummary.soldSoil > 0
-              ? `✅ ${formatNum(lastSaleSummary.soldSoil)} Toprak Satıldı → Kazandığın: <b>🪙 +${formatNum(lastSaleSummary.earnedGold)} Altın</b> ve <b>🥈 +${formatNum(lastSaleSummary.earnedSilver)} Gümüş</b>`
-              : `📦 Depoya ${formatNum(lastSaleSummary.movedSoil)} Toprak aktarıldı (satış için en az 100 toprak gerekli).`
+              ? t("saleBannerSold", {
+                  sold: formatNum(lastSaleSummary.soldSoil),
+                  gold: formatNum(lastSaleSummary.earnedGold),
+                  silver: formatNum(lastSaleSummary.earnedSilver)
+                })
+              : t("saleBannerMoved", { moved: formatNum(lastSaleSummary.movedSoil) })
             }
           </div>
         `
@@ -2102,7 +2447,6 @@
 
             <rect x="0" y="0" width="360" height="205" fill="url(#skyGrad)" />
 
-            <!-- Uzak Şantiye Silüeti ve Vinçler -->
             <rect x="16" y="122" width="22" height="86" rx="2" fill="#60a5fa" opacity="0.58" />
             <rect x="42" y="96" width="26" height="112" rx="2" fill="#3b82f6" opacity="0.52" />
             <line x1="88" y1="50" x2="88" y2="205" stroke="#1e40af" stroke-width="3" opacity="0.55" />
@@ -2113,48 +2457,32 @@
             <line x1="238" y1="72" x2="332" y2="72" stroke="#1e40af" stroke-width="2.5" opacity="0.55" />
             <line x1="296" y1="58" x2="252" y2="72" stroke="#1e40af" stroke-width="1.5" opacity="0.45" />
 
-            <!-- Toprak Katmanları & Kazı Çukuru -->
             <path d="M 0 198 Q 110 182 220 198 T 360 194 L 360 365 L 0 365 Z" fill="url(#earthTopGrad)" />
             <path d="M 0 218 Q 140 202 270 218 T 360 214 L 360 365 L 0 365 Z" fill="url(#earthDeepGrad)" />
             <ellipse cx="140" cy="210" rx="60" ry="14" fill="#78350f" />
             <ellipse cx="174" cy="213" rx="34" ry="9" fill="#ea580c" opacity="0.7" />
 
-            <!-- Egzoz Dumanı -->
             <circle class="exhaust-puff exhaust-a" cx="256" cy="134" r="6" fill="#e2e8f0" />
-
-            <!-- Toz Bulutları -->
             <circle class="dust-puff dust-a" cx="130" cy="200" r="10" fill="#fef3c7" />
             <circle class="dust-puff dust-b" cx="158" cy="202" r="9" fill="#fde68a" />
 
-            <!-- Uçuşan Toprak Parçaları -->
             <circle class="soil-clod clod-a" cx="132" cy="194" r="5.5" fill="#fbbf24" />
             <circle class="soil-clod clod-b" cx="154" cy="192" r="4.8" fill="#f59e0b" />
             <circle class="soil-clod clod-c" cx="142" cy="188" r="4.2" fill="#fef08a" />
             <circle class="soil-clod clod-d" cx="122" cy="196" r="4.5" fill="#ea580c" />
 
-            <!-- Kazı Kıvılcımları -->
             <polygon class="spark-dot spark-a" points="116,192 119,185 122,192 129,195 122,198 119,205 116,198 109,195" fill="#fef08a" />
             <polygon class="spark-dot spark-b" points="148,190 150,185 152,190 157,192 152,194 150,199 148,194 143,192" fill="#ffffff" />
 
-            <!-- Dinamik Ekskavatör Gövdesi + Hidrolik Pistonlar + Kepçe -->
             <g class="excavator-chassis">
-              <!-- Egzoz Borusu -->
               <rect x="253" y="135" width="6" height="15" rx="2" fill="#334155" stroke="#0f172a" stroke-width="1.2" />
-
-              <!-- Ana Gövde -->
               <rect x="198" y="148" width="76" height="28" rx="8" fill="#f59e0b" stroke="#7c2d12" stroke-width="2" />
               <path d="M 202 162 L 270 162" stroke="#7c2d12" stroke-width="2.5" opacity="0.55" />
-
-              <!-- Kabin -->
               <rect x="218" y="132" width="38" height="17" rx="4" fill="#bae6fd" stroke="#1e293b" stroke-width="1.6" />
               <line x1="225" y1="135" x2="221" y2="146" stroke="#ffffff" stroke-width="2" opacity="0.75" />
-
-              <!-- Tepe Çalışma Işığı (Beacon) -->
               <circle class="beacon-ring" cx="242" cy="130" r="7" fill="none" stroke="#fde047" stroke-width="2" />
               <circle class="beacon-glow" cx="242" cy="130" r="11" fill="url(#beaconLight)" />
               <rect x="239" y="127" width="6" height="5" rx="1.5" fill="#f97316" stroke="#7c2d12" stroke-width="1" />
-
-              <!-- Palet Takımı -->
               <rect x="190" y="176" width="92" height="18" rx="9" fill="#1e293b" stroke="#94a3b8" stroke-width="1.6" />
               <circle cx="203" cy="185" r="5.5" fill="#cbd5e1" />
               <circle cx="225" cy="185" r="4.5" fill="#94a3b8" />
@@ -2163,23 +2491,17 @@
             </g>
 
             <g class="boom-assembly">
-              <!-- Ana Bom Kolu -->
               <line x1="204" y1="158" x2="156" y2="124" stroke="url(#boomMetal)" stroke-width="9" stroke-linecap="round" />
-              <!-- Hidrolik Piston -->
               <line x1="196" y1="169" x2="154" y2="142" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round" />
               <circle cx="204" cy="158" r="4.5" fill="#334155" stroke="#fde047" stroke-width="1.2" />
 
               <g class="stick-assembly">
-                <!-- Arm / Stick Kolu -->
                 <line x1="156" y1="124" x2="144" y2="176" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" />
                 <circle cx="156" cy="124" r="4" fill="#334155" stroke="#fde047" stroke-width="1.2" />
 
                 <g class="bucket-assembly">
-                  <!-- Kepçe Kovası -->
                   <path d="M 144 176 L 116 179 L 112 197 L 142 199 L 150 185 Z" fill="#475569" stroke="#f8fafc" stroke-width="1.9" stroke-linejoin="round" />
-                  <!-- Kepçe Dişleri -->
                   <path d="M 116 179 L 106 185 L 112 197" fill="none" stroke="#fde047" stroke-width="2.4" stroke-linecap="round" />
-                  <!-- Kovadaki Toprak Yığını -->
                   <path class="bucket-soil" d="M 117 177 Q 132 162 145 175 L 140 181 L 117 181 Z" fill="#b45309" />
                 </g>
               </g>
@@ -2189,25 +2511,25 @@
           <div class="scene-overlay-top">
             <div class="logo-center-wrap">
               <div class="main-logo">DIRT<span class="rush">RUSH</span></div>
-              <div class="logo-subtitle-pill">Kaz, İnşa Et, Zirveye Çık!</div>
+              <div class="logo-subtitle-pill">${t("subtitlePill")}</div>
             </div>
 
             <div class="side-widgets-row">
               <div class="left-stack">
                 <button type="button" class="widget-card" onclick="event.stopPropagation();claim4hBonus();">
                   <div class="widget-icon">🎁</div>
-                  <div class="widget-title">Günlük Hediye</div>
-                  <div id="gift-timer-sub" class="widget-sub">${rem4h > 0 ? formatDuration(rem4h) : "Hazır! +150"}</div>
+                  <div class="widget-title">${t("dailyGift")}</div>
+                  <div id="gift-timer-sub" class="widget-sub">${rem4h > 0 ? formatDuration(rem4h) : t("readyGift")}</div>
                 </button>
                 <button type="button" class="widget-card" onclick="event.stopPropagation();switchTab('tasks');">
                   <div class="widget-icon">📅</div>
-                  <div class="widget-title">Görevler</div>
-                  <div class="widget-sub">${TASKS.length} Görev</div>
+                  <div class="widget-title">${t("tasksCard")}</div>
+                  <div class="widget-sub">${t("tasksCount", { n: TASKS.length })}</div>
                 </button>
               </div>
 
               <button type="button" class="zone-signboard" onclick="event.stopPropagation();switchTab('machines');">
-                <div class="zone-sign-title">Seviye ${zoneLevel}<br />Yeni Bölge<br />Açıldı!</div>
+                <div class="zone-sign-title">${t("zoneSign", { lvl: zoneLevel })}</div>
               </button>
             </div>
           </div>
@@ -2215,7 +2537,7 @@
           <div class="scene-overlay-bottom" onclick="event.stopPropagation()">
             <div class="live-depot-box">
               <div class="live-depot-top">
-                <span>📦 Depo Doluluğu</span>
+                <span>${t("depotFullness")}</span>
                 <span id="live-depot-count">${formatDecimal(m.combinedSoil)} / ${formatNum(m.depotCap)}</span>
                 <span id="live-depot-pct" class="live-depot-pct">%${m.fillPct.toFixed(1)}</span>
               </div>
@@ -2223,8 +2545,12 @@
                 <div id="live-depot-fill" class="live-depot-fill" style="width:${m.fillPct.toFixed(2)}%"></div>
               </div>
               <div class="live-depot-sub">
-                <span id="live-field-added">🪨 Saha: +${formatDecimal(m.liveField)} (⚡ ${formatNum(hourly)}/sa${isTurboMode() ? " 🔥TURBO" : ""})</span>
-                <span>100 Toprak = 🪙 1 + 🥈 1</span>
+                <span id="live-field-added">${t("fieldStatus", {
+                  field: formatDecimal(m.liveField),
+                  hourly: formatNum(hourly),
+                  turbo: isTurboMode() ? " 🔥TURBO" : ""
+                })}</span>
+                <span>${t("exchangeRateShort")}</span>
               </div>
             </div>
           </div>
@@ -2232,8 +2558,8 @@
 
         <div class="blue-panel">
           <div class="section-title">
-            <span>📦 Depo & Satış Kontrolü</span>
-            <span class="muted">Kapasite: <b>${formatNum(m.depotCap)}</b></span>
+            <span>${t("depotControlTitle")}</span>
+            <span class="muted">${t("capacityLabel")} <b>${formatNum(m.depotCap)}</b></span>
           </div>
 
           <div class="depot-action-grid">
@@ -2243,7 +2569,7 @@
               ${isBusy ? "disabled" : ""}
               onclick="dumpAndSellDepot()"
             >
-              💰 Depoyu Boşalt & Sat
+              ${t("dumpAndSellBtn")}
             </button>
             <button
               type="button"
@@ -2251,7 +2577,7 @@
               ${!canUpgrade ? "disabled" : ""}
               onclick="upgradeDepotCapacity()"
             >
-              ⬆️ Depoyu Yükselt (+500 • 🥈 500)
+              ${t("upgradeDepotBtn")}
             </button>
           </div>
 
@@ -2259,12 +2585,12 @@
 
           <div class="home-mini-grid">
             <button type="button" class="home-mini-card" onclick="switchTab('machines')">
-              <span class="muted">Aktif Filo</span>
-              <b>🚜 ${formatNum(totalMachines)} Makine</b>
+              <span class="muted">${t("activeFleet")}</span>
+              <b>🚜 ${t("machinesUnit", { n: formatNum(totalMachines) })}</b>
             </button>
             <button type="button" class="home-mini-card" onclick="switchTab('withdraw')">
-              <span class="muted">Altın Çekimi</span>
-              <b>💸 ${formatNum(serverState.user.gold)} Altın</b>
+              <span class="muted">${t("goldWithdrawCard")}</span>
+              <b>💸 ${t("goldUnit", { n: formatNum(serverState.user.gold) })}</b>
             </button>
           </div>
         </div>
@@ -2286,7 +2612,7 @@
             <div class="quest-left">
               <div class="quest-icon-box">${task.icon}</div>
               <div>
-                <div class="quest-title">${task.title}</div>
+                <div class="quest-title">${t("tasks." + task.id)}</div>
                 <div class="quest-prog">(${formatNum(prog)} / ${formatNum(task.target)})</div>
               </div>
             </div>
@@ -2302,7 +2628,7 @@
               ${(claimed || isBusy) ? "disabled" : ""}
               onclick="${done ? `claimTask('${task.id}')` : `switchTab('${task.id === "first_machine" ? "machines" : task.id === "invite_friend" ? "withdraw" : "home"}')`}"
             >
-              ${claimed ? "Alındı" : done ? "Ödülü Al" : "Git »"}
+              ${claimed ? t("claimedBtn") : done ? t("claimBtn") : t("goBtn")}
             </button>
           </div>
         `;
@@ -2314,18 +2640,18 @@
 
       return `
         <div class="blue-panel">
-          <div class="panel-header-title"><span>🏆</span><span>Görevler</span></div>
+          <div class="panel-header-title"><span>🏆</span><span>${t("tasksTitle")}</span></div>
 
           <div class="subtabs-3">
             <button type="button" class="subtab-btn ${taskSubTab === "daily" ? "active" : ""}" onclick="taskSubTab='daily';render();">
-              Günlük
+              ${t("subDaily")}
               <span class="badge-count">${TASKS.filter(x => x.tab === "daily").length}</span>
             </button>
             <button type="button" class="subtab-btn ${taskSubTab === "weekly" ? "active" : ""}" onclick="taskSubTab='weekly';render();">
-              Haftalık
+              ${t("subWeekly")}
             </button>
             <button type="button" class="subtab-btn ${taskSubTab === "special" ? "active" : ""}" onclick="taskSubTab='special';render();">
-              Özel
+              ${t("subSpecial")}
             </button>
           </div>
 
@@ -2334,7 +2660,7 @@
           <div class="chest-footer-bar">
             <div class="widget-icon">🎁</div>
             <div class="chest-mid">
-              <div class="chest-bar-title">Tüm görevleri tamamla Özel Sandık kazan!</div>
+              <div class="chest-bar-title">${t("chestTitle")}</div>
               <div class="chest-prog-track">
                 <div class="chest-prog-fill" style="width:${chestPct}%"></div>
               </div>
@@ -2345,7 +2671,7 @@
               ${!canOpenChest ? "disabled" : ""}
               onclick="claimSpecialChest()"
             >
-              ${chestClaimed ? "Açıldı" : `${completedCount}/${TASKS.length}`}
+              ${chestClaimed ? t("chestOpened") : `${completedCount}/${TASKS.length}`}
             </button>
           </div>
         </div>
@@ -2365,21 +2691,21 @@
             <div class="machine-left">
               <div class="machine-icon">${m.icon}</div>
               <div>
-                <div class="machine-name">${m.name}</div>
+                <div class="machine-name">${t("machines." + m.id)}</div>
                 <div class="machine-meta">
-                  Saatlik: <b>${formatNum(m.hourlySoil)}</b> toprak • Birim: 🥈 <b>${formatNum(m.cost)}</b>
+                  ${t("hourlySoilLabel")} <b>${formatNum(m.hourlySoil)}</b> ${t("soilPerHour")} • ${t("unitCostLabel")} 🥈 <b>${formatNum(m.cost)}</b>
                 </div>
-                <div class="machine-owned">Sahip olunan: ${owned}</div>
+                <div class="machine-owned">${t("ownedLabel")} ${owned}</div>
               </div>
             </div>
             <div class="machine-right">
               <div class="qty-row">
                 <button class="secondary qty-btn" type="button" ${isBusy ? "disabled" : ""} onclick="changeQty('${m.id}', -1)">-</button>
-                <span class="qty-val">${qty} adet</span>
+                <span class="qty-val">${t("qtyUnit", { n: qty })}</span>
                 <button class="secondary qty-btn" type="button" ${isBusy ? "disabled" : ""} onclick="changeQty('${m.id}', 1)">+</button>
               </div>
               <button type="button" ${!canAfford ? "disabled" : ""} onclick="buyMachine('${m.id}')">
-                Al (🥈 ${formatNum(totalCost)})
+                ${t("buyBtn", { cost: formatNum(totalCost) })}
               </button>
             </div>
           </div>
@@ -2388,7 +2714,7 @@
 
       return `
         <div class="blue-panel">
-          <div class="panel-header-title"><span>🚜</span><span>Makineler</span></div>
+          <div class="panel-header-title"><span>🚜</span><span>${t("machinesTitle")}</span></div>
           ${rowsHtml}
         </div>
       `;
@@ -2412,26 +2738,26 @@
 
         flowHtml = `
           <div class="section-title">
-            <span>BAKİYE YÜKLEME</span>
+            <span>${t("topupTitle")}</span>
             <span class="muted">$1 = 10,000 🥈</span>
           </div>
-          <div class="stat-label">TUTAR SEÇ (USD):</div>
+          <div class="stat-label">${t("selectUsdLabel")}</div>
           <input
             id="topup-usd-input"
             type="number"
             step="any"
             min="0.01"
             value="${selectedUsdAmount || ""}"
-            placeholder="Özel USD tutarı (ör. 3)"
+            placeholder="${t("customUsdPlaceholder")}"
             oninput="onTopupUsdInput()"
           />
           <div class="preset-grid">${presetsHtml}</div>
           <div class="summary-panel">
-            <div class="stat-label">ALACAĞIN:</div>
-            <div id="topup-silver-preview" class="summary-big">🥈 ${formatNum(silverPreview)} Gümüş</div>
+            <div class="stat-label">${t("youWillGetLabel")}</div>
+            <div id="topup-silver-preview" class="summary-big">🥈 ${t("silverUnit", { n: formatNum(silverPreview) })}</div>
           </div>
           <button type="button" class="pay-btn" style="width:100%" ${isBusy ? "disabled" : ""} onclick="goToCoinStep()">
-            ÖDE (${formatUsd(selectedUsdAmount)})
+            ${t("payBtn", { amount: formatUsd(selectedUsdAmount) })}
           </button>
         `;
       } else if (shopStep === "coin") {
@@ -2447,7 +2773,7 @@
 
         flowHtml = `
           <div class="section-title">
-            <span>KRİPTO PARA SEÇ</span>
+            <span>${t("selectCoinTitle")}</span>
             <button type="button" class="secondary small-btn" onclick="setShopStep('amount')">← ${formatUsd(selectedUsdAmount)}</button>
           </div>
           <div class="coin-grid">${coinsHtml}</div>
@@ -2455,27 +2781,27 @@
       } else {
         flowHtml = `
           <div class="section-title">
-            <span>KRİPTO PARAYI GÖNDER</span>
+            <span>${t("sendCoinTitle")}</span>
             <span class="muted">${activeCoin.coinName} • ${activeCoin.networkShort}</span>
           </div>
           <div class="wallet-box">
-            <div class="stat-label">CÜZDAN ADRESİ • ${activeCoin.network}</div>
+            <div class="stat-label">${t("walletAddrLabel", { network: activeCoin.network })}</div>
             <div class="copy-field">
               <span class="copy-code">${activeCoin.address}</span>
-              <button type="button" class="secondary small-btn" onclick="copyText('${activeCoin.address}', '${activeCoin.network}')">Kopyala</button>
+              <button type="button" class="secondary small-btn" onclick="copyText('${activeCoin.address}', '${activeCoin.network}')">${t("copyBtn")}</button>
             </div>
           </div>
           <div class="wallet-box">
-            <div class="stat-label">TUTAR (USD) • ${activeCoin.networkShort}</div>
+            <div class="stat-label">${t("amountUsdLabel", { net: activeCoin.networkShort })}</div>
             <div class="copy-field">
               <span class="copy-code"><b>${selectedUsdAmount} USD</b> (🥈 ${formatNum(silverPreview)})</span>
-              <button type="button" class="secondary small-btn" onclick="copyText('${selectedUsdAmount}', 'USD')">Kopyala</button>
+              <button type="button" class="secondary small-btn" onclick="copyText('${selectedUsdAmount}', 'USD')">${t("copyBtn")}</button>
             </div>
           </div>
           <div class="input-group">
-            <input id="deposit-txid" type="text" placeholder="İşlem Hash / TXID" />
-            <button type="button" ${isBusy ? "disabled" : ""} onclick="submitDepositRequest()">Yatırım Bildirimi Gönder</button>
-            <button type="button" class="secondary" onclick="setShopStep('coin')">Başka ağ / coin seç</button>
+            <input id="deposit-txid" type="text" placeholder="${t("txidPlaceholder")}" />
+            <button type="button" ${isBusy ? "disabled" : ""} onclick="submitDepositRequest()">${t("submitDepositBtn")}</button>
+            <button type="button" class="secondary" onclick="setShopStep('coin')">${t("otherCoinBtn")}</button>
           </div>
         `;
       }
@@ -2487,20 +2813,20 @@
                 <b>$${r.usd_amount} → 🥈 ${formatNum(r.estimated_silver)}</b>
                 <div class="muted">${r.network}</div>
                 <div class="muted">TXID: ${r.txid}</div>
-                <div class="muted"><b>${r.status === "approved" ? "Onaylandı" : "Onay Bekliyor"}</b></div>
+                <div class="muted"><b>${r.status === "approved" ? t("approvedStatus") : t("pendingStatus")}</b></div>
               </div>
-              <button class="secondary small-btn" type="button" onclick="sendDepositReceiptToAdmin(${idx})">İlet</button>
+              <button class="secondary small-btn" type="button" onclick="sendDepositReceiptToAdmin(${idx})">${t("forwardBtn")}</button>
             </div>
           `).join("")
-        : `<p class="muted">Henüz yatırım bildirimi göndermedin.</p>`;
+        : `<p class="muted">${t("noDeposits")}</p>`;
 
       return `
         <div class="blue-panel">
-          <div class="panel-header-title"><span>🏪</span><span>Market</span></div>
+          <div class="panel-header-title"><span>🏪</span><span>${t("marketTitle")}</span></div>
           ${flowHtml}
         </div>
         <div class="blue-panel">
-          <div class="section-title"><span>Yatırım Bildirimlerim</span></div>
+          <div class="section-title"><span>${t("myDepositsTitle")}</span></div>
           ${requestsHtml}
         </div>
       `;
@@ -2519,34 +2845,34 @@
               </div>
             </div>
           `).join("")
-        : `<p class="muted">Henüz çekim talebi oluşturmadın.</p>`;
+        : `<p class="muted">${t("noWithdrawals")}</p>`;
 
       return `
         <div class="blue-panel">
-          <div class="panel-header-title"><span>💸</span><span>Para Çekme</span></div>
+          <div class="panel-header-title"><span>💸</span><span>${t("withdrawTitle")}</span></div>
           <div class="rate-banner">
-            <span>Çekim Kuru: <b>10.000 Altın = $1</b></span>
+            <span>${t("withdrawRateLabel")}</span>
             <span id="withdraw-usd-preview" class="gold">$0</span>
           </div>
-          <p class="muted" style="margin-bottom:8px;">Mevcut Altın Bakiyen: <b>🪙 ${formatNum(serverState.user.gold)}</b> • Minimum çekim <b>2 Altın</b>. Talep açıldığında Altın bakiyen düşülür; reddedilirse otomatik iade edilir.</p>
+          <p class="muted" style="margin-bottom:8px;">${t("withdrawDesc", { gold: formatNum(serverState.user.gold) })}</p>
           <div class="input-group">
             <select id="withdraw-network">${networkOptionsHtml}</select>
-            <input id="withdraw-gold" type="number" step="1" min="${MIN_WITHDRAW_GOLD}" placeholder="Çekilecek Altın (min. 2)" oninput="updateWithdrawPreview()" />
-            <input id="withdraw-wallet" type="text" placeholder="Kripto Cüzdan Adresin (TRC20 / BEP20 / TON)" />
-            <button type="button" class="pay-btn" ${isBusy ? "disabled" : ""} onclick="submitWithdrawRequest()">Para Çekme Talebi Oluştur</button>
+            <input id="withdraw-gold" type="number" step="1" min="${MIN_WITHDRAW_GOLD}" placeholder="${t("withdrawGoldPlaceholder")}" oninput="updateWithdrawPreview()" />
+            <input id="withdraw-wallet" type="text" placeholder="${t("withdrawWalletPlaceholder")}" />
+            <button type="button" class="pay-btn" ${isBusy ? "disabled" : ""} onclick="submitWithdrawRequest()">${t("createWithdrawBtn")}</button>
           </div>
         </div>
 
         <div class="blue-panel">
-          <div class="section-title"><span>Çekim Taleplerim</span></div>
+          <div class="section-title"><span>${t("myWithdrawalsTitle")}</span></div>
           ${wdListHtml}
         </div>
 
         <div class="blue-panel">
-          <div class="section-title"><span>Arkadaş Daveti</span></div>
-          <p class="muted" style="margin-bottom:8px;">Davet ettiğin her arkadaş kayıt olduğunda sana sabit <b>🥈 250 + 🪙 1</b> ödül verilir.</p>
-          <p class="muted" style="margin-bottom:10px;">Davet edilen arkadaş: <b>${formatNum(serverState.referralCount)}</b></p>
-          <button type="button" style="width:100%" onclick="inviteFriend()">Arkadaşını Davet Et</button>
+          <div class="section-title"><span>${t("inviteTitle")}</span></div>
+          <p class="muted" style="margin-bottom:8px;">${t("inviteDesc")}</p>
+          <p class="muted" style="margin-bottom:10px;">${t("invitedCountLabel")} <b>${formatNum(serverState.referralCount)}</b></p>
+          <button type="button" style="width:100%" onclick="inviteFriend()">${t("inviteBtn")}</button>
         </div>
       `;
     }
