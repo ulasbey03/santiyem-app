@@ -29,9 +29,8 @@
 
     body {
       background:
-        radial-gradient(circle at 50% 18%, rgba(253, 224, 71, 0.25), transparent 46%),
-        radial-gradient(circle at 18% 72%, rgba(168, 85, 247, 0.22), transparent 45%),
-        linear-gradient(180deg, #1d4ed8 0%, #172554 44%, #0b1128 80%, #050814 100%);
+        radial-gradient(circle at 50% 18%, rgba(251, 191, 36, 0.24), transparent 48%),
+        linear-gradient(180deg, #1d4ed8 0%, #172554 42%, #0c1430 80%, #060a18 100%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
@@ -49,8 +48,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(15, 23, 62, 0.88);
-      border: 1.5px solid rgba(147, 197, 253, 0.6);
+      background: rgba(15, 23, 62, 0.9);
+      border: 1.5px solid rgba(147, 197, 253, 0.62);
       border-radius: 14px;
       padding: 6px 8px;
       margin-bottom: 8px;
@@ -69,14 +68,14 @@
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #fde047, #f59e0b);
+      background: linear-gradient(135deg, #fde047, #d97706);
       border: 2px solid #fffbeb;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 18px;
       flex-shrink: 0;
-      box-shadow: 0 0 14px rgba(253, 224, 71, 0.45);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
     }
 
     .user-meta {
@@ -118,7 +117,7 @@
     .xp-fill {
       height: 100%;
       width: 68%;
-      background: linear-gradient(90deg, #38bdf8, #fde047);
+      background: linear-gradient(90deg, #fbbf24, #4ade80);
       transition: width 0.3s ease;
     }
 
@@ -259,171 +258,42 @@
       box-shadow: 0 2px 0 #92400e;
     }
 
-    /* Tanrısal Kozmik Çekirdek & Rezonans Sahnesi */
+    /* 60 FPS Dinamik Toprak Kazı & Maden Sahnesi */
     .home-scene {
       position: relative;
       border-radius: 18px;
       overflow: hidden;
       border: 2px solid rgba(147, 197, 253, 0.85);
-      background:
-        radial-gradient(circle at 50% 38%, rgba(253, 224, 71, 0.35), transparent 52%),
-        linear-gradient(180deg, #0f172a 0%, #1e3a8a 42%, #312e81 70%, #7c2d12 70%, #3b1206 100%);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 0 28px rgba(56, 189, 248, 0.16);
+      background: #172554;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52), inset 0 0 24px rgba(255, 255, 255, 0.12);
       margin-bottom: 10px;
       min-height: 365px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
+      user-select: none;
     }
 
     .home-scene.active {
       border-color: #fde047;
-      box-shadow: 0 0 26px rgba(253, 224, 71, 0.28), 0 14px 34px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.25), 0 14px 34px rgba(0, 0, 0, 0.56);
     }
 
-    .scene-bg-svg {
+    .dig-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       z-index: 1;
-    }
-
-    .divine-system {
-      transform-box: fill-box;
-    }
-
-    .outer-ring {
-      transform-origin: 180px 155px;
-    }
-
-    .inner-ring {
-      transform-origin: 180px 155px;
-    }
-
-    .core-orb {
-      transform-origin: 180px 155px;
-    }
-
-    .orbit-group {
-      transform-origin: 180px 155px;
-    }
-
-    .beam-core,
-    .shockwave-ring,
-    .rise-orb,
-    .sky-ray {
-      opacity: 0;
-    }
-
-    .shockwave-ring {
-      transform-origin: 180px 232px;
-      transform-box: fill-box;
-    }
-
-    .home-scene.active .outer-ring {
-      animation: spinClockwise var(--orbit-speed, 7s) linear infinite;
-    }
-
-    .home-scene.active .inner-ring {
-      animation: spinCounter var(--orbit-speed, 7s) linear infinite;
-    }
-
-    .home-scene.active .orbit-group {
-      animation: spinClockwise calc(var(--orbit-speed, 7s) * 0.65) linear infinite;
-    }
-
-    .home-scene.active .core-orb {
-      animation: corePulse 1.5s ease-in-out infinite;
-    }
-
-    .home-scene.active .beam-core {
-      animation: beamStream 1.2s ease-in-out infinite;
-    }
-
-    .home-scene.active .shockwave-ring {
-      animation: earthShock 1.5s ease-out infinite;
-    }
-
-    .home-scene.active .orb-1 {
-      animation: resourceAscendA 1.8s ease-out infinite;
-    }
-
-    .home-scene.active .orb-2 {
-      animation: resourceAscendB 1.8s ease-out infinite;
-    }
-
-    .home-scene.active .orb-3 {
-      animation: resourceAscendC 1.8s ease-out infinite;
-    }
-
-    .home-scene.active .sky-ray {
-      animation: rayGlow 2.4s ease-in-out infinite;
-    }
-
-    .home-scene:not(.active) .outer-ring {
-      animation: spinClockwise 18s linear infinite;
-      opacity: 0.55;
-    }
-
-    .home-scene:not(.active) .inner-ring {
-      animation: spinCounter 22s linear infinite;
-      opacity: 0.45;
-    }
-
-    @keyframes spinClockwise {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes spinCounter {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-
-    @keyframes corePulse {
-      0%, 100% { transform: scale(0.95); filter: brightness(1); }
-      50% { transform: scale(1.12); filter: brightness(1.35); }
-    }
-
-    @keyframes beamStream {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 0.95; }
-    }
-
-    @keyframes earthShock {
-      0% { opacity: 0.9; transform: scale(0.45); }
-      100% { opacity: 0; transform: scale(2.1); }
-    }
-
-    @keyframes resourceAscendA {
-      0% { opacity: 0; transform: translate(0px, 14px) scale(0.5); }
-      35% { opacity: 1; }
-      100% { opacity: 0; transform: translate(-24px, -78px) scale(1.2); }
-    }
-
-    @keyframes resourceAscendB {
-      0% { opacity: 0; transform: translate(0px, 16px) scale(0.5); }
-      40% { opacity: 1; }
-      100% { opacity: 0; transform: translate(26px, -84px) scale(1.25); }
-    }
-
-    @keyframes resourceAscendC {
-      0% { opacity: 0; transform: translate(0px, 18px) scale(0.5); }
-      30% { opacity: 1; }
-      100% { opacity: 0; transform: translate(4px, -96px) scale(1.15); }
-    }
-
-    @keyframes rayGlow {
-      0%, 100% { opacity: 0.14; }
-      50% { opacity: 0.36; }
+      display: block;
     }
 
     .scene-overlay-top {
       position: relative;
       z-index: 2;
       padding: 8px 8px 0;
+      pointer-events: none;
     }
 
     .logo-center-wrap {
@@ -449,7 +319,7 @@
       -webkit-text-stroke: 2px #7c2d12;
       text-shadow:
         0 3px 0 #9a3412,
-        0 6px 18px rgba(0, 0, 0, 0.7);
+        0 6px 16px rgba(0, 0, 0, 0.68);
     }
 
     .main-logo .rush {
@@ -459,14 +329,14 @@
     .logo-subtitle-pill {
       display: inline-block;
       margin-top: 5px;
-      background: linear-gradient(90deg, #1e1b4b, #312e81, #1e1b4b);
+      background: linear-gradient(90deg, #1e3a8a, #2563eb, #1e3a8a);
       border: 1.5px solid #fde047;
       border-radius: 999px;
       padding: 2px 12px;
       font-size: 11px;
       font-weight: 800;
       color: #fef08a;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.42);
     }
 
     .side-widgets-row {
@@ -481,6 +351,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      pointer-events: auto;
     }
 
     .widget-card {
@@ -490,8 +361,14 @@
       padding: 5px 7px;
       min-width: 74px;
       text-align: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
       cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .widget-card:hover {
+      border-color: #fde047;
+      transform: translateY(-1px);
     }
 
     .widget-icon {
@@ -515,13 +392,14 @@
     }
 
     .zone-signboard {
-      background: linear-gradient(180deg, #b45309, #451a03);
-      border: 2px solid #fde047;
+      pointer-events: auto;
+      background: linear-gradient(180deg, #d97706, #78350f);
+      border: 2px solid #fde68a;
       border-radius: 10px;
       padding: 6px 9px;
       max-width: 118px;
       text-align: center;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.46);
       cursor: pointer;
     }
 
@@ -539,6 +417,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      pointer-events: none;
     }
 
     /* Canlı Depo Doluluk Kartı */
@@ -548,7 +427,7 @@
       border: 1.5px solid #fbbf24;
       border-radius: 12px;
       padding: 8px 10px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.52);
     }
 
     .live-depot-top {
@@ -584,8 +463,8 @@
     .live-depot-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #38bdf8, #fde047, #4ade80);
-      transition: width 0.35s linear;
+      background: linear-gradient(90deg, #f59e0b, #fde047, #4ade80);
+      transition: width 0.25s linear;
     }
 
     .live-depot-sub {
@@ -1212,7 +1091,7 @@
   <div class="app">
     <div class="top-hud">
       <div class="hud-left">
-        <div class="avatar-box">✦</div>
+        <div class="avatar-box">⛏️</div>
         <div class="user-meta">
           <div id="user-name" class="user-name-line">Operatör</div>
           <div class="lvl-line">
@@ -1333,7 +1212,16 @@
     let selectedCryptoId = CRYPTO_OPTIONS[0].id;
     let isBusy = false;
     let lastSaleSummary = null;
-    let overdriveUntilMs = 0;
+
+    /* 60 FPS Canvas Kazı Motoru Durumu */
+    let canvasRafId = null;
+    let canvasLastTime = 0;
+    let autoEmitAccumulator = 0;
+    let shakeIntensity = 0;
+    let digPulse = 0;
+    const particles = [];
+    const shockwaves = [];
+    const floatTexts = [];
 
     let welcomePopupStage = 1;
     try {
@@ -1429,28 +1317,6 @@
       return MACHINES.reduce((sum, m) => sum + Number(counts[m.id] || 0) * m.hourlySoil, 0);
     }
 
-    function isOverdrive() {
-      return Date.now() < overdriveUntilMs;
-    }
-
-    function getOrbitSpeedSeconds() {
-      if (isOverdrive()) return "2.2s";
-      const hourly = getHourlySoil();
-      if (hourly >= 5000) return "4s";
-      if (hourly >= 1000) return "5.5s";
-      return "7s";
-    }
-
-    function triggerDivineOverdrive() {
-      overdriveUntilMs = Date.now() + 5000;
-      const scene = document.getElementById("home-scene");
-      if (scene) {
-        scene.classList.add("active");
-        scene.style.setProperty("--orbit-speed", getOrbitSpeedSeconds());
-      }
-      showToast("✦ Tanrısal Rezonans Aşırı Yüklendi! Çekirdek tam güçte!");
-    }
-
     function getLiveFieldSoil() {
       const base = Number(serverState.user.field_soil || 0);
       const hourly = getHourlySoil();
@@ -1471,6 +1337,278 @@
     function getTotalMachines() {
       const counts = serverState.user.machine_counts || {};
       return Object.values(counts).reduce((acc, v) => acc + Number(v || 0), 0);
+    }
+
+    function spawnDigBurst(x, y, power = 1, label = "") {
+      const palette = ["#f59e0b", "#d97706", "#fbbf24", "#fde047", "#92400e", "#38bdf8"];
+      const count = Math.min(28, Math.floor(12 * power));
+      for (let i = 0; i < count; i++) {
+        const angle = -Math.PI * (0.12 + Math.random() * 0.76);
+        const speed = (65 + Math.random() * 150) * Math.min(1.6, 0.75 + power * 0.25);
+        const isGold = Math.random() < 0.22;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: isGold ? 4.5 + Math.random() * 2.5 : 3.5 + Math.random() * 4.5,
+          color: isGold ? "#fde047" : palette[i % palette.length],
+          alpha: 1,
+          life: 0,
+          maxLife: 0.55 + Math.random() * 0.45,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 10,
+          isGold
+        });
+      }
+      shockwaves.push({
+        x,
+        y,
+        r: 6,
+        maxR: 34 + power * 10,
+        alpha: 0.85
+      });
+      if (label) {
+        floatTexts.push({
+          x,
+          y: y - 8,
+          vy: -42,
+          text: label,
+          alpha: 1,
+          color: "#fde047"
+        });
+      }
+      shakeIntensity = Math.min(7, shakeIntensity + 2.2 * power);
+      digPulse = 1;
+    }
+
+    function handleScenePointerDown(ev) {
+      const scene = document.getElementById("home-scene");
+      const canvas = document.getElementById("dig-canvas");
+      if (!scene || !canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = Math.max(24, Math.min(rect.width - 24, ev.clientX - rect.left));
+      const y = Math.max(130, Math.min(rect.height - 72, ev.clientY - rect.top));
+      const hourly = getHourlySoil();
+      const gainText = hourly > 0 ? `+${formatDecimal(Math.max(0.1, hourly / 3600))} 🪨` : "⛏️ KAZI";
+      spawnDigBurst(x, y, hourly > 0 ? 1.25 : 1, gainText);
+    }
+
+    function startDigCanvasLoop() {
+      if (canvasRafId) {
+        cancelAnimationFrame(canvasRafId);
+        canvasRafId = null;
+      }
+      canvasLastTime = performance.now();
+
+      function frame(now) {
+        if (activeTab !== "home") {
+          canvasRafId = null;
+          return;
+        }
+        const dt = Math.min(0.05, Math.max(0.001, (now - canvasLastTime) / 1000));
+        canvasLastTime = now;
+
+        const canvas = document.getElementById("dig-canvas");
+        if (canvas) {
+          const rect = canvas.getBoundingClientRect();
+          const dpr = Math.min(2, window.devicePixelRatio || 1);
+          const w = Math.max(1, Math.floor(rect.width));
+          const h = Math.max(1, Math.floor(rect.height));
+          if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+          }
+
+          const ctx = canvas.getContext("2d");
+          ctx.save();
+          ctx.scale(dpr, dpr);
+
+          const hourly = getHourlySoil();
+          const isMining = hourly > 0;
+
+          if (shakeIntensity > 0.05) {
+            const sx = (Math.random() - 0.5) * shakeIntensity;
+            const sy = (Math.random() - 0.5) * shakeIntensity;
+            ctx.translate(sx, sy);
+            shakeIntensity *= Math.pow(0.04, dt);
+          } else {
+            shakeIntensity = 0;
+          }
+
+          /* 1. Gökyüzü ve Ufuk */
+          const horizonY = h * 0.54;
+          const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+          skyGrad.addColorStop(0, "#1e40af");
+          skyGrad.addColorStop(0.55, "#3b82f6");
+          skyGrad.addColorStop(1, "#fde68a");
+          ctx.fillStyle = skyGrad;
+          ctx.fillRect(0, 0, w, horizonY + 4);
+
+          /* Güneş & Şantiye Vinçleri */
+          ctx.save();
+          ctx.globalAlpha = 0.25;
+          ctx.fillStyle = "#fef08a";
+          ctx.beginPath();
+          ctx.arc(w * 0.78, h * 0.16, 26, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          ctx.strokeStyle = "rgba(15, 23, 62, 0.35)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.14, horizonY);
+          ctx.lineTo(w * 0.14, h * 0.14);
+          ctx.lineTo(w * 0.34, h * 0.2);
+          ctx.stroke();
+
+          /* 2. Çok Katmanlı Toprak, Kaya ve Altın Damarları */
+          const earthGrad = ctx.createLinearGradient(0, horizonY, 0, h);
+          earthGrad.addColorStop(0, "#c26d1f");
+          earthGrad.addColorStop(0.45, "#854412");
+          earthGrad.addColorStop(1, "#3b1705");
+          ctx.fillStyle = earthGrad;
+          ctx.fillRect(0, horizonY, w, h - horizonY);
+
+          /* Katman çizgileri */
+          ctx.strokeStyle = "rgba(254, 240, 138, 0.14)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(0, horizonY + 26);
+          ctx.quadraticCurveTo(w * 0.5, horizonY + 18, w, horizonY + 28);
+          ctx.stroke();
+
+          /* Parlayan Altın Damarları */
+          const veinGlow = 0.45 + 0.35 * Math.sin(now * 0.005 + digPulse * 4);
+          ctx.strokeStyle = `rgba(253, 224, 71, ${veinGlow})`;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.08, horizonY + 46);
+          ctx.quadraticCurveTo(w * 0.38, horizonY + 34, w * 0.65, horizonY + 52);
+          ctx.lineTo(w * 0.92, horizonY + 40);
+          ctx.stroke();
+
+          /* 3. Kazı Ocağı & Aktif Sondaj / Kazı Işını */
+          const pitX = w * 0.5;
+          const pitY = horizonY + 14;
+          const pitGrad = ctx.createRadialGradient(pitX, pitY, 4, pitX, pitY, 68);
+          pitGrad.addColorStop(0, isMining ? "rgba(253, 224, 71, 0.42)" : "rgba(251, 191, 36, 0.18)");
+          pitGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = pitGrad;
+          ctx.beginPath();
+          ctx.ellipse(pitX, pitY, 68, 22, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (isMining || digPulse > 0.05) {
+            const beamAlpha = isMining ? 0.24 + 0.14 * Math.sin(now * 0.014) : digPulse * 0.35;
+            const rayGrad = ctx.createLinearGradient(pitX, horizonY - 42, pitX, pitY + 8);
+            rayGrad.addColorStop(0, "rgba(253, 224, 71, 0)");
+            rayGrad.addColorStop(1, `rgba(253, 224, 71, ${beamAlpha})`);
+            ctx.fillStyle = rayGrad;
+            ctx.beginPath();
+            ctx.moveTo(pitX - 18, horizonY - 42);
+            ctx.lineTo(pitX + 18, horizonY - 42);
+            ctx.lineTo(pitX + 34, pitY + 6);
+            ctx.lineTo(pitX - 34, pitY + 6);
+            ctx.closePath();
+            ctx.fill();
+
+            /* Dönen Matkap / Kazı Halkası */
+            const spinAngle = now * (isMining ? 0.012 : 0.005);
+            ctx.save();
+            ctx.translate(pitX, pitY - 2);
+            ctx.rotate(spinAngle);
+            ctx.strokeStyle = "#fde047";
+            ctx.lineWidth = 2.5;
+            ctx.setLineDash([8, 6]);
+            ctx.beginPath();
+            ctx.arc(0, 0, 18, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+          digPulse = Math.max(0, digPulse - dt * 2.2);
+
+          /* Otomatik üretim partikülleri */
+          if (isMining) {
+            const ratePerSec = Math.min(8, Math.max(1.2, Math.log10(hourly + 10) * 1.4));
+            autoEmitAccumulator += dt * ratePerSec;
+            while (autoEmitAccumulator >= 1) {
+              autoEmitAccumulator -= 1;
+              const jx = pitX + (Math.random() - 0.5) * 36;
+              const jy = pitY + (Math.random() - 0.5) * 8;
+              spawnDigBurst(jx, jy, 0.65, "");
+            }
+          }
+
+          /* 4. Şok Halkaları */
+          for (let i = shockwaves.length - 1; i >= 0; i--) {
+            const sw = shockwaves[i];
+            sw.r += dt * 95;
+            sw.alpha -= dt * 1.9;
+            if (sw.alpha <= 0) {
+              shockwaves.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.strokeStyle = `rgba(253, 224, 71, ${sw.alpha})`;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.ellipse(sw.x, sw.y, sw.r, sw.r * 0.36, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          /* 5. Toprak & Altın Parçacıkları */
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.life += dt;
+            if (p.life >= p.maxLife) {
+              particles.splice(i, 1);
+              continue;
+            }
+            p.vy += 340 * dt;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.rot += p.vRot * dt;
+            p.alpha = 1 - p.life / p.maxLife;
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size * 0.5, -p.size * 0.5, p.size, p.size);
+            ctx.restore();
+          }
+
+          /* 6. Yüzen Kazanç Metinleri */
+          for (let i = floatTexts.length - 1; i >= 0; i--) {
+            const ft = floatTexts[i];
+            ft.y += ft.vy * dt;
+            ft.alpha -= dt * 1.15;
+            if (ft.alpha <= 0) {
+              floatTexts.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, ft.alpha);
+            ctx.font = "900 12px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.textAlign = "center";
+            ctx.strokeStyle = "rgba(0,0,0,0.85)";
+            ctx.lineWidth = 3;
+            ctx.strokeText(ft.text, ft.x, ft.y);
+            ctx.fillStyle = ft.color;
+            ctx.fillText(ft.text, ft.x, ft.y);
+            ctx.restore();
+          }
+
+          ctx.restore();
+        }
+
+        canvasRafId = requestAnimationFrame(frame);
+      }
+
+      canvasRafId = requestAnimationFrame(frame);
     }
 
     function markOnboardingCompleted() {
@@ -1836,7 +1974,7 @@
           <div class="welcome-modal-backdrop" role="dialog" aria-modal="true">
             <div class="welcome-modal-card">
               <div class="welcome-modal-badge">BAŞLANGIÇ REHBERİ • ADIM 1/2</div>
-              <div class="welcome-modal-icon">✦</div>
+              <div class="welcome-modal-icon">⛏️</div>
               <div class="welcome-modal-title">Dirt Rush</div>
               <p class="welcome-modal-text">
                 Dirt Rush oyununa hoşgeldin bu oyunda gerçek para kazanmak için öncelikle bir iş makinesi almalıyız.
@@ -1903,9 +2041,7 @@
       const sceneEl = document.getElementById("home-scene");
 
       if (sceneEl) {
-        const shouldRun = hourly > 0 || isOverdrive();
-        sceneEl.classList.toggle("active", shouldRun);
-        sceneEl.style.setProperty("--orbit-speed", getOrbitSpeedSeconds());
+        sceneEl.classList.toggle("active", hourly > 0);
       }
       if (countEl) {
         countEl.textContent = `${formatDecimal(m.combinedSoil)} / ${formatNum(m.depotCap)}`;
@@ -1917,8 +2053,7 @@
         fillEl.style.width = `${m.fillPct.toFixed(2)}%`;
       }
       if (fieldEl) {
-        const turboTag = isOverdrive() ? " ✦AŞIRI YÜK" : "";
-        fieldEl.textContent = `🪨 Saha: +${formatDecimal(m.liveField)} (⚡ ${formatNum(hourly)}/sa${turboTag})`;
+        fieldEl.textContent = `🪨 Saha: +${formatDecimal(m.liveField)} (⚡ ${formatNum(hourly)}/sa)`;
       }
       if (timerEl) {
         const rem4h = get4hRemainingMs();
@@ -1930,7 +2065,7 @@
       const hourly = getHourlySoil();
       const totalMachines = getTotalMachines();
       const rem4h = get4hRemainingMs();
-      const isDigging = hourly > 0 || isOverdrive();
+      const isDigging = hourly > 0;
       const zoneLevel = Math.max(1, Math.floor(totalMachines / 2) + 1);
       const m = getLiveDepotMetrics();
       const canUpgrade = Number(serverState.user.silver || 0) >= 500 && !isBusy;
@@ -1947,82 +2082,8 @@
         : "";
 
       return `
-        <div id="home-scene" class="home-scene ${isDigging ? "active" : ""}" style="--orbit-speed:${getOrbitSpeedSeconds()}" onclick="triggerDivineOverdrive()">
-          <svg class="scene-bg-svg" viewBox="0 0 360 365" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs>
-              <linearGradient id="divineBeamGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#fde047" stop-opacity="0.05" />
-                <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.55" />
-                <stop offset="100%" stop-color="#fde047" stop-opacity="0.9" />
-              </linearGradient>
-              <radialGradient id="coreSunGrad" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="35%" stop-color="#fde047" />
-                <stop offset="72%" stop-color="#f59e0b" />
-                <stop offset="100%" stop-color="#7c3aed" stop-opacity="0" />
-              </radialGradient>
-              <linearGradient id="subterraneanGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#9a3412" />
-                <stop offset="55%" stop-color="#451a03" />
-                <stop offset="100%" stop-color="#1e1b4b" />
-              </linearGradient>
-            </defs>
-
-            <!-- Tanrısal Gökyüzü Işın Demetleri -->
-            <polygon class="sky-ray" points="180,35 95,215 135,215" fill="#fde047" />
-            <polygon class="sky-ray" points="180,35 225,215 265,215" fill="#38bdf8" />
-            <polygon class="sky-ray" points="180,35 155,215 205,215" fill="#ffffff" />
-
-            <!-- Uzak Kozmik Sütunlar -->
-            <rect x="24" y="105" width="12" height="112" rx="4" fill="#38bdf8" opacity="0.22" />
-            <rect x="324" y="105" width="12" height="112" rx="4" fill="#c084fc" opacity="0.22" />
-
-            <!-- Dikey Kozmik Rezonans Sütunu -->
-            <rect class="beam-core" x="164" y="65" width="32" height="175" fill="url(#divineBeamGrad)" />
-            <line class="beam-core" x1="180" y1="55" x2="180" y2="245" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="6 4" />
-
-            <!-- Yeraltı Maden & Altın Damar Katmanı -->
-            <path d="M 0 218 Q 90 205 180 218 T 360 214 L 360 365 L 0 365 Z" fill="url(#subterraneanGrad)" />
-            <path d="M 18 258 Q 110 242 180 262 T 342 252" fill="none" stroke="#fbbf24" stroke-width="3.5" opacity="0.65" />
-            <path d="M 35 288 Q 140 274 215 292 T 325 282" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55" />
-
-            <!-- Yeraltı Şok Dalgası -->
-            <ellipse class="shockwave-ring" cx="180" cy="232" rx="44" ry="12" fill="none" stroke="#fde047" stroke-width="3" />
-
-            <!-- Yükselen Altın & Cevher Küreleri -->
-            <circle class="rise-orb orb-1" cx="156" cy="222" r="5.5" fill="#fde047" />
-            <circle class="rise-orb orb-2" cx="204" cy="224" r="6" fill="#38bdf8" />
-            <polygon class="rise-orb orb-3" points="180,214 186,224 180,234 174,224" fill="#f472b6" />
-
-            <!-- Dış Kutsal Halka -->
-            <g class="divine-system outer-ring">
-              <circle cx="180" cy="155" r="54" fill="none" stroke="#fde047" stroke-width="2.4" stroke-dasharray="10 6" />
-              <circle cx="180" cy="101" r="4.5" fill="#fde047" />
-              <circle cx="180" cy="209" r="4.5" fill="#fde047" />
-              <circle cx="126" cy="155" r="4.5" fill="#38bdf8" />
-              <circle cx="234" cy="155" r="4.5" fill="#38bdf8" />
-            </g>
-
-            <!-- Ters Dönen İç Geometri Halkası -->
-            <g class="divine-system inner-ring">
-              <polygon points="180,115 215,175 145,175" fill="none" stroke="#bae6fd" stroke-width="2" />
-              <polygon points="180,195 215,135 145,135" fill="none" stroke="#f59e0b" stroke-width="1.8" opacity="0.85" />
-            </g>
-
-            <!-- Yörüngede Dönen Enerji Uyduları -->
-            <g class="divine-system orbit-group">
-              <circle cx="180" cy="92" r="6.5" fill="#fef08a" stroke="#b45309" stroke-width="1.5" />
-              <circle cx="236" cy="176" r="5.5" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5" />
-              <circle cx="124" cy="176" r="5.5" fill="#e879f9" stroke="#7e22ce" stroke-width="1.5" />
-            </g>
-
-            <!-- Merkez Tanrısal Çekirdek Küresi -->
-            <g class="divine-system core-orb">
-              <circle cx="180" cy="155" r="34" fill="url(#coreSunGrad)" />
-              <circle cx="180" cy="155" r="15" fill="#ffffff" />
-              <polygon points="180,136 185,150 199,155 185,160 180,174 175,160 161,155 175,150" fill="#f59e0b" />
-            </g>
-          </svg>
+        <div id="home-scene" class="home-scene ${isDigging ? "active" : ""}" onpointerdown="handleScenePointerDown(event)">
+          <canvas id="dig-canvas" class="dig-canvas"></canvas>
 
           <div class="scene-overlay-top">
             <div class="logo-center-wrap">
@@ -2032,25 +2093,25 @@
 
             <div class="side-widgets-row">
               <div class="left-stack">
-                <button type="button" class="widget-card" onclick="event.stopPropagation();claim4hBonus();">
+                <button type="button" class="widget-card" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation();claim4hBonus();">
                   <div class="widget-icon">🎁</div>
                   <div class="widget-title">Günlük Hediye</div>
                   <div id="gift-timer-sub" class="widget-sub">${rem4h > 0 ? formatDuration(rem4h) : "Hazır! +150"}</div>
                 </button>
-                <button type="button" class="widget-card" onclick="event.stopPropagation();switchTab('tasks');">
+                <button type="button" class="widget-card" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation();switchTab('tasks');">
                   <div class="widget-icon">📅</div>
                   <div class="widget-title">Görevler</div>
                   <div class="widget-sub">${TASKS.length} Görev</div>
                 </button>
               </div>
 
-              <button type="button" class="zone-signboard" onclick="event.stopPropagation();switchTab('machines');">
+              <button type="button" class="zone-signboard" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation();switchTab('machines');">
                 <div class="zone-sign-title">Seviye ${zoneLevel}<br />Yeni Bölge<br />Açıldı!</div>
               </button>
             </div>
           </div>
 
-          <div class="scene-overlay-bottom" onclick="event.stopPropagation()">
+          <div class="scene-overlay-bottom">
             <div class="live-depot-box">
               <div class="live-depot-top">
                 <span>📦 Depo Doluluğu</span>
@@ -2061,7 +2122,7 @@
                 <div id="live-depot-fill" class="live-depot-fill" style="width:${m.fillPct.toFixed(2)}%"></div>
               </div>
               <div class="live-depot-sub">
-                <span id="live-field-added">🪨 Saha: +${formatDecimal(m.liveField)} (⚡ ${formatNum(hourly)}/sa${isOverdrive() ? " ✦AŞIRI YÜK" : ""})</span>
+                <span id="live-field-added">🪨 Saha: +${formatDecimal(m.liveField)} (⚡ ${formatNum(hourly)}/sa)</span>
                 <span>100 Toprak = 🪙 1 + 🥈 1</span>
               </div>
             </div>
@@ -2395,14 +2456,21 @@
       if (activeTab === "home") {
         container.innerHTML = renderHomeView();
         updateLiveDepotDom();
-      } else if (activeTab === "machines") container.innerHTML = renderMachinesView();
-      else if (activeTab === "tasks") container.innerHTML = renderTasksView();
-      else if (activeTab === "market") {
-        container.innerHTML = renderMarketView();
-        updateTopupPreview();
-      } else if (activeTab === "withdraw") {
-        container.innerHTML = renderWithdrawView();
-        updateWithdrawPreview();
+        startDigCanvasLoop();
+      } else {
+        if (canvasRafId) {
+          cancelAnimationFrame(canvasRafId);
+          canvasRafId = null;
+        }
+        if (activeTab === "machines") container.innerHTML = renderMachinesView();
+        else if (activeTab === "tasks") container.innerHTML = renderTasksView();
+        else if (activeTab === "market") {
+          container.innerHTML = renderMarketView();
+          updateTopupPreview();
+        } else if (activeTab === "withdraw") {
+          container.innerHTML = renderWithdrawView();
+          updateWithdrawPreview();
+        }
       }
 
       renderWelcomePopup();
@@ -2430,7 +2498,7 @@
       if (activeTab === "home") {
         updateLiveDepotDom();
       }
-    }, 300);
+    }, 250);
   </script>
 </body>
 </html>
